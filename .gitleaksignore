@@ -7,3 +7,8 @@
 # Misma constante vista por el escaneo del árbol de trabajo (sin commit).
 src/features/handover/qr.test.ts:generic-api-key:4
 src/test/fakeHandover.ts:generic-api-key:36
+
+# SPEC-21 T009: contraseñas sintéticas de pruebas con sesión simulada.
+# Solo estas coincidencias históricas del commit original.
+778a8520b6d441138f0ea6d8652e3445464e4f4e:src/features/auth/screens/LoginScreen.security.test.tsx:generic-api-key:20
+778a8520b6d441138f0ea6d8652e3445464e4f4e:src/features/auth/screens/RegisterScreen.security.test.tsx:generic-api-key:28
