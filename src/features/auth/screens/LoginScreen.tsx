@@ -63,6 +63,9 @@ export function LoginScreen() {
       {signedOutReason === 'inactivity' ? (
         <Banner variant="info" message={es.auth.inactivity.signedOut} />
       ) : null}
+      {signedOutReason === 'emailVerified' ? (
+        <Banner variant="success" message={es.accountEmail.verify.signInNow} />
+      ) : null}
       <View style={styles.form}>
         <Controller
           control={control}
@@ -105,6 +108,17 @@ export function LoginScreen() {
             />
           )}
         />
+        {/* Spec 022 (RF-04): recuperación de contraseña sin sesión. */}
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={es.accountEmail.reset.loginLink}
+          onPress={() => router.push(routes.passwordReset)}
+          style={[styles.link, styles.forgot]}
+        >
+          <AppText variant="caption" color="primaryPressed">
+            {es.accountEmail.reset.loginLink}
+          </AppText>
+        </Pressable>
         {formError === null ? null : <FormNotice message={formError} />}
         <Button
           label={t.submit}
@@ -138,4 +152,5 @@ const styles = StyleSheet.create({
   form: { gap: spacing.md },
   footer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.xs },
   link: { minHeight: sizes.touch.minSize, justifyContent: 'center' },
+  forgot: { alignSelf: 'flex-end' },
 });

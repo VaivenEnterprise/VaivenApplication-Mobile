@@ -38,9 +38,11 @@ describe('LoginScreen: contenido (CA-07)', () => {
     expect(screen.getByRole('button', { name: es.auth.showPassword })).toBeTruthy();
     expect(screen.getByRole('button', { name: t.submit })).toBeTruthy();
     expect(screen.getByRole('link', { name: t.createOne })).toBeTruthy();
+    // Spec 022 (RF-04) amplía el CA-07 de 003 con «¿Olvidaste tu contraseña?».
+    expect(screen.getByRole('link', { name: es.accountEmail.reset.loginLink })).toBeTruthy();
     // Solo hay dos campos y dos botones (enviar y ojo).
     expect(screen.getAllByRole('button')).toHaveLength(2);
-    expect(screen.queryByText(/compartir|olvidaste|explorar la app/i)).toBeNull();
+    expect(screen.queryByText(/compartir|explorar la app/i)).toBeNull();
     expect(screen.getByText(t.titleAccent)).toBeTruthy();
   });
 
@@ -59,6 +61,12 @@ describe('LoginScreen: contenido (CA-07)', () => {
     await render(<LoginScreen />);
     await fireEvent.press(screen.getByRole('link', { name: t.createOne }));
     expect(mockPush).toHaveBeenCalledWith('/register');
+  });
+
+  it('«¿Olvidaste tu contraseña?» abre la recuperación (spec 022 RF-04)', async () => {
+    await render(<LoginScreen />);
+    await fireEvent.press(screen.getByRole('link', { name: es.accountEmail.reset.loginLink }));
+    expect(mockPush).toHaveBeenCalledWith('/recuperar');
   });
 });
 

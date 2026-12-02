@@ -1,6 +1,7 @@
 // Todos los textos visibles de la app (Art. V.3). Ningún componente lleva texto
 // literal. Las claves de `errors` cubren cada `ApiErrorCode` (lib/api/errors.ts).
 
+import { accountEmailEs } from '@/i18n/accountEmail';
 import { aiSuggestionsEs } from '@/i18n/aiSuggestions';
 import { authEs } from '@/i18n/auth';
 import { bookingsEs } from '@/i18n/bookings';
@@ -36,6 +37,7 @@ export const es = {
     outOfFive: 'de 5',
   },
   auth: authEs,
+  accountEmail: accountEmailEs,
   profile: profileEs,
   tabs: tabsEs,
   inicio: inicioEs,

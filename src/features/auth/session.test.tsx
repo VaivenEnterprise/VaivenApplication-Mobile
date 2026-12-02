@@ -287,24 +287,30 @@ describe('signIn y signUp (CA-01)', () => {
     expect(result.current.suspension).toBeNull();
   });
 
-  it('signUp envía el registro sin la confirmación y abre la sesión', async () => {
+  const signUpInput = {
+    displayName: 'Ana López',
+    email: 'ana@example.com',
+    password: 'una-contrasena-larga',
+    confirmPassword: 'una-contrasena-larga',
+    isAdult: true,
+    acceptTerms: true,
+  };
+
+  it('signUp envía el registro sin la confirmación y NO abre la sesión: queda por confirmar el correo', async () => {
     route('/auth/register', () => reply(201, { user, tokens: tokens(1) }));
     const { wrapper } = setup();
     const { result } = await renderHook(() => useSession(), { wrapper });
     await waitFor(() => expect(result.current.status).toBe('signedOut'));
 
     await act(async () => {
-      await result.current.signUp({
-        displayName: 'Ana López',
-        email: 'ana@example.com',
-        password: 'una-contrasena-larga',
-        confirmPassword: 'una-contrasena-larga',
-        isAdult: true,
-        acceptTerms: true,
-      });
+      await result.current.signUp(signUpInput);
     });
 
-    expect(result.current.status).toBe('signedIn');
+    expect(result.current.status).toBe('signedOut');
+    expect(result.current.user).toBeNull();
+    expect(result.current.pendingVerification).toEqual(user);
+    // El refresh token del registro no se guarda: cerrar la app no deja una sesión abierta.
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
     expect(JSON.parse(callsTo('/auth/register')[0]?.init.body as string)).toEqual({
       email: 'ana@example.com',
       password: 'una-contrasena-larga',
@@ -312,6 +318,47 @@ describe('signIn y signUp (CA-01)', () => {
       acceptTerms: true,
       isAdult: true,
     });
+  });
+
+  it('finishSignUp(true) cierra la sesión del registro en el servidor y deja el aviso para el login', async () => {
+    route('/auth/register', () => reply(201, { user, tokens: tokens(1) }));
+    route('/auth/logout', () => new Response(null, { status: 204 }));
+    const { wrapper } = setup();
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.status).toBe('signedOut'));
+    await act(async () => {
+      await result.current.signUp(signUpInput);
+    });
+
+    await act(async () => {
+      await result.current.finishSignUp(true);
+    });
+
+    expect(result.current.pendingVerification).toBeNull();
+    expect(result.current.signedOutReason).toBe('emailVerified');
+    expect(result.current.status).toBe('signedOut');
+    expect(JSON.parse(callsTo('/auth/logout')[0]?.init.body as string)).toEqual({
+      refreshToken: 'refresh-1',
+    });
+  });
+
+  it('finishSignUp(false) («Confirmar después») no muestra aviso en el login', async () => {
+    route('/auth/register', () => reply(201, { user, tokens: tokens(1) }));
+    route('/auth/logout', () => new Response(null, { status: 204 }));
+    const { wrapper } = setup();
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.status).toBe('signedOut'));
+    await act(async () => {
+      await result.current.signUp(signUpInput);
+    });
+
+    await act(async () => {
+      await result.current.finishSignUp(false);
+    });
+
+    expect(result.current.pendingVerification).toBeNull();
+    expect(result.current.signedOutReason).toBeNull();
+    expect(callsTo('/auth/logout')).toHaveLength(1);
   });
 
   it('signUp con 409 (correo usado) propaga el error', async () => {

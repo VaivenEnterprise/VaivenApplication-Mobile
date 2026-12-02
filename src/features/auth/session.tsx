@@ -55,16 +55,31 @@ export type SessionValue = {
   restoreOffline: boolean;
   /** Vuelve a intentar restaurar la sesión guardada (sin efecto si ya hay un intento en curso). */
   retryRestore: () => void;
-  /** Spec 021-T015: la sesión se cerró por inactividad (el login lo explica); se limpia al entrar. */
-  signedOutReason: 'inactivity' | null;
+  /**
+   * Por qué el login muestra un aviso: la sesión se cerró por inactividad (spec 021-T015) o la
+   * persona acaba de confirmar su correo tras registrarse. Se limpia al entrar.
+   */
+  signedOutReason: SignedOutReason;
+  /**
+   * Cuenta recién creada que aún no pasa por la confirmación del correo. Registrarse NO abre la
+   * sesión: los tokens del registro quedan solo en memoria para pedir y confirmar el código.
+   */
+  pendingVerification: User | null;
   signIn: (input: LoginInput) => Promise<void>;
   signUp: (input: RegisterInput) => Promise<void>;
+  /**
+   * Termina el paso de confirmación del registro: cierra en el servidor la sesión del registro y
+   * borra sus tokens de memoria. Con `verified`, el login avisa que el correo quedó confirmado.
+   */
+  finishSignUp: (verified: boolean) => Promise<void>;
   /** Cierra la sesión en el dispositivo al instante y avisa al servidor sin bloquear. */
   signOut: () => Promise<void>;
   /** Actualiza el usuario en memoria (p. ej. tras editar el perfil). */
   setUser: (user: User) => void;
   dismissSuspension: () => void;
 };
+
+export type SignedOutReason = 'inactivity' | 'emailVerified' | null;
 
 export const SessionContext = createContext<SessionValue | null>(null);
 
@@ -91,7 +106,8 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
   const [suspension, setSuspension] = useState<Suspension | null>(null);
   const [restoreOffline, setRestoreOffline] = useState(false);
   const [locked, setLocked] = useState(false);
-  const [signedOutReason, setSignedOutReason] = useState<'inactivity' | null>(null);
+  const [signedOutReason, setSignedOutReason] = useState<SignedOutReason>(null);
+  const [pendingVerification, setPendingVerification] = useState<User | null>(null);
   const refreshToken = useRef<string | null>(null);
   const restoreStarted = useRef(false);
   const restoring = useRef(false);
@@ -107,6 +123,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
     setAccessToken(null);
     refreshToken.current = null;
     setUser(null);
+    setPendingVerification(null);
     setLocked(false);
     setStatus('signedOut');
     queryClient.clear();
@@ -211,18 +228,36 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
     [open],
   );
 
-  const signUp = useCallback(
-    async (input: RegisterInput) => {
-      try {
-        await open(await register(toRegisterRequest(input)));
-      } catch (error) {
-        const suspended = suspensionFrom(error);
-        if (suspended !== null) setSuspension(suspended);
-        throw error;
-      }
-    },
-    [open],
-  );
+  // Crear cuenta → Confirmar correo → Iniciar sesión: el registro no abre la sesión. Los tokens
+  // quedan solo en memoria (sin guardar el de refresco ni pasar a `signedIn`): cerrar la app en
+  // este paso no deja una sesión abierta y las rutas con sesión siguen cerradas.
+  const signUp = useCallback(async (input: RegisterInput) => {
+    try {
+      const result = await register(toRegisterRequest(input));
+      setAccessToken(result.tokens.accessToken);
+      refreshToken.current = result.tokens.refreshToken;
+      setSignedOutReason(null);
+      setPendingVerification(result.user);
+    } catch (error) {
+      const suspended = suspensionFrom(error);
+      if (suspended !== null) setSuspension(suspended);
+      throw error;
+    }
+  }, []);
+
+  const finishSignUp = useCallback(async (verified: boolean) => {
+    const token = refreshToken.current;
+    setAccessToken(null);
+    refreshToken.current = null;
+    setPendingVerification(null);
+    setSignedOutReason(verified ? 'emailVerified' : null);
+    if (token === null) return;
+    try {
+      await logout(token);
+    } catch {
+      // El token de acceso vence solo; el de refresco nunca se guardó en el dispositivo.
+    }
+  }, []);
 
   const signOut = useCallback(async () => {
     // Tareas de otras features que necesitan la sesión viva (p. ej. baja del token de push, 011).
@@ -278,8 +313,10 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       restoreOffline,
       retryRestore,
       signedOutReason,
+      pendingVerification,
       signIn,
       signUp,
+      finishSignUp,
       signOut,
       setUser,
       dismissSuspension,
@@ -291,8 +328,10 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       restoreOffline,
       retryRestore,
       signedOutReason,
+      pendingVerification,
       signIn,
       signUp,
+      finishSignUp,
       signOut,
       dismissSuspension,
     ],

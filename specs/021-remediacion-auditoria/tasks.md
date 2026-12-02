@@ -10,6 +10,7 @@
   - Aceptación: CA-01; el merge con `develop` está commiteado por la persona y `git grep` no halla marcadores; `memoria.md` sin IDs repetidos; **regla S-12 nueva** que falla si un archivo versionado trae `<<<<<<<` o `>>>>>>>` (con caso negativo en memoria); `stash@{0}` revisado y descartado por la persona
   - Refs: RF-01 · A-1
   - Nota 2026-11-26 (**sin marcar**): hecho en el repositorio: el árbol de trabajo no tiene marcadores de conflicto (`git grep` sin coincidencias), `memoria.md` sin IDs repetidos (`D-206` duplicado → `D-206c`) y reglas **S-12l** y **S-12m** con caso negativo en `src/__arch__/rules.security.test.ts` (en verde). **Faltan dos pasos de la persona:** commitear el merge con `develop` (en `HEAD` los marcadores siguen en `memoria.md`, `PUNTAJE-VERSIONES.md` y `docs/play/seguimiento.md`) y revisar y descartar `stash@{0}`. Se marca al hacerlos. Ver D-233 en `memoria.md`.
+  - Nota 2026-11-30 (D-254): el merge ya está en la historia (`develop` integrado en `spec/SPEC-21`; `git grep` sin marcadores en `HEAD`). `stash@{0}` se revisó y es redundante, porque todo su contenido ya está en `HEAD`. **Falta solo que la persona lo descarte** (`git stash drop stash@{0}`; el permiso de la sesión no lo permitió). Al hacerlo, se marca `[x]`.
 - [x] **T002** Una versión y una URL de API en todos lados
   - Archivos: `app.config.ts`, `package.json`, `eas.json`, `.env.example`, `src/app.config.test.ts`
   - Agente: `dev-expo` + `qa-mobile` · Depende de: T001
@@ -248,6 +249,7 @@
   - Agente: `qa-mobile` + `spec-writer` · Depende de: T007 a T027
   - Aceptación: conteo real de `npm run test:report` (suites, casos, cobertura sobre los archivos medidos), fecha y comando; lo no ejecutado dice «no ejecutado»
   - Refs: RF-27
+  - Avance 2026-11-30 (D-254, **sin marcar**): `docs/calidad/pruebas.md` §0 y `conteo.json` registran la corrida del 30 nov: 158 suites y 2 018/2 018 casos; cobertura 98,84 / 94,85 / 99,25 / 99,89 % sobre 43 de 372 archivos. Lo no ejecutado (teléfono, compresión, evidencia 003–012) dice «no ejecutado». Se corrigió el inventario del contrato (4 rutas nuevas del backend 023 como `pendiente`). Se marca cuando T026 y T027 tengan su corrida y se rehaga el conteo.
 - [ ] **T029** Reauditoría con los dos prompts
   - Archivos: `docs/calidad/reauditoria.md`, `memoria.md` (solo anexar)
   - Agente: `revisor-constitucion` (rol evaluador) + **persona** · Depende de: T028

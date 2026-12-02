@@ -17,6 +17,8 @@ export const userSchema = z.object({
   ratingAverage: z.number().nullable(),
   ratingCount: z.number().int().min(0),
   createdAt: z.string(),
+  /** Spec 022: fecha de confirmación del correo; el servidor la omite hasta confirmarlo. */
+  emailVerifiedAt: z.string().optional(),
 });
 
 export const tokensSchema = z.object({

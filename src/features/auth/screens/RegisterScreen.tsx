@@ -71,6 +71,8 @@ export function RegisterScreen() {
     setFormError(null);
     try {
       await signUp(values);
+      // Crear cuenta → Confirmar correo → Iniciar sesión.
+      router.replace(routes.signUpVerifyEmail);
     } catch (error) {
       const message = authErrorMessage(error, 'register');
       // El correo repetido se marca en su propio campo; lo demás, en el aviso del formulario.

@@ -8,6 +8,9 @@ export const routes = {
   root: href('/'),
   login: href('/login'),
   register: href('/register'),
+  /** Paso del registro, sin sesión abierta (distinta de `verifyEmail`, la del Perfil). */
+  signUpVerifyEmail: href('/confirmar-correo'),
+  passwordReset: href('/recuperar'),
   home: href('/inicio'),
   explore: href('/explorar'),
   myItems: href('/mis-objetos'),
@@ -20,6 +23,7 @@ export const routes = {
   notifications: href('/notificaciones'),
   profile: href('/perfil'),
   editProfile: href('/perfil/editar'),
+  verifyEmail: href('/perfil/confirmar-correo'),
   item: (id: string): Href => href(`/objeto/${encodeURIComponent(id)}`),
   request: (itemId: string): Href => href(`/solicitar/${encodeURIComponent(itemId)}`),
   booking: (id: string): Href => href(`/reserva/${encodeURIComponent(id)}`),

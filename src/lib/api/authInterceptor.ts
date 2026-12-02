@@ -27,9 +27,16 @@ export function setSessionHandlers(next: SessionHandlers | null): void {
   handlers = next;
 }
 
-/** Las rutas `/auth/*` no llevan token ni se reintentan (evita ciclos de renovación). */
+// Spec 022 (RF-03): la confirmación de correo vive bajo `/auth` pero exige sesión.
+const SESSION_AUTH_PREFIX = '/auth/email-verification/';
+
+/**
+ * Las rutas `/auth/*` no llevan token ni se reintentan (evita ciclos de renovación), salvo
+ * `/auth/email-verification/*`, que son de sesión.
+ */
 export function isAuthPath(path: string): boolean {
   const normalized = path.startsWith('/') ? path : `/${path}`;
+  if (normalized.startsWith(SESSION_AUTH_PREFIX)) return false;
   return normalized === '/auth' || normalized.startsWith('/auth/');
 }
 
