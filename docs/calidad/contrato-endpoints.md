@@ -2,7 +2,7 @@
 
 - **Hallazgo:** C-1 («la app no consume todo el contrato y no hay inventario»).
 - **Requisitos:** RF-28 y RF-29 de `specs/021-remediacion-auditoria/spec.md`; criterio CA-12.
-- **Fuente:** `../vaiven-backend/api/openapi.yaml` (solo lectura, Art. IV), **69 operaciones** al 2026-11-27.
+- **Fuente:** `../vaiven-backend/api/openapi.yaml` (solo lectura, Art. IV), **77 operaciones** al 2026-12-02.
 - **Prueba:** `src/__e2e__/contract-coverage.test.ts` lee el contrato sin red y falla si una operación no figura en la tabla, si figura con un estado desconocido, si una fila no existe en el contrato, si una operación `/admin/*` no está fuera de alcance o si el archivo citado de una operación consumida no existe. Sin el contrato junto al repositorio se omite con un aviso (igual que `contract.test.ts`; define `VAIVEN_OPENAPI`).
 
 ## Estados
@@ -19,11 +19,11 @@ Al agregar una operación al contrato, la prueba falla hasta que se clasifique a
 
 | Estado | Operaciones |
 |---|---|
-| consumida | 63 |
+| consumida | 67 |
 | fuera de alcance móvil | 6 (las de administración, RF-29) |
-| pendiente | 0 (el asistente se implementó en T032, decisión de T020 del 2026-11-27) |
+| pendiente | 4 (verificación en dos pasos del backend 019, esperan T034). Las 4 operaciones de correo del backend 023 se consumen desde la spec 022 (2026-11-30). El asistente se implementó en T032 (decisión de T020 del 2026-11-27) |
 
-Las rutas de la identidad fuerte (backend 019: MFA, códigos de recuperación, sesiones) **no están en el contrato** porque esa spec es un borrador; no se listan ni se implementan hasta que se publiquen (T034, P-12).
+Las rutas de verificación en dos pasos (backend 019: segundo paso del `login` y alta, confirmación y baja de TOTP) **ya están en el contrato** al 2026-12-02 y figuran como pendientes: la app todavía no las implementa (T034).
 
 ## Operaciones
 
@@ -34,11 +34,19 @@ Las rutas de la identidad fuerte (backend 019: MFA, códigos de recuperación, s
 | `GET /api/v1/meta` | consumida | `src/lib/api/serverFeatures.ts` |
 | `POST /api/v1/auth/register` | consumida | `src/features/auth/api.ts` |
 | `POST /api/v1/auth/login` | consumida | `src/features/auth/api.ts` |
+| `POST /api/v1/auth/login/mfa` | pendiente | 021-T034 (identidad fuerte, backend 019): segundo paso del `login` |
 | `POST /api/v1/auth/refresh` | consumida | `src/features/auth/api.ts` |
 | `POST /api/v1/auth/logout` | consumida | `src/features/auth/api.ts` |
+| `POST /api/v1/auth/email-verification/request` | consumida | `src/features/account-email/api.ts` (spec 022) |
+| `POST /api/v1/auth/email-verification/confirm` | consumida | `src/features/account-email/api.ts` (spec 022) |
+| `POST /api/v1/auth/password-reset/request` | consumida | `src/features/account-email/api.ts` (spec 022) |
+| `POST /api/v1/auth/password-reset/confirm` | consumida | `src/features/account-email/api.ts` (spec 022) |
 | `GET /api/v1/me` | consumida | `src/features/profile/api.ts` |
 | `PATCH /api/v1/me` | consumida | `src/features/profile/api.ts` |
 | `DELETE /api/v1/me` | consumida | `src/features/profile/api.ts` |
+| `POST /api/v1/me/mfa/totp` | pendiente | 021-T034 (identidad fuerte, backend 019): iniciar la verificación en dos pasos |
+| `DELETE /api/v1/me/mfa/totp` | pendiente | 021-T034 (identidad fuerte, backend 019): desactivarla |
+| `POST /api/v1/me/mfa/totp/confirm` | pendiente | 021-T034 (identidad fuerte, backend 019): confirmar el alta |
 | `GET /api/v1/users/{id}` | consumida | `src/features/profile/api.ts` |
 | `POST /api/v1/ai/listing-suggestions` | consumida | `src/features/ai-suggestions/api.ts` |
 | `POST /api/v1/ai/assistant/messages` | consumida | `src/features/ai-suggestions/api.ts` (asistente de proyectos, T032) |

@@ -8,10 +8,10 @@
 
 | Entorno | Host de la API | Quién lo usa | Notas |
 |---|---|---|---|
-| **Producción y pruebas (único)** | `https://vaiven-staging.westus2.cloudapp.azure.com:8443` | La app 1.1.2 de Play (`eas.json`, perfiles `preview` y `production`) y la suite de dispositivo | El nombre dice «staging» y `/api/v1/meta` responde `environment: staging`, pero **se trata como producción**: sus datos son reales (D-227). El nombre **no** es garantía de nada (P-04) |
+| **Producción y pruebas (único)** | `https://vaiven-api.westus2.cloudapp.azure.com:8443` | La app 1.1.3 (`eas.json`, perfiles `preview` y `production`) y la suite de dispositivo | Es el staging de la cuenta nueva de Azure (2 VMs y balanceador, D-256), pero **se trata como producción**: ahí están las cuentas de los testers (D-227). El nombre **no** es garantía de nada (P-04) |
 | Desarrollo local | `localhost`, `10.0.2.2` (emulador Android) o una IP de red privada con el backend local | Quien programa | Datos propios y descartables. Es el único entorno donde se puede probar sin límites |
 
-La misma URL con otro puerto o sin puerto (`https://vaiven-staging.westus2.cloudapp.azure.com`, es decir `:443`) **no** es lo que usa la app: el 2026-11-25 respondía `environment: production` y sin `features` (`docs/calidad/dispositivo.md`). El puerto forma parte de la identidad del host y por eso la guarda de `device-tests` lo compara (T006).
+La misma URL con otro puerto o sin puerto (`https://vaiven-api.westus2.cloudapp.azure.com`, es decir `:443`) **no** es lo que usa la app: es el entorno de producción de la cuenta nueva (D-256). El puerto forma parte de la identidad del host y por eso la guarda de `device-tests` lo compara (T006).
 
 ## 2. Qué datos puede tocar cada prueba
 

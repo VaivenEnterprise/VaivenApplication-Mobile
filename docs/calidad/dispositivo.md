@@ -8,7 +8,7 @@ Spec 016 (RF-07, RF-08); flujos estrictos y nuevos en la spec 021-T025 (RF-24). 
 2. **Maestro**, CLI externa y gratuita (<https://maestro.mobile.dev>); no entra al `package.json` ni a la app (spec 016, P-03). `maestro --version` debe responder.
 3. Teléfono Android con **depuración USB** activada, conectado por USB y con el aviso aceptado: `adb devices` debe decir `device` (no `unauthorized`).
 4. La app en el teléfono, de una de dos formas:
-   - **APK `preview`** (`--modo apk`, paquete `mx.vaiven.app`): se construye con EAS. `eas.json` apunta hoy a la API de staging (`https://vaiven-staging.westus2.cloudapp.azure.com:8443`) con `EXPO_PUBLIC_APP_ENV=production`; el script decide por el **host**, no por esa variable.
+   - **APK `preview`** (`--modo apk`, paquete `mx.vaiven.app`): se construye con EAS. `eas.json` apunta hoy a la API de staging (`https://vaiven-api.westus2.cloudapp.azure.com:8443`) con `EXPO_PUBLIC_APP_ENV=production`; el script decide por el **host**, no por esa variable.
    - **Expo Go** (`--modo expo-go --link exp://<IP-de-tu-PC>:8081`, Art. XIV.1): con `npx expo start` corriendo y `.env` apuntando a staging o a una red local.
 
 ## Ejecutar
@@ -49,11 +49,11 @@ $env:E2E_PASSWORD   = '<contraseña de la cuenta de prueba>'
 $env:E2E_ITEM_TITLE = '<título de un objeto de una cuenta de demostración>'
 $env:E2E_CHAT_EMAIL    = '<cuenta de demostración con una reserva aceptada>'
 $env:E2E_CHAT_PASSWORD = '<contraseña de esa cuenta de demostración>'
-$env:E2E_API_URL    = 'https://vaiven-staging.westus2.cloudapp.azure.com:8443'
+$env:E2E_API_URL    = 'https://vaiven-api.westus2.cloudapp.azure.com:8443'
 .\scripts\device-tests.ps1 -Modo apk # o -Modo expo-go -Link exp://<IP-del-PC>:8081
 ```
 
-Los valores `E2E_*` nunca se versionan. Si `E2E_EMAIL`/`E2E_PASSWORD` faltan, el script genera una cuenta efímera y el flujo `09-baja.yaml` la elimina; comprobar al final que ya no se puede entrar con ella. **Entornos (spec 021-T005, `docs/calidad/entornos.md`):** hay un solo servidor, `https://vaiven-staging.westus2.cloudapp.azure.com:8443`, y se trata como producción; el script solo corre contra él (o contra una red local) porque figura en `scripts/e2e-allowed-hosts.json`, y solo con la cuenta efímera que la propia corrida crea y elimina. El mismo nombre **sin puerto** (`:443`) no está en la lista y el script se niega. Desde la 021-T025 los flujos 03 y 08 solo usan **cuentas y objetos de demostración** (`seed`), y todo lo que la corrida crea lo deshace: 03 cancela su solicitud, 05 elimina el objeto que publica y 09 elimina la cuenta efímera (corre aunque falle un flujo anterior).
+Los valores `E2E_*` nunca se versionan. Si `E2E_EMAIL`/`E2E_PASSWORD` faltan, el script genera una cuenta efímera y el flujo `09-baja.yaml` la elimina; comprobar al final que ya no se puede entrar con ella. **Entornos (spec 021-T005, `docs/calidad/entornos.md`):** hay un solo servidor, `https://vaiven-api.westus2.cloudapp.azure.com:8443`, y se trata como producción; el script solo corre contra él (o contra una red local) porque figura en `scripts/e2e-allowed-hosts.json`, y solo con la cuenta efímera que la propia corrida crea y elimina. El mismo nombre **sin puerto** (`:443`) no está en la lista y el script se niega. Desde la 021-T025 los flujos 03 y 08 solo usan **cuentas y objetos de demostración** (`seed`), y todo lo que la corrida crea lo deshace: 03 cancela su solicitud, 05 elimina el objeto que publica y 09 elimina la cuenta efímera (corre aunque falle un flujo anterior).
 
 **Estado real (2026-11-25):** `adb` y `maestro` no están instalados en la máquina de la sesión; `npm run test:device` falló con código 2, mensaje claro y sin escribir resultados. No se confirmó la existencia de datos de demostración: el backend 016-T012 sigue abierto y su `seed` está bloqueado. Al terminar la corrida real se archiva `docs/calidad/dispositivo/informe-<fecha>.xml` junto con el comando y la fecha.
 

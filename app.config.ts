@@ -17,7 +17,8 @@ const config: ExpoConfig = {
   scheme: 'vaiven',
   // Versión: 0.1.0 (spec 013-T001) → 1.0.0 → 1.1.0 (IA y ML) → 1.1.1 (D-226, pruebas 016) →
   // 1.1.2 (D-227): reconstrucción con la URL de la API corregida (:8443) para volver a subir a Play.
-  version: '1.1.2',
+  // 1.1.3 (D-256): la API se mudó a la cuenta nueva de Azure; la 1.1.2 de Play trae la URL anterior.
+  version: '1.1.3',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',

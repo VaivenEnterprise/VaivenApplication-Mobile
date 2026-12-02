@@ -159,7 +159,7 @@ describe('coherencia de versión y URL de API (RF-02, CA-02)', () => {
   };
   const eas = JSON.parse(read('eas.json')) as { build: Record<string, EasProfile> };
   const urlEn = (texto: string): string[] =>
-    texto.match(/https:\/\/vaiven-staging[\w.-]*(?::\d+)?/g) ?? [];
+    texto.match(/https:\/\/vaiven-(?:staging|api)[\w.-]*(?::\d+)?/g) ?? [];
   const apiEas = (perfil: string) => eas.build[perfil]?.env?.EXPO_PUBLIC_API_URL;
 
   it('app.config.ts, package.json y package-lock.json declaran la misma versión', () => {

@@ -14,7 +14,7 @@ import {
   urlDeApi,
 } from './device-tests.mjs';
 
-const HOST_OK = 'vaiven-staging.westus2.cloudapp.azure.com:8443';
+const HOST_OK = 'vaiven-api.westus2.cloudapp.azure.com:8443';
 const LISTA = [{ host: HOST_OK, origen: 'scripts/e2e-allowed-hosts.json' }];
 
 const ADB_UNO =
@@ -49,9 +49,9 @@ test('acepta un host de la lista explícita y explica por qué (CA-04)', () => {
 
 test('se niega a un host no listado aunque diga «staging» (CA-04)', () => {
   for (const url of [
-    'https://vaiven-staging.westus2.cloudapp.azure.com',
-    'https://vaiven-staging.westus2.cloudapp.azure.com:443',
-    'https://vaiven-staging.westus2.cloudapp.azure.com:9443',
+    'https://vaiven-api.westus2.cloudapp.azure.com',
+    'https://vaiven-api.westus2.cloudapp.azure.com:443',
+    'https://vaiven-api.westus2.cloudapp.azure.com:9443',
     'https://staging.otro.example.com:8443',
     'https://api.dev.vaiven.mx',
     'https://api.vaiven.mx',
@@ -65,11 +65,8 @@ test('se niega a un host no listado aunque diga «staging» (CA-04)', () => {
 });
 
 test('el puerto cuenta: el mismo nombre con otro puerto no está permitido', () => {
-  assert.equal(
-    evaluarApi('https://vaiven-staging.westus2.cloudapp.azure.com:8443', LISTA).ok,
-    true,
-  );
-  assert.equal(evaluarApi('https://vaiven-staging.westus2.cloudapp.azure.com', LISTA).ok, false);
+  assert.equal(evaluarApi('https://vaiven-api.westus2.cloudapp.azure.com:8443', LISTA).ok, true);
+  assert.equal(evaluarApi('https://vaiven-api.westus2.cloudapp.azure.com', LISTA).ok, false);
 });
 
 test('acepta hosts locales (loopback, emulador y red privada)', () => {
