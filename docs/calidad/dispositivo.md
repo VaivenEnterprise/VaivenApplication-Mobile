@@ -1,6 +1,6 @@
 # Suite automatizada en dispositivo físico
 
-Spec 016 (RF-07, RF-08); flujos estrictos y nuevos en la spec 021-T025 (RF-24). Flujos de Maestro (`.maestro/`) que manejan la app en un **Android físico** conectado por USB, contra la API de staging. **Estado: preparada y verificada en sus guardas y con pruebas estáticas de los flujos; los flujos aún no se han ejecutado en un teléfono** (spec 016-T009 y 021-T026, que necesitan el teléfono, la autorización de instalar Maestro y los datos de demostración del backend 016-T012).
+Spec 016 (RF-07, RF-08); flujos estrictos y nuevos en la spec 021-T025 (RF-24). Flujos de Maestro (`.maestro/`) que manejan la app en un **Android físico** conectado por USB, contra la API de staging. **Estado: preparada y verificada en sus guardas y con pruebas estáticas de los flujos; el 2026-12-02 se ejecutaron flujos sueltos en un teléfono (D-259), pero la suite completa con `npm run test:device` sigue sin correrse** (spec 016-T009 y 021-T026, que necesitan los datos de demostración del backend 016-T012).
 
 ## Requisitos (una vez, en la computadora de quien ejecuta)
 
@@ -95,8 +95,8 @@ Los textos **de la app** que buscan los flujos salen de `src/i18n/`; una prueba 
 
 ## Límites conocidos
 
-- Los flujos se escribieron leyendo la app y **no se han probado en un teléfono**: pueden necesitar ajustes de selectores en la primera corrida real (T026).
-- `05-publicar` toca el selector de fotos **de Android**, que no es de la app: usa sus ids (`…:id/icon_thumbnail` y, con selección múltiple, `…:id/button_add`). Pueden cambiar entre versiones de Android y son lo primero a revisar si 05 falla al elegir la foto.
+- Primera corrida en teléfono (2026-12-02, Expo Go, Android 17, flujo por flujo): pasaron `01` (en una copia sin `clearState`), `03`, `04`, `05`, `06` y `07` tras ajustar selectores; `02` falló porque el servidor no tiene ningún «taladro»; `00`, `08` y `09` no se ejecutaron.
+- `05-publicar` toca el selector de fotos **de Android**, que no es de la app: elige la primera miniatura por su descripción («Foto tomada el …») y confirma con «Listo» (probado en Android 17). Puede cambiar entre versiones o idiomas de Android y es lo primero a revisar si 05 falla al elegir la foto. La primera miniatura debe ser la que sube `addMedia`: no tomes capturas ni fotos mientras corre.
 - Los campos del formulario se anuncian con su etiqueta, igual que el texto visible encima: `05` usa `index: 1` para escribir en el campo y no en la etiqueta.
 - Con Expo Go, `clearState` borra los datos de Expo Go del teléfono, no solo los de Vaivén.
 - Los avisos push remotos no se prueban (no funcionan en Expo Go en Android; riesgo del ROADMAP).

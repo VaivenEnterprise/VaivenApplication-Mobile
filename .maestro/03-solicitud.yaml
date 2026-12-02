@@ -18,6 +18,9 @@ name: 03-solicitud
 - tapOn: '${E2E_ITEM_TITLE}, .*'
 - tapOn: 'Solicitar'
 - tapOn: 'Mañana'
+# Las condiciones quedan debajo del pliegue de la hoja (con la forma de pago ya no caben).
+- scrollUntilVisible:
+    element: 'Entiendo las condiciones'
 - tapOn: 'Entiendo las condiciones'
 - tapOn: 'Enviar solicitud'
 - extendedWaitUntil:

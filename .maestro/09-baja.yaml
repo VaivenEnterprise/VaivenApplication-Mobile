@@ -22,7 +22,9 @@ name: 09-baja
     element: 'Eliminar cuenta'
 - tapOn: 'Eliminar cuenta'
 - tapOn: 'Tu contraseña'
-- inputText: 'contraseña-incorrecta-1'
+# Corta y sin acentos: Maestro no escribe «ñ» en Android y, con un texto largo, el toque siguiente deja
+# el cursor a la mitad y `eraseText` no lo borra todo.
+- inputText: 'mala-123'
 - hideKeyboard
 - tapOn: 'Eliminar'
 - assertVisible: 'La contraseña no es correcta.'

@@ -238,6 +238,7 @@
   - Refs: RF-25 · M-2
   - **Bloqueada (2026-11-27):** en la máquina de la sesión no hay `adb` ni `maestro` ni teléfono conectado (`npm run test:device -- --modo apk` se detiene en «No encuentro `adb`» sin escribir resultados), instalar Maestro requiere autorización, y el backend 016-T012 (`seed` en staging) sigue abierto: sin él `02`, `03` y `08` no tienen datos. Falta además que se reserven para la suite una cuenta dueña de `E2E_ITEM_TITLE` y una cuenta para `E2E_CHAT_*` (`docs/calidad/entornos.md`, regla 2).
   - Avance 2026-12-02 (D-258, **sin marcar**): `adb` 37.0.3 y Maestro 2.13.0 instalados con autorización; Samsung SM-A576B (Android 17) conectado por USB; recorrido de solo lectura en Expo Go con una cuenta de prueba. **`npm run test:device` no se ha ejecutado** y no hay informe. `00-registro` actualizado para el paso «Confirma tu correo» (sin probar en el teléfono). Siguen faltando los datos de demostración.
+  - Avance 2026-12-02 (D-259, **sin marcar**): flujos sueltos en el teléfono: `01` (copia sin `clearState`), `03`, `04`, `05`, `06` y `07` en verde tras corregirlos; `02` falla por falta de datos («taladro»); `00` y `09` no ejecutados y `08` sin cuenta con conversación. No hay informe JUnit de `npm run test:device`.
 - [ ] **T027** [P] Evidencia mínima de las specs 003–012
   - Archivos: `docs/evidencia/003` a `docs/evidencia/012` (capturas), `docs/calidad/evidencia-cierres.md`
   - Agente: `probador-expo` + **persona** · Depende de: T026

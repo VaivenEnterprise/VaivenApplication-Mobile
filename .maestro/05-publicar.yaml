@@ -18,24 +18,23 @@ name: 05-publicar
     visible: 'Agregar foto, .*'
     timeout: 30000
 
-# Foto desde la galería: el selector de fotos es de Android (no de la app), por eso se usan sus ids.
+# Foto desde la galería: el selector es de Android (no de la app). El nuevo no expone ids: las
+# miniaturas se anuncian «Foto tomada el <fecha>». La primera es la más reciente, la que subió
+# `addMedia`.
 - tapOn: 'Agregar foto, .*'
 - tapOn: 'Elegir de la galería'
 - extendedWaitUntil:
-    visible:
-      id: '.*:id/icon_thumbnail'
+    visible: 'Foto tomad[oa] el .*|Photo taken on .*'
     timeout: 30000
 - tapOn:
-    id: '.*:id/icon_thumbnail'
+    text: 'Foto tomad[oa] el .*|Photo taken on .*'
     index: 0
 # Con selección múltiple, Android pide confirmar con su propio botón.
 - runFlow:
     when:
-      visible:
-        id: '.*:id/button_add'
+      visible: 'Listo'
     commands:
-      - tapOn:
-          id: '.*:id/button_add'
+      - tapOn: 'Listo'
 - extendedWaitUntil:
     visible: 'Foto 1, Portada. Foto lista'
     timeout: 60000
@@ -58,13 +57,19 @@ name: 05-publicar
 - inputText: 'Objeto de prueba ${E2E_RUN_ID}'
 - hideKeyboard
 - tapOn: 'Herramientas manuales'
+# `centerElement`: abajo quedan el botón «Publicar» fijo y las pestañas, que tapan lo que apenas asoma.
+- scrollUntilVisible:
+    element: 'Préstamo, Gratis'
+    centerElement: true
 - tapOn: 'Préstamo, Gratis'
 - scrollUntilVisible:
     element: 'Bueno'
+    centerElement: true
 - tapOn: 'Bueno'
 # Un campo de texto se anuncia con su etiqueta: el índice 0 es la etiqueta visible y el 1, el campo.
 - scrollUntilVisible:
     element: 'Valor del objeto'
+    centerElement: true
 - tapOn:
     text: 'Valor del objeto'
     index: 1
@@ -72,6 +77,7 @@ name: 05-publicar
 - hideKeyboard
 - scrollUntilVisible:
     element: 'Municipio'
+    centerElement: true
 - tapOn:
     text: 'Municipio'
     index: 1

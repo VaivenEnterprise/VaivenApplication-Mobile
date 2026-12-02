@@ -10,4 +10,7 @@ appId: ${APP_ID}
     when:
       true: ${APP_LINK != ''}
     commands:
+      # Tras `stopApp`, abrir solo el enlace deja a Expo Go cerrado: primero se lanza la app.
+      - launchApp:
+          stopApp: false
       - openLink: ${APP_LINK}

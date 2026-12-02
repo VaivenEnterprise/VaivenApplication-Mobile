@@ -11,7 +11,9 @@ name: 01-login
 - tapOn: 'tu@correo.com'
 - inputText: ${E2E_EMAIL}
 - tapOn: 'Tu contraseña'
-- inputText: 'contraseña-incorrecta-1'
+# Corta y sin acentos: Maestro no escribe «ñ» en Android y, con un texto largo, el toque siguiente deja
+# el cursor a la mitad y `eraseText` no lo borra todo.
+- inputText: 'mala-123'
 - hideKeyboard
 - tapOn: 'Iniciar sesión'
 - assertVisible: 'El correo o la contraseña no son correctos.'
