@@ -6,6 +6,8 @@ import { es } from '@/i18n/es-MX';
 import { failure, fakeUser, installFakeApi } from '@/test/fakeApi';
 
 const mockBack = jest.fn();
+const mockFinishSignUp = jest.fn();
+let mockPendingSignUp = false;
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ back: mockBack, push: jest.fn(), replace: jest.fn() }),
@@ -15,19 +17,27 @@ jest.mock('@/lib/config', () => ({
 }));
 jest.mock('@/features/auth/useSession', () => {
   const { fakeUser: user } = jest.requireActual<typeof import('@/test/fakeApi')>('@/test/fakeApi');
-  return { useSession: () => ({ status: 'signedIn', user, setUser: jest.fn() }) };
+  return {
+    useSession: () => ({
+      status: 'signedIn',
+      user,
+      setUser: jest.fn(),
+      pendingVerification: mockPendingSignUp ? user : null,
+      finishSignUp: mockFinishSignUp,
+    }),
+  };
 });
 jest.setTimeout(30_000);
 
 const t = es.accountEmail.verify;
 const accepted = () => ({ status: 202 });
 
-async function mount() {
+async function mount(flow?: 'signUp') {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const invalidate = jest.spyOn(client, 'invalidateQueries');
   await render(
     <QueryClientProvider client={client}>
-      <EmailVerificationScreen />
+      <EmailVerificationScreen flow={flow} />
     </QueryClientProvider>,
   );
   return { invalidate };
@@ -38,7 +48,11 @@ async function sendCode() {
   await screen.findByText(t.sent);
 }
 
-beforeEach(() => mockBack.mockReset());
+beforeEach(() => {
+  mockBack.mockReset();
+  mockFinishSignUp.mockReset();
+  mockPendingSignUp = false;
+});
 afterEach(() => {
   jest.useRealTimers();
   jest.restoreAllMocks();
@@ -127,5 +141,13 @@ describe('EmailVerificationScreen (spec 022)', () => {
     await mount();
     await fireEvent.press(screen.getByRole('button', { name: es.common.back }));
     expect(mockBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('en el registro no ofrece omitir la verificación', async () => {
+    mockPendingSignUp = true;
+    installFakeApi({ 'POST /auth/email-verification/request': accepted });
+    await mount('signUp');
+    await screen.findByText(t.sent);
+    expect(screen.queryByRole('button', { name: 'Confirmar después' })).toBeNull();
   });
 });

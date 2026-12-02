@@ -16,8 +16,7 @@ export const accountEmailEs = {
     codePlaceholder: '12345678',
     submit: 'Confirmar correo',
     done: 'Correo confirmado',
-    /** Paso del registro (Crear cuenta → Confirmar correo → Iniciar sesión). */
-    later: 'Confirmar después',
+    /** Aviso del paso del registro (Crear cuenta → Confirmar correo → Iniciar sesión). */
     /** Aviso del login al volver de confirmar; una línea, `Banner` no parte el texto. */
     signInNow: 'Correo confirmado. Inicia sesión.',
   },

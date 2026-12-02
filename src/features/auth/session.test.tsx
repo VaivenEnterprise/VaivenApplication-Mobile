@@ -342,7 +342,7 @@ describe('signIn y signUp (CA-01)', () => {
     });
   });
 
-  it('finishSignUp(false) («Confirmar después») no muestra aviso en el login', async () => {
+  it('finishSignUp(false) (volver sin confirmar) no muestra aviso en el login', async () => {
     route('/auth/register', () => reply(201, { user, tokens: tokens(1) }));
     route('/auth/logout', () => new Response(null, { status: 204 }));
     const { wrapper } = setup();

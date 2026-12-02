@@ -32,7 +32,8 @@ type EmailVerificationScreenProps = {
   /**
    * `profile` (por defecto): desde la fila «Correo» del Perfil, con sesión; al terminar regresa.
    * `signUp`: paso entre «Crear cuenta» e «Iniciar sesión». Envía el código al abrir y, al
-   * confirmar o al dejarlo para después, cierra la sesión del registro y lleva al login.
+   * confirmar o al volver atrás, cierra la sesión del registro y lleva al login. Sin botón para
+   * omitir: la verificación pasa a ser obligatoria en el backend (D-257).
    */
   flow?: 'profile' | 'signUp';
 };
@@ -106,10 +107,6 @@ export function EmailVerificationScreen({ flow = 'profile' }: EmailVerificationS
     }
   });
 
-  const later = signUp ? (
-    <Button label={t.later} variant="link" disabled={done} onPress={leave} />
-  ) : null;
-
   return (
     <>
       {done ? <Banner variant="success" message={t.done} /> : null}
@@ -148,7 +145,6 @@ export function EmailVerificationScreen({ flow = 'profile' }: EmailVerificationS
               loading={requestCode.isPending}
               onPress={() => void send()}
             />
-            {later}
           </View>
         ) : (
           <View style={styles.form}>
@@ -159,7 +155,6 @@ export function EmailVerificationScreen({ flow = 'profile' }: EmailVerificationS
               loading={requestCode.isPending}
               onPress={() => void send()}
             />
-            {later}
           </View>
         )}
       </Screen>
