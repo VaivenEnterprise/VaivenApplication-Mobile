@@ -78,7 +78,7 @@ Corren en el orden fijo de `.maestro/config.yaml` (`executionOrder.flowsOrder`),
 
 | Archivo | Qué hace |
 |---|---|
-| `00-registro.yaml` | Registro con la cuenta de prueba (empieza sin sesión). |
+| `00-registro.yaml` | Registro con la cuenta de prueba (empieza sin sesión). Llega a «Confirma tu correo» (spec 022) y vuelve al login sin confirmar. |
 | `01-login.yaml` | Contraseña incorrecta no entra; la correcta sí. |
 | `02-explorar.yaml` | Busca «taladro» y **exige resultados**: falla con el estado vacío («Nada por aquí» o «Aún no hay objetos publicados»). |
 | `03-solicitud.yaml` | **Falla si falta `E2E_ITEM_TITLE`.** Solicita ese objeto de demostración, comprueba «Solicitud enviada» y la cancela desde Actividad. |
