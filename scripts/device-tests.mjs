@@ -4,7 +4,7 @@
 //   npm run test:device -- --modo expo-go --link exp://192.168.1.20:8081
 //   (desde PowerShell: .\scripts\device-tests.ps1 -Modo apk)
 // Requiere: `adb` y Maestro (https://maestro.mobile.dev, CLI externa, no entra al paquete de la app).
-// Sin dispositivo, sin herramienta o contra una API que no parezca de pruebas, FALLA con un mensaje
+// Sin dispositivo, sin herramienta o contra una API fuera de la lista explícita de hosts, FALLA con un mensaje
 // claro y NO escribe ningún resultado. Nunca imprime la contraseña de la cuenta de prueba.
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -29,25 +29,88 @@ export function parseAdbDevices(salida) {
     });
 }
 
-const PRIVADA = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
-const MARCA_PRUEBAS = /(^|[.-])(staging|stg|dev|test|qa|sandbox|preview)([.-]|$)/i;
+const LOCAL = /^(localhost|\[::1\]|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
 
-/** La suite solo corre contra APIs de pruebas: red local o un host marcado como staging/dev/test. */
-export function evaluarApi(url, permitido = '') {
-  let host;
+/**
+ * Archivo versionado con la lista explícita de hosts permitidos (spec 021-T006, P-04). Con `/`
+ * fijo (no `join`): es también la etiqueta que se muestra y se guarda, igual en Windows.
+ */
+export const ARCHIVO_HOSTS = 'scripts/e2e-allowed-hosts.json';
+
+/** `host:puerto` de una URL o de una entrada de la lista; sin puerto vale el de https (443). */
+export function hostPuerto(entrada) {
+  const texto = String(entrada).trim();
+  if (texto === '') return null;
   try {
-    host = new URL(url).hostname;
+    const u = new URL(/^[a-z]+:\/\//i.test(texto) ? texto : `https://${texto}`);
+    const puerto = u.port || (u.protocol === 'http:' ? '80' : '443');
+    return `${u.hostname.toLowerCase()}:${puerto}`;
+  } catch {
+    return null;
+  }
+}
+
+/** Une el archivo versionado y `E2E_ALLOW_API_HOST` (varios, separados por coma). */
+export function cargarHostsPermitidos({
+  env,
+  raiz,
+  leer = (p) => readFileSync(p, 'utf8'),
+  existe = existsSync,
+}) {
+  const hosts = [];
+  const f = join(raiz, ARCHIVO_HOSTS);
+  if (existe(f)) {
+    let lista;
+    try {
+      lista = JSON.parse(leer(f)).hosts;
+    } catch {
+      throw new EntornoError(`${ARCHIVO_HOSTS} no es un JSON válido con la clave «hosts».`);
+    }
+    if (!Array.isArray(lista))
+      throw new EntornoError(`${ARCHIVO_HOSTS} debe traer «hosts» como lista de «host:puerto».`);
+    for (const h of lista) {
+      const n = hostPuerto(h);
+      if (n) hosts.push({ host: n, origen: ARCHIVO_HOSTS });
+    }
+  }
+  for (const h of String(env.E2E_ALLOW_API_HOST ?? '').split(',')) {
+    const n = hostPuerto(h);
+    if (n) hosts.push({ host: n, origen: 'E2E_ALLOW_API_HOST' });
+  }
+  return hosts;
+}
+
+/**
+ * La suite crea y elimina una cuenta: solo corre contra una red local o contra un host
+ * (host:puerto) de la lista explícita. El nombre no decide: «staging» en el host no basta.
+ */
+export function evaluarApi(url, permitidos = []) {
+  let u;
+  try {
+    u = new URL(url);
   } catch {
     return { ok: false, motivo: `la URL de la API no es válida: «${url}»` };
   }
-  if (permitido !== '' && host === permitido)
-    return { ok: true, host, motivo: 'host permitido de forma explícita (E2E_ALLOW_API_HOST)' };
-  if (PRIVADA.test(host)) return { ok: true, host, motivo: 'red local' };
-  if (MARCA_PRUEBAS.test(host)) return { ok: true, host, motivo: 'host de pruebas' };
+  const host = u.hostname;
+  const clave = hostPuerto(url);
+  if (LOCAL.test(host.toLowerCase()))
+    return { ok: true, host, clave, motivo: 'red local (loopback, emulador o red privada)' };
+  const lista = permitidos.map((p) =>
+    typeof p === 'string' ? { host: hostPuerto(p), origen: 'lista' } : p,
+  );
+  const hallado = lista.find((p) => p.host === clave);
+  if (hallado)
+    return {
+      ok: true,
+      host,
+      clave,
+      motivo: `«${clave}» figura en la lista explícita de hosts permitidos (${hallado.origen})`,
+    };
   return {
     ok: false,
     host,
-    motivo: `«${host}» no parece un entorno de pruebas; la suite crea y elimina una cuenta y no corre contra producción`,
+    clave,
+    motivo: `«${clave}» no figura en la lista explícita de hosts permitidos (${ARCHIVO_HOSTS} o E2E_ALLOW_API_HOST); el nombre no basta, ni siquiera si dice «staging». La suite crea y elimina una cuenta y no corre contra un host que nadie haya aprobado`,
   };
 }
 
@@ -107,6 +170,32 @@ export function parseArgs(argv) {
 
 const credencialAleatoria = () => randomBytes(9).toString('base64url');
 
+/**
+ * Variables que los flujos exigen y que el script no puede generar (spec 021-T025, RF-24): sin
+ * ellas el flujo correspondiente FALLA, ya no se omite. Se avisa antes de correr.
+ */
+export const VARIABLES_DE_DEMOSTRACION = [
+  { nombre: 'E2E_ITEM_TITLE', flujo: '03-solicitud' },
+  { nombre: 'E2E_CHAT_EMAIL', flujo: '08-chat' },
+  { nombre: 'E2E_CHAT_PASSWORD', flujo: '08-chat' },
+];
+
+/** Avisos de las variables de demostración que faltan (los flujos que las usan fallarán). */
+export function avisosDeVariables(env) {
+  return VARIABLES_DE_DEMOSTRACION.filter(({ nombre }) => !env[nombre]).map(
+    ({ nombre, flujo }) =>
+      `Falta ${nombre}: el flujo ${flujo} fallará (ver docs/calidad/dispositivo.md).`,
+  );
+}
+
+/**
+ * Los flujos buscan el objeto por su título dentro de una expresión regular («<título>, …»);
+ * un título con caracteres especiales de regex no se encontraría o coincidiría con otro.
+ */
+export function tituloSeguro(titulo) {
+  return !/[\\^$.*+?()[\]{}|]/.test(titulo);
+}
+
 /** Ejecuta la suite. `deps` permite probar sin dispositivo; devuelve el código de salida. */
 export function main(argv, deps = {}) {
   const raiz = deps.raiz ?? resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -138,9 +227,20 @@ export function main(argv, deps = {}) {
       raiz,
       ...(deps.leer ? { leer: deps.leer, existe: deps.existe } : {}),
     });
-    const juicio = evaluarApi(api.url, env.E2E_ALLOW_API_HOST ?? '');
+    const permitidos = cargarHostsPermitidos({
+      env,
+      raiz,
+      ...(deps.leer ? { leer: deps.leer, existe: deps.existe } : {}),
+    });
+    const juicio = evaluarApi(api.url, permitidos);
     log(`API que usará la app: ${api.url} (fuente: ${api.fuente})`);
     if (!juicio.ok) throw new EntornoError(`Me niego a correr: ${juicio.motivo}.`);
+    log(`API aceptada: ${juicio.motivo}.`);
+    const tituloObjeto = env.E2E_ITEM_TITLE ?? '';
+    if (!tituloSeguro(tituloObjeto))
+      throw new EntornoError(
+        `E2E_ITEM_TITLE («${tituloObjeto}») trae caracteres especiales de expresión regular (\\ ^ $ . * + ? ( ) [ ] { } |); usa un objeto de demostración con un título sin ellos.`,
+      );
 
     // 2) adb y dispositivo físico.
     const adb = run('adb', ['devices', '-l']);
@@ -175,6 +275,8 @@ export function main(argv, deps = {}) {
     // 4) Cuenta de prueba efímera: variables de entorno o valores generados para esta corrida.
     const email = env.E2E_EMAIL || `vaiven.e2e.${ahora().getTime()}@example.com`;
     const password = env.E2E_PASSWORD || `Aa1-${credencialAleatoria()}`;
+    // Marca única de la corrida: título del objeto que se publica y texto del mensaje del chat.
+    const corrida = String(ahora().getTime());
     const fecha = ahora().toISOString().replace(/[:.]/g, '-');
     const informe = join(raiz, 'docs', 'calidad', 'dispositivo', `informe-${fecha}.xml`);
     const args = [
@@ -195,9 +297,16 @@ export function main(argv, deps = {}) {
       '-e',
       `E2E_PASSWORD=${password}`,
       '-e',
-      `E2E_ITEM_TITLE=${env.E2E_ITEM_TITLE ?? ''}`,
+      `E2E_ITEM_TITLE=${tituloObjeto}`,
+      '-e',
+      `E2E_CHAT_EMAIL=${env.E2E_CHAT_EMAIL ?? ''}`,
+      '-e',
+      `E2E_CHAT_PASSWORD=${env.E2E_CHAT_PASSWORD ?? ''}`,
+      '-e',
+      `E2E_RUN_ID=${corrida}`,
     ];
     log(`Dispositivo: ${objetivo.serial} · Maestro ${version} · modo ${opts.modo}`);
+    for (const aviso of avisosDeVariables(env)) err(`⚠ ${aviso}`);
     const r = run('maestro', args);
     if (r.stdout) log(String(r.stdout));
     if (r.stderr) err(String(r.stderr));
@@ -213,9 +322,12 @@ export function main(argv, deps = {}) {
           modo: opts.modo,
           dispositivo: { serial: objetivo.serial, modelo, fisico: !objetivo.emulador },
           maestro: version,
-          api: { host: juicio.host, fuente: api.fuente },
+          api: { host: juicio.clave, fuente: api.fuente, aceptadaPor: juicio.motivo },
           comando:
-            'maestro --device <serial> test .maestro --format junit -e APP_ID -e APP_LINK -e E2E_EMAIL -e E2E_PASSWORD (valores omitidos)',
+            'maestro --device <serial> test .maestro --format junit -e APP_ID -e APP_LINK -e E2E_EMAIL -e E2E_PASSWORD -e E2E_ITEM_TITLE -e E2E_CHAT_EMAIL -e E2E_CHAT_PASSWORD -e E2E_RUN_ID (valores omitidos)',
+          variablesFaltantes: VARIABLES_DE_DEMOSTRACION.filter(({ nombre }) => !env[nombre]).map(
+            ({ nombre }) => nombre,
+          ),
           informe: informe.replace(raiz, '').replace(/\\/g, '/').replace(/^\//, ''),
           codigoDeSalida: r.status,
           resultado: exito ? 'verde' : 'fallo',

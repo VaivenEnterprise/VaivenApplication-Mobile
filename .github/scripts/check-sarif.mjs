@@ -9,7 +9,7 @@ for(const file of files) for(const run of JSON.parse(fs.readFileSync(file,'utf8'
   for(const result of run.results||[]) {
     const rule=rules.find(r=>r.id===result.ruleId);
     const severity=Number(rule?.properties?.['security-severity']||0);
-    if(severity>=7||result.level==='error') {console.error('CodeQL bloquea: '+result.ruleId+' (severity '+severity+')'); failures++;}
+    if(severity>=7||result.level==='error') {const at=result.locations?.[0]?.physicalLocation; console.error('CodeQL bloquea: '+result.ruleId+' (severity '+severity+') en '+at?.artifactLocation?.uri+':'+at?.region?.startLine); failures++;}
   }
 }
 if(failures) process.exitCode=1;

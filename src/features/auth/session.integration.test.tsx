@@ -31,6 +31,7 @@ jest.mock('expo-secure-store', () => ({
 const APP_DIR = path.resolve(__dirname, '../../app');
 const register = es.auth.register;
 const login = es.auth.login;
+const verify = es.accountEmail.verify;
 
 // El recorrido completo monta el árbol real varias veces; con cobertura y carga puede pasar de 5 s.
 const LONG_TEST_MS = 30_000;
@@ -45,7 +46,7 @@ afterEach(() => jest.restoreAllMocks());
 
 describe('sesión de punta a punta', () => {
   it(
-    'registro → pestañas → cerrar sesión → inicio de sesión → pestañas',
+    'registro → confirmar correo → inicio de sesión → pestañas → cerrar sesión → inicio de sesión',
     async () => {
       const store = installMemorySecureStore();
       const api = installFakeApi({
@@ -54,6 +55,8 @@ describe('sesión de punta a punta', () => {
           status: 201,
           body: { user: fakeUser, tokens: fakeTokens(1) },
         }),
+        'POST /auth/email-verification/request': () => ({ status: 202 }),
+        'POST /auth/email-verification/confirm': () => ({ status: 204 }),
         'POST /auth/logout': () => ({ status: 204 }),
         'POST /auth/login': () => ok({ user: fakeUser, tokens: fakeTokens(3) }),
       });
@@ -72,14 +75,34 @@ describe('sesión de punta a punta', () => {
       await fireEvent.press(screen.getByRole('checkbox', { name: /Acepto los/ }));
       await fireEvent.press(screen.getByRole('button', { name: register.submit }));
 
+      // Confirmar correo: sin pestañas ni sesión guardada; el código se pide solo con el token del registro
+      await waitFor(() => expect(screen).toHavePathname('/confirmar-correo'));
+      expect(await screen.findByText(verify.sent)).toBeTruthy();
+      expect(screen.queryByRole('tab')).toBeNull();
+      expect(store.has(REFRESH_TOKEN_KEY)).toBe(false);
+      const requested = api.calls.find((c) => c.path === '/auth/email-verification/request');
+      expect(requested?.authorization).toBe('Bearer access-1');
+      await fireEvent.changeText(screen.getByLabelText(verify.code), '12345678');
+      await fireEvent.press(screen.getByRole('button', { name: verify.submit }));
+
+      // Inicio de sesión con el aviso; la sesión del registro se cerró en el servidor
+      await waitFor(() => expect(screen).toHavePathname('/login'), { timeout: 5_000 });
+      expect(await screen.findByText(verify.signInNow)).toBeTruthy();
+      expect(getAccessToken()).toBeNull();
+      expect(api.calls.find((call) => call.path === '/auth/logout')?.body).toEqual({
+        refreshToken: 'refresh-1',
+      });
+      await fireEvent.changeText(await screen.findByLabelText(login.email), 'ana@example.com');
+      await fireEvent.changeText(screen.getByLabelText(login.password), 'secreto123');
+      await fireEvent.press(screen.getByRole('button', { name: login.submit }));
+
       // Pestañas: Inicio con el saludo, token de refresco guardado y de acceso solo en memoria
       expect(await screen.findByRole('tab', { name: es.tabs.home })).toBeTruthy();
       await waitFor(() => expect(screen).toHavePathname('/inicio'));
       expect(await screen.findByText(`${es.inicio.greeting} Ana`)).toBeTruthy();
-      expect(store.get(REFRESH_TOKEN_KEY)).toBe('refresh-1');
-      expect(getAccessToken()).toBe('access-1');
-      expect(JSON.stringify([...store.values()])).not.toContain('access-1');
-      expect(screen.queryByRole('button', { name: register.submit })).toBeNull();
+      expect(store.get(REFRESH_TOKEN_KEY)).toBe('refresh-3');
+      expect(getAccessToken()).toBe('access-3');
+      expect(JSON.stringify([...store.values()])).not.toContain('access-3');
 
       // Cerrar sesión desde Perfil
       await fireEvent.press(screen.getByRole('tab', { name: es.tabs.profile }));
@@ -87,17 +110,7 @@ describe('sesión de punta a punta', () => {
       await waitFor(() => expect(screen).toHavePathname('/login'));
       expect(store.has(REFRESH_TOKEN_KEY)).toBe(false);
       expect(getAccessToken()).toBeNull();
-      expect(api.calls.find((call) => call.path === '/auth/logout')?.body).toEqual({
-        refreshToken: 'refresh-1',
-      });
       expect(screen.queryByRole('tab')).toBeNull();
-
-      // Volver a entrar
-      await fireEvent.changeText(await screen.findByLabelText(login.email), 'ana@example.com');
-      await fireEvent.changeText(screen.getByLabelText(login.password), 'secreto123');
-      await fireEvent.press(screen.getByRole('button', { name: login.submit }));
-      expect(await screen.findByRole('tab', { name: es.tabs.home })).toBeTruthy();
-      expect(store.get(REFRESH_TOKEN_KEY)).toBe('refresh-3');
     },
     LONG_TEST_MS,
   );
@@ -112,6 +125,35 @@ describe('sesión de punta a punta', () => {
     expect(await screen.findByRole('tab', { name: es.tabs.home })).toBeTruthy();
     expect(api.calls.filter((call) => call.path === '/auth/refresh')).toHaveLength(1);
   });
+
+  // Spec 021-T014 (RF-13, B-5): sin red al arrancar, la sesión guardada espera; nunca el login.
+  it(
+    'con una sesión guardada y sin red, muestra «Sin conexión» (no el login) y entra al volver la red',
+    async () => {
+      const store = installMemorySecureStore({ [REFRESH_TOKEN_KEY]: 'refresh-1' });
+      let online = false;
+      installFakeApi({
+        ...baseApi,
+        'POST /auth/refresh': () => {
+          if (!online) throw new TypeError('Network request failed');
+          return ok({ tokens: fakeTokens(2) });
+        },
+      });
+      await renderRouter(APP_DIR);
+      expect(
+        await screen.findByRole('header', { name: es.auth.restoreOffline.title }),
+      ).toBeTruthy();
+      expect(screen.queryByLabelText(login.email)).toBeNull();
+      expect(store.get(REFRESH_TOKEN_KEY)).toBe('refresh-1');
+      expect(getAccessToken()).toBeNull();
+
+      online = true;
+      await fireEvent.press(screen.getByRole('button', { name: es.common.retry }));
+      expect(await screen.findByRole('tab', { name: es.tabs.home })).toBeTruthy();
+      expect(store.get(REFRESH_TOKEN_KEY)).toBe('refresh-2');
+    },
+    LONG_TEST_MS,
+  );
 });
 
 describe('refresco concurrente (P-03)', () => {

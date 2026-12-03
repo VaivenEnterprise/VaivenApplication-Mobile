@@ -1,5 +1,6 @@
 # RF-07 · Inicio de sesión con la cuenta creada en 00. Credenciales incorrectas no entran.
 appId: ${APP_ID}
+name: 01-login
 ---
 - launchApp:
     clearState: true
@@ -10,7 +11,9 @@ appId: ${APP_ID}
 - tapOn: 'tu@correo.com'
 - inputText: ${E2E_EMAIL}
 - tapOn: 'Tu contraseña'
-- inputText: 'contraseña-incorrecta-1'
+# Corta y sin acentos: Maestro no escribe «ñ» en Android y, con un texto largo, el toque siguiente deja
+# el cursor a la mitad y `eraseText` no lo borra todo.
+- inputText: 'mala-123'
 - hideKeyboard
 - tapOn: 'Iniciar sesión'
 - assertVisible: 'El correo o la contraseña no son correctos.'

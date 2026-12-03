@@ -1,4 +1,35 @@
-# Informe de pruebas — spec 016
+# Informe de pruebas — spec 016 (actualizado por la 021)
+
+## 0. Actualización spec 021 · T028 (2026-11-30)
+
+Corridas hechas el 2026-11-30 en la rama `spec/SPEC-21` (Claude con el rol `qa-mobile`). Las secciones 1 a 8 son el informe original de la 016 (2026-11-25) y se conservan como historia; **el conteo vigente es este**.
+
+**Comando:** `npm run test:report` · **Evidencia:** `docs/calidad/conteo.json` (`fecha: 2026-11-30T16:09:00.664Z`, `noEjecutadas: []`) y `coverage/jest-resultados.json`.
+
+| Tipo | Suites | Casos | Pasaron | Fallaron | Omitidas |
+|---|---:|---:|---:|---:|---:|
+| unitarias | 125 | 1 744 | 1 744 | 0 | 0 |
+| integración | 17 | 105 | 105 | 0 | 0 |
+| seguridad | 16 | 169 | 169 | 0 | 0 |
+| **Total** | **158** | **2 018** | **2 018** | **0** | **0** |
+
+**Cobertura sobre los archivos medidos:** sentencias **98,84 %**, ramas **94,85 %**, funciones **99,25 %**, líneas **99,89 %**. Archivos medidos: **43 de 372 (11,6 %)**. La cobertura es la de esos 43 archivos, **no la de toda la app**. La cifra de la 016 (99,65 %) usaba otra base y no se puede comparar con esta.
+
+**Fallo encontrado y corregido en esta corrida:** la primera ejecución dio 1 caso fallido (`src/__e2e__/contract-coverage.test.ts`, 021-T031). El backend publicó en `openapi.yaml` cuatro operaciones nuevas de su spec 023: `POST /auth/email-verification/{request,confirm}` y `POST /auth/password-reset/{request,confirm}`. Esas operaciones no estaban clasificadas en `docs/calidad/contrato-endpoints.md` y ahora quedan como **pendiente**, porque falta una spec móvil que las consuma. La prueba cumplió su función y la segunda corrida quedó en verde.
+
+| Verificación | Comando | Resultado real (2026-11-30) |
+|---|---|---|
+| Tipos | `npm run typecheck` | sin errores |
+| Estilo | `npm run lint` | sin salida (`--max-warnings 0`) |
+| Conteo y cobertura | `npm run test:report` | 158/158 suites, 2 018/2 018 casos; 0 no ejecutadas |
+| Solo seguridad | `npm run test:security` | 16/16 suites, 169/169 casos |
+| Scripts Node | `npm run test:scripts` | 64/64 en verde |
+| Contrato en vivo | `npm run test:contract` | 3 GET contra `https://vaiven-staging.westus2.cloudapp.azure.com:8443` en verde (`/healthz`, `/readyz`, `/api/v1/meta`) |
+| Suite en teléfono | `npm run test:device` | **no ejecutado**: en esta máquina no hay `adb`, Maestro ni teléfono (021-T026 bloqueada) |
+| Compresión HTTP | `src/__e2e__/compression.integration.test.ts` | **no ejecutado**: la compresión no está en staging (021-T035 bloqueada) |
+| Evidencia de las specs 003–012 en teléfono | capturas | **no ejecutado** (021-T027, depende de T026) |
+
+Este informe se rehace cuando T026 y T027 tengan su corrida en el teléfono.
 
 **Fecha del informe:** 2026-11-25 · **Estado:** la parte documental (T010) y las verificaciones locales (T011) están ejecutadas; **T010 y T011 siguen sin marcar** porque la corrida en teléfono (T009 / CA-07) está **no ejecutada**. Este informe no afirma que la spec esté cerrada.
 
@@ -56,9 +87,10 @@ Generado con `node scripts/screens-report.mjs --out docs/calidad/pantallas.md` e
 | S-08 | M6 | `src/__arch__/rules.security.test.ts` |
 | S-09 | M4 | `src/features/auth/schemas.security.test.ts` |
 | S-10 | M4 | `src/lib/api/moderation.security.test.ts` |
-| S-11 | M4 | `src/features/images/upload.security.test.ts` |
-| S-12 | M2 · M8 | `src/__arch__/rules.security.test.ts` (incluye casos negativos en memoria, CA-04) |
+| S-11 | M4 | `src/features/images/upload.security.test.ts` (S-11g/h, spec 021-T013: la subida solo va a la API de Cloudinary por https; cualquier otro destino se rechaza sin abrir conexión) |
+| S-12 | M2 · M8 | `src/__arch__/rules.security.test.ts` (incluye casos negativos en memoria, CA-04; spec 021: S-12n sin copia de seguridad, S-12o R8, S-08b con los permisos bloqueados) |
 | S-13 | M3 · M4 | `src/features/notifications/push.security.test.ts`; el registro del token lo cubren además `usePushRegistration.test.tsx` y `NotificationsBootstrap.test.tsx` |
+| S-14 | M3 · M9 | `src/features/auth/sessionProtection.security.test.tsx` (spec 021-T015): capturas bloqueadas en pantallas sensibles (S-14a), inactividad de 15 min (S-14b, S-14c), bloqueo con biometría opcional (S-14d) y marca solo en el almacén seguro (S-14e). Excepción formal de pinning, root y Play Integrity en `seguridad-nivel.md` |
 
 **Otras pruebas con aserciones de seguridad** (conservadas, no movidas ni debilitadas): `session.test.tsx`, `notifications.integration.test.tsx`, `chat` y `items`. La columna OWASP es cobertura por categoría, **no una certificación**.
 

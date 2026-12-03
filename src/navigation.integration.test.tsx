@@ -171,11 +171,11 @@ describe('pestañas (RF-05, RF-13)', () => {
     expect(await screen.findByText(es.items.list.emptyTitle)).toBeTruthy();
   });
 
-  it('las rutas de publicar y editar objeto existen dentro de Mis objetos', async () => {
+  it('publicar vive en Mis objetos y editar junto al detalle del objeto (021-T037)', async () => {
     await openSignedIn();
     await testRouter.navigate('/mis-objetos/nuevo');
     expect(await screen.findByRole('header', { name: es.items.form.createTitle })).toBeTruthy();
-    await testRouter.navigate('/mis-objetos/abc/editar');
+    await testRouter.navigate('/objeto/abc/editar');
     expect(await screen.findByText(es.items.detail.notFoundTitle)).toBeTruthy();
   });
 
@@ -219,5 +219,68 @@ describe('pestañas (RF-05, RF-13)', () => {
     await testRouter.navigate('/proyecto/no-existe');
     expect(await screen.findByText(es.bookings.guide.notFoundTitle)).toBeTruthy();
     expect(screen.queryByText(es.tabs.placeholder.project)).toBeNull();
+  });
+});
+
+describe('registro → revisar correo → login (spec 023)', () => {
+  const t = es.accountEmail.link;
+
+  async function register() {
+    const r = es.auth.register;
+    await renderRouter(APP_DIR, { initialUrl: '/register' });
+    await fireEvent.changeText(await screen.findByLabelText(r.name), 'Ana López');
+    await fireEvent.changeText(screen.getByLabelText(r.email), 'ana@example.com');
+    await fireEvent.changeText(screen.getByLabelText(r.password), 'una-contrasena');
+    await fireEvent.changeText(screen.getByLabelText(r.confirm), 'una-contrasena');
+    await fireEvent.press(screen.getByRole('checkbox', { name: r.adult }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: /Acepto los/ }));
+    await fireEvent.press(screen.getByRole('button', { name: r.submit }));
+  }
+
+  it('tras crear la cuenta pide revisar el correo y desde ahí lleva al login (CA-01)', async () => {
+    installMemorySecureStore();
+    installFakeApi({
+      'POST /auth/register': () => ({
+        status: 201,
+        body: { user: fakeUser, verificationRequired: true },
+      }),
+    });
+    await register();
+    expect(await screen.findByText(t.title)).toBeTruthy();
+    expect(screen.getByText(new RegExp(fakeUser.email))).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole('button', { name: t.toLogin }));
+    await waitFor(() => expect(screen).toHavePathname('/login'));
+  });
+
+  it('llegando desde el login, «Ir a iniciar sesión» funciona al primer toque (CA-01)', async () => {
+    installMemorySecureStore();
+    installFakeApi({
+      'POST /auth/register': () => ({
+        status: 201,
+        body: { user: fakeUser, verificationRequired: true },
+      }),
+    });
+    const r = es.auth.register;
+    await renderRouter(APP_DIR);
+    await fireEvent.press(await screen.findByRole('link', { name: es.auth.login.createOne }));
+    await fireEvent.changeText(await screen.findByLabelText(r.name), 'Ana López');
+    await fireEvent.changeText(screen.getByLabelText(r.email), 'ana@example.com');
+    await fireEvent.changeText(screen.getByLabelText(r.password), 'una-contrasena');
+    await fireEvent.changeText(screen.getByLabelText(r.confirm), 'una-contrasena');
+    await fireEvent.press(screen.getByRole('checkbox', { name: r.adult }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: /Acepto los/ }));
+    await fireEvent.press(screen.getByRole('button', { name: r.submit }));
+
+    await fireEvent.press(await screen.findByRole('button', { name: t.toLogin }));
+    await waitFor(() => expect(screen).toHavePathname('/login'));
+    expect(screen.queryByText(t.title)).toBeNull();
+  });
+
+  it('el enlace vaiven://login?verified=1 abre el login con el aviso (CA-03)', async () => {
+    installMemorySecureStore();
+    installFakeApi({});
+    await renderRouter(APP_DIR, { initialUrl: '/login?verified=1' });
+    expect(await screen.findByText(t.returned)).toBeTruthy();
   });
 });

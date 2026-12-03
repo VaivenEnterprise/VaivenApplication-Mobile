@@ -141,13 +141,85 @@ describe('restauración al arrancar (CA-02)', () => {
     expect(getAccessToken()).toBeNull();
   });
 
-  it('sin red conserva el token para el próximo arranque', async () => {
+  // Spec 021-T014 (RF-13, B-5): sin red no se muestra el login; la sesión guardada espera.
+  it('sin red conserva el token y espera sin conexión, sin mostrar el login', async () => {
     jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Network request failed'));
     const { wrapper } = setup('refresh-1');
     const { result } = await renderHook(() => useSession(), { wrapper });
-    await waitFor(() => expect(result.current.status).toBe('signedOut'));
+    await waitFor(() => expect(result.current.restoreOffline).toBe(true));
+    expect(result.current.status).toBe('loading');
+    expect(result.current.user).toBeNull();
     expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBe('refresh-1');
     expect(result.current.suspension).toBeNull();
+  });
+
+  it('con el servidor caído (5xx) también espera sin conexión y conserva el token', async () => {
+    route('/auth/refresh', () => error(503, 'internal_error'));
+    const { wrapper } = setup('refresh-1');
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.restoreOffline).toBe(true));
+    expect(result.current.status).toBe('loading');
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBe('refresh-1');
+  });
+
+  it('al reintentar con red restaura la sesión con el token guardado', async () => {
+    const offline = jest
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValueOnce(new TypeError('Network request failed'));
+    route('/auth/refresh', () => reply(200, { tokens: tokens(2) }));
+    route('/me', () => reply(200, user));
+    const { wrapper } = setup('refresh-1');
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.restoreOffline).toBe(true));
+    expect(offline).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      result.current.retryRestore();
+    });
+    await waitFor(() => expect(result.current.status).toBe('signedIn'));
+    expect(result.current.restoreOffline).toBe(false);
+    expect(result.current.user?.displayName).toBe('Ana López');
+    expect(JSON.parse(callsTo('/auth/refresh')[0]?.init.body as string)).toEqual({
+      refreshToken: 'refresh-1',
+    });
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBe('refresh-2');
+  });
+
+  it('al reintentar, un 401 cierra la sesión y borra el token', async () => {
+    jest.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new TypeError('Network request failed'));
+    route('/auth/refresh', () => error(401, 'unauthorized'));
+    const { wrapper } = setup('refresh-1');
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.restoreOffline).toBe(true));
+    await act(async () => {
+      result.current.retryRestore();
+    });
+    await waitFor(() => expect(result.current.status).toBe('signedOut'));
+    expect(result.current.restoreOffline).toBe(false);
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
+  });
+
+  it('dos reintentos seguidos renuevan una sola vez (no reutiliza el token)', async () => {
+    jest.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new TypeError('Network request failed'));
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    route('/auth/refresh', async () => {
+      await gate;
+      return reply(200, { tokens: tokens(2) });
+    });
+    route('/me', () => reply(200, user));
+    const { wrapper } = setup('refresh-1');
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.restoreOffline).toBe(true));
+    await act(async () => {
+      result.current.retryRestore();
+      result.current.retryRestore();
+    });
+    release();
+    await waitFor(() => expect(result.current.status).toBe('signedIn'));
+    expect(callsTo('/auth/refresh')).toHaveLength(1);
   });
 
   it('cuenta suspendida al restaurar: muestra la suspensión y borra el token', async () => {
@@ -215,24 +287,30 @@ describe('signIn y signUp (CA-01)', () => {
     expect(result.current.suspension).toBeNull();
   });
 
-  it('signUp envía el registro sin la confirmación y abre la sesión', async () => {
+  const signUpInput = {
+    displayName: 'Ana López',
+    email: 'ana@example.com',
+    password: 'una-contrasena-larga',
+    confirmPassword: 'una-contrasena-larga',
+    isAdult: true,
+    acceptTerms: true,
+  };
+
+  it('signUp envía el registro sin la confirmación y NO abre la sesión: queda por confirmar el correo', async () => {
     route('/auth/register', () => reply(201, { user, tokens: tokens(1) }));
     const { wrapper } = setup();
     const { result } = await renderHook(() => useSession(), { wrapper });
     await waitFor(() => expect(result.current.status).toBe('signedOut'));
 
     await act(async () => {
-      await result.current.signUp({
-        displayName: 'Ana López',
-        email: 'ana@example.com',
-        password: 'una-contrasena-larga',
-        confirmPassword: 'una-contrasena-larga',
-        isAdult: true,
-        acceptTerms: true,
-      });
+      await result.current.signUp(signUpInput);
     });
 
-    expect(result.current.status).toBe('signedIn');
+    expect(result.current.status).toBe('signedOut');
+    expect(result.current.user).toBeNull();
+    expect(result.current.pendingVerification).toEqual(user);
+    // El refresh token del registro no se guarda: cerrar la app no deja una sesión abierta.
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
     expect(JSON.parse(callsTo('/auth/register')[0]?.init.body as string)).toEqual({
       email: 'ana@example.com',
       password: 'una-contrasena-larga',
@@ -240,6 +318,47 @@ describe('signIn y signUp (CA-01)', () => {
       acceptTerms: true,
       isAdult: true,
     });
+  });
+
+  it('finishSignUp(true) cierra la sesión del registro en el servidor y deja el aviso para el login', async () => {
+    route('/auth/register', () => reply(201, { user, tokens: tokens(1) }));
+    route('/auth/logout', () => new Response(null, { status: 204 }));
+    const { wrapper } = setup();
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.status).toBe('signedOut'));
+    await act(async () => {
+      await result.current.signUp(signUpInput);
+    });
+
+    await act(async () => {
+      await result.current.finishSignUp(true);
+    });
+
+    expect(result.current.pendingVerification).toBeNull();
+    expect(result.current.signedOutReason).toBe('emailVerified');
+    expect(result.current.status).toBe('signedOut');
+    expect(JSON.parse(callsTo('/auth/logout')[0]?.init.body as string)).toEqual({
+      refreshToken: 'refresh-1',
+    });
+  });
+
+  it('finishSignUp(false) (volver sin confirmar) no muestra aviso en el login', async () => {
+    route('/auth/register', () => reply(201, { user, tokens: tokens(1) }));
+    route('/auth/logout', () => new Response(null, { status: 204 }));
+    const { wrapper } = setup();
+    const { result } = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(result.current.status).toBe('signedOut'));
+    await act(async () => {
+      await result.current.signUp(signUpInput);
+    });
+
+    await act(async () => {
+      await result.current.finishSignUp(false);
+    });
+
+    expect(result.current.pendingVerification).toBeNull();
+    expect(result.current.signedOutReason).toBeNull();
+    expect(callsTo('/auth/logout')).toHaveLength(1);
   });
 
   it('signUp con 409 (correo usado) propaga el error', async () => {
@@ -260,6 +379,78 @@ describe('signIn y signUp (CA-01)', () => {
       ).rejects.toMatchObject({ status: 409 });
     });
     expect(result.current.status).toBe('signedOut');
+  });
+});
+
+describe('verificación obligatoria del correo (spec 023)', () => {
+  const unverified = [{ field: 'email', issue: 'email_not_verified' }];
+  const input = {
+    displayName: 'Ana López',
+    email: 'ana@example.com',
+    password: 'una-contrasena-larga',
+    confirmPassword: 'una-contrasena-larga',
+    isAdult: true,
+    acceptTerms: true,
+  };
+
+  async function signedOut(initialToken?: string) {
+    const { wrapper } = setup(initialToken);
+    const hook = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(hook.result.current.status).toBe('signedOut'));
+    return hook;
+  }
+
+  it('registro sin tokens: no abre sesión y deja el correo por verificar (CA-01)', async () => {
+    route('/auth/register', () => reply(201, { user, verificationRequired: true }));
+    const { result } = await signedOut();
+
+    await act(async () => {
+      await result.current.signUp(input);
+    });
+
+    expect(result.current.status).toBe('signedOut');
+    expect(result.current.unverifiedEmail).toBe(user.email);
+    expect(result.current.pendingVerification).toBeNull();
+    expect(getAccessToken()).toBeNull();
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
+  });
+
+  it('login sin verificar: guarda el correo y NO muestra «cuenta suspendida» (CA-02)', async () => {
+    route('/auth/login', () => error(403, 'forbidden', unverified));
+    const { result } = await signedOut();
+
+    await act(async () => {
+      await expect(
+        result.current.signIn({ email: 'ana@example.com', password: '12345678' }),
+      ).rejects.toMatchObject({ status: 403 });
+    });
+
+    expect(result.current.suspension).toBeNull();
+    expect(result.current.unverifiedEmail).toBe('ana@example.com');
+  });
+
+  it('al entrar ya verificado se olvida el correo pendiente (CA-03)', async () => {
+    route('/auth/register', () => reply(201, { user, verificationRequired: true }));
+    route('/auth/login', () => reply(200, { user, tokens: tokens(1) }));
+    const { result } = await signedOut();
+    await act(async () => {
+      await result.current.signUp(input);
+    });
+
+    await act(async () => {
+      await result.current.signIn({ email: 'ana@example.com', password: '12345678' });
+    });
+
+    expect(result.current.status).toBe('signedIn');
+    expect(result.current.unverifiedEmail).toBeNull();
+  });
+
+  it('una sesión guardada sin verificar se cierra sin «cuenta suspendida» (CA-05)', async () => {
+    route('/auth/refresh', () => error(403, 'forbidden', unverified));
+    const { result } = await signedOut('refresh-viejo');
+
+    expect(result.current.suspension).toBeNull();
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
   });
 });
 

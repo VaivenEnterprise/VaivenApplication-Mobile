@@ -14,7 +14,7 @@ import { LoadingState } from '@/components/ui/LoadingState';
 import { Screen } from '@/components/ui/Screen';
 import { bookingsKeys, useBooking } from '@/features/bookings';
 import { QrDisplay } from '@/features/handover/components/QrDisplay';
-import { isStageConflict } from '@/features/handover/errors';
+import { conflictReason, isStageConflict } from '@/features/handover/errors';
 import { useIssueQr, useStage } from '@/features/handover/hooks';
 import { stageRoles } from '@/features/handover/roles';
 import { isConfirmed } from '@/features/handover/stageState';
@@ -23,6 +23,7 @@ import { useCountdown } from '@/features/handover/useCountdown';
 import { es } from '@/i18n/es-MX';
 import { routes } from '@/lib/routes';
 import { colors, radius, sizes, spacing } from '@/theme';
+import { useSensitiveScreen } from '@/features/auth/screenCapture';
 
 const t = es.handover.qr;
 /** Cada cuánto se pregunta si la otra persona ya escaneó (RF-12). */
@@ -86,7 +87,13 @@ function Show({ bookingId, stage, counterpart }: ShowProps) {
       </AppText>
       {issue.isError ? (
         <View style={styles.stack}>
-          <FormNotice message={isStageConflict(issue.error) ? t.failedConflict : t.failed} />
+          <FormNotice
+            message={
+              isStageConflict(issue.error)
+                ? (conflictReason(issue.error) ?? t.failedConflict)
+                : t.failed
+            }
+          />
           {isStageConflict(issue.error) ? (
             <Button
               label={t.editEvidence}
@@ -138,6 +145,8 @@ function Show({ bookingId, stage, counterpart }: ShowProps) {
  * evidencia registrada no se genera nada: se pide registrarla primero.
  */
 export function QrScreen({ bookingId, stage }: QrScreenProps) {
+  // Spec 021-T015 (RF-14, S-14a): pantalla sensible, sin capturas ni grabación.
+  useSensitiveScreen();
   const router = useRouter();
   const query = useBooking(bookingId);
   const booking = query.data;

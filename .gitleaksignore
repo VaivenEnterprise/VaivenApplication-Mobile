@@ -12,3 +12,6 @@ src/test/fakeHandover.ts:generic-api-key:36
 # Solo estas coincidencias históricas del commit original.
 778a8520b6d441138f0ea6d8652e3445464e4f4e:src/features/auth/screens/LoginScreen.security.test.tsx:generic-api-key:20
 778a8520b6d441138f0ea6d8652e3445464e4f4e:src/features/auth/screens/RegisterScreen.security.test.tsx:generic-api-key:28
+# Contraseñas sintéticas de pruebas (escaneo de archivos actuales).
+src/features/auth/screens/LoginScreen.security.test.tsx:generic-api-key:21
+src/features/auth/screens/RegisterScreen.security.test.tsx:generic-api-key:28

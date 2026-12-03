@@ -55,6 +55,11 @@ describe('isAuthPath', () => {
     ['/auth', true],
     ['/me', false],
     ['/authors', false],
+    // Spec 022 (RF-03): la confirmación de correo es de sesión; la recuperación, pública.
+    ['/auth/email-verification/request', false],
+    ['/auth/email-verification/confirm', false],
+    ['/auth/password-reset/request', true],
+    ['/auth/password-reset/confirm', true],
   ])('%s → %s', (path, expected) => {
     expect(isAuthPath(path)).toBe(expected);
   });
