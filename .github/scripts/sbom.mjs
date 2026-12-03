@@ -8,8 +8,10 @@ export function validateSbom(bom, pkg) {
   if (bom.bomFormat !== 'CycloneDX') errors.push('El SBOM no es CycloneDX (bomFormat: ' + bom.bomFormat + ').');
   if (!bom.specVersion) errors.push('El SBOM no declara specVersion.');
   const app = bom.metadata?.component;
-  if (app?.name !== pkg.name || app?.version !== pkg.version)
-    errors.push('El SBOM describe ' + app?.name + '@' + app?.version + ', no ' + pkg.name + '@' + pkg.version + '.');
+  // `name` puede ser el de la carpeta del checkout; `bom-ref` sale de package.json.
+  const ref = app?.['bom-ref'] ?? app?.name + '@' + app?.version;
+  if (ref !== pkg.name + '@' + pkg.version || app?.version !== pkg.version)
+    errors.push('El SBOM describe ' + ref + ', no ' + pkg.name + '@' + pkg.version + '.');
   const components = Array.isArray(bom.components) ? bom.components : [];
   if (!components.length) errors.push('El SBOM no lista componentes.');
   const incomplete = components.filter(c => !c.name || !c.version || !c.purl);

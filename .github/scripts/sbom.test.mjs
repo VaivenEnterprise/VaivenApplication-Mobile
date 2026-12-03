@@ -19,3 +19,8 @@ test('falla si esta vacio, si un componente no tiene purl o si falta una depende
   assert.equal(validateSbom(bom({components: [component('@tanstack/react-query'), {name: 'zod', version: '4'}]}), pkg).errors.length, 1);
   assert.match(validateSbom(bom({components: [component('zod')]}), pkg).errors.join(), /@tanstack\/react-query/);
 });
+test('acepta el nombre de la carpeta del checkout si bom-ref es el del paquete', () => {
+  const metadata = ref => ({component: {name: 'VaivenApplication-Mobile', version: '1.1.2', 'bom-ref': ref}});
+  assert.deepEqual(validateSbom(bom({metadata: metadata('vaiven-frontend@1.1.2')}), pkg).errors, []);
+  assert.equal(validateSbom(bom({metadata: metadata('otra-app@1.1.2')}), pkg).errors.length, 1);
+});
