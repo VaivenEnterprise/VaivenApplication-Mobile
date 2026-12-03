@@ -31,7 +31,7 @@ jobs:
           node-version: '22'
       - run: node --test .github/scripts/policy.test.mjs
       - run: node --test .github/scripts/audit.test.mjs
-      - run: node --test .github/scripts/sbom.test.mjs .github/scripts/mobsf.test.mjs .github/scripts/release.test.mjs
+      - run: node --test .github/scripts/sbom.test.mjs .github/scripts/mobsf.test.mjs .github/scripts/release.test.mjs .github/scripts/dast.test.mjs
       - run: node .github/scripts/policy.mjs
 
   quality:
