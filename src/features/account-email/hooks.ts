@@ -5,6 +5,7 @@ import {
   confirmPasswordReset,
   requestEmailVerification,
   requestPasswordReset,
+  resendVerificationEmail,
 } from './api';
 import type { PasswordResetConfirmRequest } from './schemas';
 
@@ -20,6 +21,10 @@ export function useConfirmEmailVerification() {
     mutationFn: (code: string) => confirmEmailVerification(code),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: authKeys.me }),
   });
+}
+
+export function useResendVerificationEmail() {
+  return useMutation({ mutationFn: (email: string) => resendVerificationEmail(email) });
 }
 
 export function useRequestPasswordReset() {

@@ -382,6 +382,78 @@ describe('signIn y signUp (CA-01)', () => {
   });
 });
 
+describe('verificación obligatoria del correo (spec 023)', () => {
+  const unverified = [{ field: 'email', issue: 'email_not_verified' }];
+  const input = {
+    displayName: 'Ana López',
+    email: 'ana@example.com',
+    password: 'una-contrasena-larga',
+    confirmPassword: 'una-contrasena-larga',
+    isAdult: true,
+    acceptTerms: true,
+  };
+
+  async function signedOut(initialToken?: string) {
+    const { wrapper } = setup(initialToken);
+    const hook = await renderHook(() => useSession(), { wrapper });
+    await waitFor(() => expect(hook.result.current.status).toBe('signedOut'));
+    return hook;
+  }
+
+  it('registro sin tokens: no abre sesión y deja el correo por verificar (CA-01)', async () => {
+    route('/auth/register', () => reply(201, { user, verificationRequired: true }));
+    const { result } = await signedOut();
+
+    await act(async () => {
+      await result.current.signUp(input);
+    });
+
+    expect(result.current.status).toBe('signedOut');
+    expect(result.current.unverifiedEmail).toBe(user.email);
+    expect(result.current.pendingVerification).toBeNull();
+    expect(getAccessToken()).toBeNull();
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
+  });
+
+  it('login sin verificar: guarda el correo y NO muestra «cuenta suspendida» (CA-02)', async () => {
+    route('/auth/login', () => error(403, 'forbidden', unverified));
+    const { result } = await signedOut();
+
+    await act(async () => {
+      await expect(
+        result.current.signIn({ email: 'ana@example.com', password: '12345678' }),
+      ).rejects.toMatchObject({ status: 403 });
+    });
+
+    expect(result.current.suspension).toBeNull();
+    expect(result.current.unverifiedEmail).toBe('ana@example.com');
+  });
+
+  it('al entrar ya verificado se olvida el correo pendiente (CA-03)', async () => {
+    route('/auth/register', () => reply(201, { user, verificationRequired: true }));
+    route('/auth/login', () => reply(200, { user, tokens: tokens(1) }));
+    const { result } = await signedOut();
+    await act(async () => {
+      await result.current.signUp(input);
+    });
+
+    await act(async () => {
+      await result.current.signIn({ email: 'ana@example.com', password: '12345678' });
+    });
+
+    expect(result.current.status).toBe('signedIn');
+    expect(result.current.unverifiedEmail).toBeNull();
+  });
+
+  it('una sesión guardada sin verificar se cierra sin «cuenta suspendida» (CA-05)', async () => {
+    route('/auth/refresh', () => error(403, 'forbidden', unverified));
+    const { result } = await signedOut('refresh-viejo');
+
+    expect(result.current.suspension).toBeNull();
+    expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
+  });
+});
+
 describe('signOut (RF-07)', () => {
   async function signedIn() {
     route('/auth/login', () => reply(200, { user, tokens: tokens(1) }));

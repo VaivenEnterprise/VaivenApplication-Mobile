@@ -18,6 +18,14 @@ export async function confirmEmailVerification(code: string): Promise<void> {
   });
 }
 
+/** Pública (spec 023): reenvía el enlace «Verificar mi correo»; 202 exista o no la cuenta. */
+export async function resendVerificationEmail(email: string): Promise<void> {
+  await request('/auth/email-verification/resend', z.null(), {
+    method: 'POST',
+    body: JSON.stringify({ email }),
+  });
+}
+
 /** Pública: la respuesta es la misma exista o no la cuenta (202). */
 export async function requestPasswordReset(email: string): Promise<void> {
   await request('/auth/password-reset/request', z.null(), {

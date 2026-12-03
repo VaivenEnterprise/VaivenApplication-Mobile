@@ -59,11 +59,25 @@ export function CodeField(props: CodeFieldProps) {
   );
 }
 
-type ResendButtonProps = { remaining: number; loading: boolean; onPress: () => void };
+type ResendButtonProps = {
+  remaining: number;
+  loading: boolean;
+  onPress: () => void;
+  /** Texto cuando ya se puede reenviar; por defecto, «Reenviar código». */
+  idleLabel?: string;
+  /** Texto de la espera, antes de los segundos. */
+  waitingLead?: string;
+};
 
-/** «Reenviar código», deshabilitado mientras corre la espera (RF-06, CA-07). */
-export function ResendButton({ remaining, loading, onPress }: ResendButtonProps) {
-  const label = remaining > 0 ? `${t.resendInLead} ${remaining} ${t.seconds}` : t.resend;
+/** Botón de reenvío, deshabilitado mientras corre la espera (RF-06, CA-07). */
+export function ResendButton({
+  remaining,
+  loading,
+  onPress,
+  idleLabel = t.resend,
+  waitingLead = t.resendInLead,
+}: ResendButtonProps) {
+  const label = remaining > 0 ? `${waitingLead} ${remaining} ${t.seconds}` : idleLabel;
   return (
     <Button
       label={label}

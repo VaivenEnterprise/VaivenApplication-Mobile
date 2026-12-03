@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -13,7 +13,7 @@ import { BrandMark } from '@/components/ui/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { Squiggle } from '@/components/ui/Squiggle';
-import { authErrorMessage } from '@/features/auth/errors';
+import { authErrorMessage, isEmailNotVerified } from '@/features/auth/errors';
 import { loginSchema, type LoginInput } from '@/features/auth/schemas';
 import { useSession } from '@/features/auth/useSession';
 import { es } from '@/i18n/es-MX';
@@ -28,6 +28,8 @@ export function LoginScreen() {
   // Spec 021-T015 (RF-14, S-14a): pantalla sensible, sin capturas ni grabación.
   useSensitiveScreen();
   const router = useRouter();
+  // Spec 023: el enlace del correo regresa con `vaiven://login?verified=1`.
+  const { verified } = useLocalSearchParams<{ verified?: string }>();
   const { signIn, signedOutReason } = useSession();
   const { height } = useWindowDimensions();
   const [formError, setFormError] = useState<string | null>(null);
@@ -42,6 +44,10 @@ export function LoginScreen() {
     try {
       await signIn(values);
     } catch (error) {
+      if (isEmailNotVerified(error)) {
+        router.push(routes.signUpVerifyEmail);
+        return;
+      }
       setFormError(authErrorMessage(error, 'login'));
     }
   });
@@ -66,6 +72,7 @@ export function LoginScreen() {
       {signedOutReason === 'emailVerified' ? (
         <Banner variant="success" message={es.accountEmail.verify.signInNow} />
       ) : null}
+      {verified === '1' ? <Banner variant="info" message={es.accountEmail.link.returned} /> : null}
       <View style={styles.form}>
         <Controller
           control={control}

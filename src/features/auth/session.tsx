@@ -16,6 +16,7 @@ import {
   confirmIdentity,
   isBiometricUnlockEnabled,
 } from '@/features/auth/biometrics';
+import { isEmailNotVerified } from '@/features/auth/errors';
 import { INACTIVITY_TIMEOUT_MS, useInactivityTimeout } from '@/features/auth/inactivity';
 import { LockScreen } from '@/features/auth/screens/LockScreen';
 import { runBeforeSignOut } from '@/features/auth/signOutHooks';
@@ -65,6 +66,11 @@ export type SessionValue = {
    * sesión: los tokens del registro quedan solo en memoria para pedir y confirmar el código.
    */
   pendingVerification: User | null;
+  /**
+   * Spec 023: correo que espera la verificación por enlace (registro sin tokens o login con 403
+   * `email_not_verified`). Solo en memoria; se olvida al entrar o cerrar sesión.
+   */
+  unverifiedEmail: string | null;
   signIn: (input: LoginInput) => Promise<void>;
   signUp: (input: RegisterInput) => Promise<void>;
   /**
@@ -88,7 +94,8 @@ export const SessionContext = createContext<SessionValue | null>(null);
  * servidor agrega `suspendedUntil` en `details`, se muestra; si no, la pantalla omite la fecha.
  */
 export function suspensionFrom(error: unknown): Suspension | null {
-  if (!(error instanceof ApiError) || error.status !== 403) return null;
+  if (!(error instanceof ApiError) || error.status !== 403 || isEmailNotVerified(error))
+    return null;
   const detail = error.details.find((item) => item.field === 'suspendedUntil');
   return { until: detail?.issue ?? null };
 }
@@ -108,6 +115,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
   const [locked, setLocked] = useState(false);
   const [signedOutReason, setSignedOutReason] = useState<SignedOutReason>(null);
   const [pendingVerification, setPendingVerification] = useState<User | null>(null);
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
   const refreshToken = useRef<string | null>(null);
   const restoreStarted = useRef(false);
   const restoring = useRef(false);
@@ -124,6 +132,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
     refreshToken.current = null;
     setUser(null);
     setPendingVerification(null);
+    setUnverifiedEmail(null);
     setLocked(false);
     setStatus('signedOut');
     queryClient.clear();
@@ -136,6 +145,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       await storeTokens(result.tokens);
       setSuspension(null);
       setSignedOutReason(null);
+      setUnverifiedEmail(null);
       setUser(result.user);
       setStatus('signedIn');
     },
@@ -222,6 +232,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       } catch (error) {
         const suspended = suspensionFrom(error);
         if (suspended !== null) setSuspension(suspended);
+        if (isEmailNotVerified(error)) setUnverifiedEmail(input.email);
         throw error;
       }
     },
@@ -234,10 +245,13 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
   const signUp = useCallback(async (input: RegisterInput) => {
     try {
       const result = await register(toRegisterRequest(input));
-      setAccessToken(result.tokens.accessToken);
-      refreshToken.current = result.tokens.refreshToken;
+      const { tokens, user: created } = result;
+      setAccessToken(tokens?.accessToken ?? null);
+      refreshToken.current = tokens?.refreshToken ?? null;
       setSignedOutReason(null);
-      setPendingVerification(result.user);
+      // Con tokens (obligación apagada) se confirma con el código; sin ellos, con el enlace.
+      setPendingVerification(tokens === undefined ? null : created);
+      setUnverifiedEmail(tokens === undefined ? created.email : null);
     } catch (error) {
       const suspended = suspensionFrom(error);
       if (suspended !== null) setSuspension(suspended);
@@ -314,6 +328,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       retryRestore,
       signedOutReason,
       pendingVerification,
+      unverifiedEmail,
       signIn,
       signUp,
       finishSignUp,
@@ -329,6 +344,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       retryRestore,
       signedOutReason,
       pendingVerification,
+      unverifiedEmail,
       signIn,
       signUp,
       finishSignUp,

@@ -23,14 +23,13 @@ name: 00-registro
 - tapOn: 'Soy mayor de edad'
 - tapOn: 'Acepto los.*'
 - tapOn: 'Crear cuenta'
-# Spec 022: el registro no abre la sesión; sigue «Confirma tu correo». El flujo no puede leer el
-# código del correo, así que vuelve atrás (lleva al login) y 01-login entra con la cuenta. Si el
-# servidor llega a exigir la confirmación (D-257), 01 fallará y habrá que usar una cuenta confirmada.
+# Spec 023: el registro no abre la sesión; sigue «Revisa tu correo». El flujo no puede abrir el
+# correo, así que va al login. 01-login necesita que alguien toque «Verificar mi correo» antes.
 - extendedWaitUntil:
-    visible: 'Confirma tu correo'
+    visible: 'Revisa tu correo'
     timeout: 30000
-- tapOn: 'Volver'
+- tapOn: 'Ir a iniciar sesión'
 - extendedWaitUntil:
     visible: 'Iniciar sesión'
     timeout: 30000
-- assertNotVisible: 'Confirma tu correo'
+- assertNotVisible: 'Revisa tu correo'

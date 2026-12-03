@@ -221,3 +221,66 @@ describe('pestañas (RF-05, RF-13)', () => {
     expect(screen.queryByText(es.tabs.placeholder.project)).toBeNull();
   });
 });
+
+describe('registro → revisar correo → login (spec 023)', () => {
+  const t = es.accountEmail.link;
+
+  async function register() {
+    const r = es.auth.register;
+    await renderRouter(APP_DIR, { initialUrl: '/register' });
+    await fireEvent.changeText(await screen.findByLabelText(r.name), 'Ana López');
+    await fireEvent.changeText(screen.getByLabelText(r.email), 'ana@example.com');
+    await fireEvent.changeText(screen.getByLabelText(r.password), 'una-contrasena');
+    await fireEvent.changeText(screen.getByLabelText(r.confirm), 'una-contrasena');
+    await fireEvent.press(screen.getByRole('checkbox', { name: r.adult }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: /Acepto los/ }));
+    await fireEvent.press(screen.getByRole('button', { name: r.submit }));
+  }
+
+  it('tras crear la cuenta pide revisar el correo y desde ahí lleva al login (CA-01)', async () => {
+    installMemorySecureStore();
+    installFakeApi({
+      'POST /auth/register': () => ({
+        status: 201,
+        body: { user: fakeUser, verificationRequired: true },
+      }),
+    });
+    await register();
+    expect(await screen.findByText(t.title)).toBeTruthy();
+    expect(screen.getByText(new RegExp(fakeUser.email))).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole('button', { name: t.toLogin }));
+    await waitFor(() => expect(screen).toHavePathname('/login'));
+  });
+
+  it('llegando desde el login, «Ir a iniciar sesión» funciona al primer toque (CA-01)', async () => {
+    installMemorySecureStore();
+    installFakeApi({
+      'POST /auth/register': () => ({
+        status: 201,
+        body: { user: fakeUser, verificationRequired: true },
+      }),
+    });
+    const r = es.auth.register;
+    await renderRouter(APP_DIR);
+    await fireEvent.press(await screen.findByRole('link', { name: es.auth.login.createOne }));
+    await fireEvent.changeText(await screen.findByLabelText(r.name), 'Ana López');
+    await fireEvent.changeText(screen.getByLabelText(r.email), 'ana@example.com');
+    await fireEvent.changeText(screen.getByLabelText(r.password), 'una-contrasena');
+    await fireEvent.changeText(screen.getByLabelText(r.confirm), 'una-contrasena');
+    await fireEvent.press(screen.getByRole('checkbox', { name: r.adult }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: /Acepto los/ }));
+    await fireEvent.press(screen.getByRole('button', { name: r.submit }));
+
+    await fireEvent.press(await screen.findByRole('button', { name: t.toLogin }));
+    await waitFor(() => expect(screen).toHavePathname('/login'));
+    expect(screen.queryByText(t.title)).toBeNull();
+  });
+
+  it('el enlace vaiven://login?verified=1 abre el login con el aviso (CA-03)', async () => {
+    installMemorySecureStore();
+    installFakeApi({});
+    await renderRouter(APP_DIR, { initialUrl: '/login?verified=1' });
+    expect(await screen.findByText(t.returned)).toBeTruthy();
+  });
+});

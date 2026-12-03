@@ -29,6 +29,8 @@ export function setSessionHandlers(next: SessionHandlers | null): void {
 
 // Spec 022 (RF-03): la confirmación de correo vive bajo `/auth` pero exige sesión.
 const SESSION_AUTH_PREFIX = '/auth/email-verification/';
+// Spec 023: el reenvío del enlace es público (todavía no hay sesión).
+const PUBLIC_RESEND_PATH = '/auth/email-verification/resend';
 
 /**
  * Las rutas `/auth/*` no llevan token ni se reintentan (evita ciclos de renovación), salvo
@@ -36,6 +38,7 @@ const SESSION_AUTH_PREFIX = '/auth/email-verification/';
  */
 export function isAuthPath(path: string): boolean {
   const normalized = path.startsWith('/') ? path : `/${path}`;
+  if (normalized === PUBLIC_RESEND_PATH) return true;
   if (normalized.startsWith(SESSION_AUTH_PREFIX)) return false;
   return normalized === '/auth' || normalized.startsWith('/auth/');
 }

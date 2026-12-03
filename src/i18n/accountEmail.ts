@@ -20,6 +20,23 @@ export const accountEmailEs = {
     /** Aviso del login al volver de confirmar; una línea, `Banner` no parte el texto. */
     signInNow: 'Correo confirmado. Inicia sesión.',
   },
+  /** Spec 023: verificación obligatoria con el enlace del correo. */
+  link: {
+    title: 'Revisa tu correo',
+    /** Va seguido del correo de la cuenta. */
+    descriptionLead: 'Para entrar, verifica tu correo. Te enviamos un enlace a',
+    steps: 'Ábrelo, toca «Verificar mi correo» y vuelve para iniciar sesión. Vence en 15 minutos.',
+    toLogin: 'Ir a iniciar sesión',
+    resend: 'Reenviar correo',
+    /** Va seguido de los segundos que faltan. */
+    resendInLead: 'Reenviar correo en',
+    resent: 'Si tu cuenta sigue sin verificar, te enviamos otro enlace.',
+    /**
+     * Aviso del login al volver desde el enlace. Condicional a propósito: la página de «enlace
+     * vencido» del servidor abre la misma dirección. Una línea: `Banner` no parte el texto.
+     */
+    returned: 'Si ya verificaste, inicia sesión.',
+  },
   reset: {
     title: 'Recupera tu contraseña',
     description: 'Escribe el correo de tu cuenta y te enviaremos un código.',

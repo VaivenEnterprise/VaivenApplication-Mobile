@@ -28,11 +28,21 @@ export const tokensSchema = z.object({
 });
 
 export const authResultSchema = z.object({ user: userSchema, tokens: tokensSchema });
+/**
+ * Spec 023: con la verificación obligatoria (backend 026) el registro responde sin `tokens`; la
+ * cuenta entra solo después de abrir el enlace del correo.
+ */
+export const registerResultSchema = z.object({
+  user: userSchema,
+  tokens: tokensSchema.optional(),
+  verificationRequired: z.boolean().optional(),
+});
 export const refreshResultSchema = z.object({ tokens: tokensSchema });
 
 export type User = z.infer<typeof userSchema>;
 export type Tokens = z.infer<typeof tokensSchema>;
 export type AuthResult = z.infer<typeof authResultSchema>;
+export type RegisterResult = z.infer<typeof registerResultSchema>;
 
 // --- Formularios ---------------------------------------------------------------
 

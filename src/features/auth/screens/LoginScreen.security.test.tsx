@@ -8,6 +8,7 @@ const mockPush = jest.fn();
 const mockSignIn = jest.fn();
 
 jest.mock('expo-router', () => ({
+  useLocalSearchParams: () => ({}),
   useRouter: () => ({ push: mockPush, replace: jest.fn(), back: jest.fn(), canGoBack: () => true }),
 }));
 jest.mock('@/features/auth/useSession', () => ({

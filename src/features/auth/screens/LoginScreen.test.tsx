@@ -3,12 +3,16 @@ import { Dimensions } from 'react-native';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { es } from '@/i18n/es-MX';
 import { ApiError } from '@/lib/api/errors';
+import { routes } from '@/lib/routes';
 
 const mockPush = jest.fn();
 const mockSignIn = jest.fn();
 let mockSignedOutReason: 'inactivity' | null = null;
 
+let mockParams: { verified?: string } = {};
+
 jest.mock('expo-router', () => ({
+  useLocalSearchParams: () => mockParams,
   useRouter: () => ({ push: mockPush, replace: jest.fn(), back: jest.fn(), canGoBack: () => true }),
 }));
 jest.mock('@/features/auth/useSession', () => ({
@@ -25,6 +29,7 @@ async function fill(email: string, password: string) {
 const submit = () => fireEvent.press(screen.getByRole('button', { name: t.submit }));
 
 beforeEach(() => {
+  mockParams = {};
   mockSignedOutReason = null;
   mockSignIn.mockReset();
   mockPush.mockReset();
@@ -176,5 +181,29 @@ describe('LoginScreen: cierre por inactividad (021-T015)', () => {
   it('sin cierre por inactividad no muestra el aviso', async () => {
     await render(<LoginScreen />);
     expect(screen.queryByText(es.auth.inactivity.signedOut)).toBeNull();
+  });
+});
+
+describe('LoginScreen: verificación del correo (spec 023)', () => {
+  it('un 403 «correo sin verificar» lleva a «Revisa tu correo» (CA-02)', async () => {
+    mockSignIn.mockRejectedValue(
+      new ApiError('forbidden', 'x', 403, 'r1', [{ field: 'email', issue: 'email_not_verified' }]),
+    );
+    await render(<LoginScreen />);
+    await fill('ana@example.com', 'una-contrasena');
+    await submit();
+    await waitFor(() => expect(mockPush).toHaveBeenCalledWith(routes.signUpVerifyEmail));
+    expect(screen.queryByText(es.errors.forbidden)).toBeNull();
+  });
+
+  it('al volver desde el enlace del correo avisa que ya puede iniciar sesión (CA-03)', async () => {
+    mockParams = { verified: '1' };
+    await render(<LoginScreen />);
+    expect(screen.getByText(es.accountEmail.link.returned)).toBeTruthy();
+  });
+
+  it('sin venir del enlace no muestra ese aviso', async () => {
+    await render(<LoginScreen />);
+    expect(screen.queryByText(es.accountEmail.link.returned)).toBeNull();
   });
 });

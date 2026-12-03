@@ -39,6 +39,8 @@ Las rutas de verificación en dos pasos (backend 019: segundo paso del `login` y
 | `POST /api/v1/auth/logout` | consumida | `src/features/auth/api.ts` |
 | `POST /api/v1/auth/email-verification/request` | consumida | `src/features/account-email/api.ts` (spec 022) |
 | `POST /api/v1/auth/email-verification/confirm` | consumida | `src/features/account-email/api.ts` (spec 022) |
+| `GET /api/v1/auth/email-verification/link` | fuera de alcance móvil | Lo abre el navegador desde el correo; regresa con `vaiven://login?verified=1` (spec 023) |
+| `POST /api/v1/auth/email-verification/resend` | consumida | `src/features/account-email/api.ts` (spec 023) |
 | `POST /api/v1/auth/password-reset/request` | consumida | `src/features/account-email/api.ts` (spec 022) |
 | `POST /api/v1/auth/password-reset/confirm` | consumida | `src/features/account-email/api.ts` (spec 022) |
 | `GET /api/v1/me` | consumida | `src/features/profile/api.ts` |

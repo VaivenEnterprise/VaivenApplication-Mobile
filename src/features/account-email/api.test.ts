@@ -3,6 +3,7 @@ import {
   confirmPasswordReset,
   requestEmailVerification,
   requestPasswordReset,
+  resendVerificationEmail,
 } from '@/features/account-email/api';
 import { resetAuthInterceptor, setAccessToken } from '@/lib/api/authInterceptor';
 import { ApiError } from '@/lib/api/errors';
@@ -61,5 +62,14 @@ describe('API de correo de cuenta (spec 022)', () => {
       code: 'service_unavailable',
     });
     await expect(requestPasswordReset('ana@example.com')).rejects.toBeInstanceOf(ApiError);
+  });
+});
+
+describe('reenvío del correo de verificación (spec 023)', () => {
+  it('es público: manda solo el correo y va sin token aunque haya uno en memoria (CA-04)', async () => {
+    const { calls } = installFakeApi({ 'POST /auth/email-verification/resend': accepted });
+    await resendVerificationEmail('ana@example.com');
+    expect(calls[0]?.authorization).toBeUndefined();
+    expect(calls[0]?.body).toEqual({ email: 'ana@example.com' });
   });
 });
