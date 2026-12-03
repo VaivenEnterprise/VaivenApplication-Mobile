@@ -94,3 +94,7 @@ Las ramas de spec existentes deben incorporar esta actualizacion desde develop p
 4. La primera ejecucion se hace con `preview`, con aprobacion explicita, y el resultado (enlace de EAS, fecha y quien aprobo) se anota en `memoria.md`.
 
 Hasta entonces, compilar sigue siendo `eas build` desde la maquina de la persona, con su aprobacion (spec 013).
+
+## DAST pasivo (spec 021, T039) — preparado y sin ejecutar
+
+`.github/workflows/dast.yml` corre OWASP ZAP (`zaproxy/zap-stable:2.16.1`) contra la API de pruebas: tres `GET` publicos (`/healthz`, `/readyz`, `/api/v1/meta`) y escaneo pasivo; sin credenciales, spider ni ataques activos. `.github/scripts/dast.mjs` exige que el host este en `scripts/e2e-allowed-hosts.json`, falla si la API no responde 200 o si ZAP no la incluye en el reporte, y bloquea alertas de riesgo medio o alto salvo las de `.github/dast-exceptions.json` (con motivo, aprobacion y vencimiento). No forma parte de `Required checks`. No cubre rutas autenticadas. Corre por PR que cambie el flujo, el verificador o las excepciones, cada semana y a mano (las dos ultimas, cuando el flujo este en la rama por defecto). La imagen esta fijada por version, no por digest.
