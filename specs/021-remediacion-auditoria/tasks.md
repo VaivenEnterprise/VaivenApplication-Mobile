@@ -247,6 +247,10 @@
   - **Bloqueada (2026-11-27):** depende de T026 y de un teléfono real manejado por la persona.
 
 ### Fase 7 — Medición y cierre
+- [ ] **T040** Firma del SBOM en el CI (a pedido de la persona, 2026-12-03)
+  - Archivos: `.github/workflows/ci.yml`, `docs/devsecops.md`, `memoria.md` (solo anexar)
+  - Aceptación: el job `SBOM` atestigua `sbom.cdx.json` con `actions/attest-build-provenance` fijada por SHA; corrida en GitHub en verde con la atestación publicada
+  - Pendiente: la corrida en GitHub
 - [ ] **T039** DAST pasivo contra la API de pruebas (a pedido de la persona, 2026-12-03)
   - Archivos: `.github/workflows/dast.yml`, `.github/scripts/dast.mjs`, `.github/scripts/dast.test.mjs`, `.github/dast-exceptions.json`, `.github/workflows/ci.yml`, `docs/devsecops.md`, `memoria.md` (solo anexar)
   - Aceptación: solo GET públicos y escaneo pasivo contra un host de `scripts/e2e-allowed-hosts.json`; bloquea riesgo medio o alto; primera corrida en GitHub en verde
@@ -268,5 +272,5 @@
   - Aceptación: `npm run typecheck && npm run lint && npm test`, `npm run test:security` y `npm run test:report` en verde; AAB con la versión final instalado en un teléfono (sesión, datos y recomendaciones visibles); recorrer CA-01 a CA-11 y anotar el resultado de cada uno; **la persona decide si se sube a Play**
   - Refs: Art. XIV.4
 
-| Total | 39 tareas |
+| Total | 40 tareas |
 |---|---|

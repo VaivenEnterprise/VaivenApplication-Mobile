@@ -98,3 +98,7 @@ Hasta entonces, compilar sigue siendo `eas build` desde la maquina de la persona
 ## DAST pasivo (spec 021, T039) — preparado y sin ejecutar
 
 `.github/workflows/dast.yml` corre OWASP ZAP (`zaproxy/zap-stable:2.16.1`) contra la API de pruebas: tres `GET` publicos (`/healthz`, `/readyz`, `/api/v1/meta`) y escaneo pasivo; sin credenciales, spider ni ataques activos. `.github/scripts/dast.mjs` exige que el host este en `scripts/e2e-allowed-hosts.json`, falla si la API no responde 200 o si ZAP no la incluye en el reporte, y bloquea alertas de riesgo medio o alto salvo las de `.github/dast-exceptions.json` (con motivo, aprobacion y vencimiento). No forma parte de `Required checks`. No cubre rutas autenticadas. Corre por PR que cambie el flujo, el verificador o las excepciones, cada semana y a mano (las dos ultimas, cuando el flujo este en la rama por defecto). La imagen esta fijada por version, no por digest.
+
+## Firma del SBOM (spec 021, T040)
+
+El job `SBOM` publica una atestacion de procedencia de `sbom.cdx.json` con `actions/attest-build-provenance` v4.2.2 (fijada por SHA). Solo ese job tiene `id-token: write` y `attestations: write`; en PR de forks o de Dependabot el paso se omite. Se comprueba con `gh attestation verify sbom.cdx.json --repo VaivenEnterprise/VaivenApplication-Mobile`. No firma el binario.
