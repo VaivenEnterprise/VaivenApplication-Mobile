@@ -271,7 +271,7 @@ test('se niega con «staging» en el nombre si el host no está en la lista', ()
 test('imprime la URL activa y por qué la acepta (CA-04)', () => {
   const r = escenario({ adb: { status: 0, stdout: ADB_UNO } });
   const salida = r.out.join('\n');
-  assert.match(salida, new RegExp(`API que usará la app: https://${HOST_OK}`));
+  assert.ok(salida.includes(`API que usará la app: https://${HOST_OK}`));
   assert.match(salida, /API aceptada: .*lista explícita de hosts permitidos/);
   assert.match(JSON.parse(r.escritos[0][1]).api.aceptadaPor, /lista explícita/);
 });
