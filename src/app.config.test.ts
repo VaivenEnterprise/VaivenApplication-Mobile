@@ -61,6 +61,7 @@ describe('app.config (RF-S1)', () => {
       expect.arrayContaining([
         'android.permission.SYSTEM_ALERT_WINDOW',
         'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.READ_MEDIA_IMAGES',
         'android.permission.WRITE_EXTERNAL_STORAGE',
       ]),
     );

@@ -187,6 +187,7 @@ describe('S-12 · M8 · permisos y configuración de la app', () => {
       [
         'android.permission.ACCESS_FINE_LOCATION',
         'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.READ_MEDIA_IMAGES',
         'android.permission.SYSTEM_ALERT_WINDOW',
         'android.permission.WRITE_EXTERNAL_STORAGE',
       ].sort(),

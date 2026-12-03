@@ -18,7 +18,8 @@ const config: ExpoConfig = {
   // Versión: 0.1.0 (spec 013-T001) → 1.0.0 → 1.1.0 (IA y ML) → 1.1.1 (D-226, pruebas 016) →
   // 1.1.2 (D-227): reconstrucción con la URL de la API corregida (:8443) para volver a subir a Play.
   // 1.1.3 (D-256): la API se mudó a la cuenta nueva de Azure; la 1.1.2 de Play trae la URL anterior.
-  version: '1.1.3',
+  // 1.1.4: sin READ_MEDIA_IMAGES (lo agrega expo-screen-capture; las fotos usan el selector).
+  version: '1.1.4',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',
@@ -109,6 +110,7 @@ const config: ExpoConfig = {
       'android.permission.SYSTEM_ALERT_WINDOW',
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.READ_MEDIA_IMAGES',
     ],
     adaptiveIcon: {
       backgroundColor: '#FAF6F0',
