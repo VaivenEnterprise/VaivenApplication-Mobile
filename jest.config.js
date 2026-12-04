@@ -7,17 +7,13 @@ module.exports = {
   },
   // Solo pruebas de la app; .github/scripts usa node:test y no corre aquí.
   roots: ['<rootDir>/src'],
-  // Art. IX: cobertura mínima del 80 % en src/lib y en los hooks de cada feature.
-  // Spec 021-T007: los hooks viven en `features/*/hooks.ts` y en `use*.ts(x)`; antes no se medían.
-  // Los umbrales no bajan y no se excluye nada para llegar a ellos.
-  collectCoverageFrom: [
-    'src/lib/**/*.{ts,tsx}',
-    'src/features/*/hooks/**/*.{ts,tsx}',
-    'src/features/*/hooks.{ts,tsx}',
-    'src/features/**/use*.{ts,tsx}',
-    '!**/*.d.ts',
-    '!**/*.test.{ts,tsx}',
-  ],
+  // Art. IX: cobertura mínima del 80 %. Desde el 2026-12-04 se mide TODO el código de la app
+  // (antes solo src/lib y los hooks, 021-T007). Solo quedan fuera las pruebas y sus utilidades.
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!**/*.d.ts', '!**/*.test.{ts,tsx}', '!src/test/**'],
+  // Medir todo el código hace más lentas las pruebas de punta a punta.
+  testTimeout: 60_000,
+  // La mitad de los núcleos: con todos a la vez las pruebas de punta a punta agotan su tiempo.
+  maxWorkers: '50%',
   coverageThreshold: {
     global: { statements: 80, branches: 80, functions: 80, lines: 80 },
   },

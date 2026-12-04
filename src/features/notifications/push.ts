@@ -32,7 +32,7 @@ export function getRegisteredToken(): string | null {
   return registeredToken;
 }
 
-/** Solo para pruebas. */
+/** Olvida el token registrado: al terminar una sesión (021-T040) y entre pruebas. */
 export function resetPushState(): void {
   registeredToken = null;
 }

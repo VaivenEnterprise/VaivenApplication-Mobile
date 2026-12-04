@@ -46,7 +46,7 @@ jest.mock('@/features/images', () => ({
 }));
 
 // El arranque en frío del formulario completo tarda más que el límite por omisión.
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 const t = es.items.form;
 const a = es.aiSuggestions;

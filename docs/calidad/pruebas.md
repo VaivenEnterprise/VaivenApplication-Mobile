@@ -1,6 +1,21 @@
 # Informe de pruebas — spec 016 (actualizado por la 021)
 
-## 0. Actualización del 2026-12-04, spec 021 · T038 (conteo vigente)
+## 0. Actualización del 2026-12-04, spec 021 · T041 (conteo vigente)
+
+**Comando:** `npm run test:report` · **Evidencia:** `docs/calidad/conteo.json`.
+
+| Tipo | Suites | Casos | Pasaron | Fallaron | Omitidas |
+|---|---:|---:|---:|---:|---:|
+| unitarias | 134 | 1 813 | 1 813 | 0 | 0 |
+| integración | 21 | 115 | 115 | 0 | 0 |
+| seguridad | 30 | 203 | 203 | 0 | 0 |
+| **Total** | **185** | **2 131** | **2 131** | **0** | **0** |
+
+**Cobertura de todo el código de la app:** sentencias 97,03 %, ramas 93,13 %, funciones 95,84 %, líneas 98,05 %. Archivos medidos: 383 de 393 (97,5 %); quedan fuera las declaraciones de tipos y las utilidades de prueba (`src/test/`). Antes solo se medían `src/lib` y los hooks (45 archivos). Para que las pruebas de punta a punta no agoten su tiempo con la instrumentación se ampliaron sus esperas y Jest usa la mitad de los núcleos; no se cambió ninguna aserción.
+
+**Integración contra el backend real:** `npm run test:live`, **12/12**, ahora con escrituras que no dejan rastro (reescribir el nombre con su mismo valor, rechazo de un nombre vacío, alta y baja de un token de avisos ficticio). Informe: `docs/calidad/integracion-real-2026-12-04.xml`. No cubre solicitar, entregar ni pagar.
+
+## 0. Actualización del 2026-12-04, spec 021 · T038 (historia)
 
 **Comando:** `npm run test:report` · **Evidencia:** `docs/calidad/conteo.json`.
 

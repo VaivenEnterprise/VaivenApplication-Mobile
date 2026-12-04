@@ -52,7 +52,7 @@ afterEach(() => {
 });
 
 // El primer test carga toda la app en frío (renderRouter); igual que las demás pruebas de integración.
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 describe('auth gate (RF-04)', () => {
   it('al abrir sin sesión muestra las vistas de ejemplo, sin llamar a la API', async () => {

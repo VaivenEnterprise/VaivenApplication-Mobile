@@ -35,7 +35,7 @@ jest.mock('@/lib/format/date', () => ({
 }));
 
 // Con cobertura, el primer montaje del árbol completo de la app tarda más de 5 s en frío.
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 const APP_DIR = path.resolve(__dirname, '../../app');
 const t = es.bookings;

@@ -1,5 +1,6 @@
-// Integración contra el backend REAL (spec 021). Sin dependencias y sin crear ni borrar datos:
-// inicia sesión con una cuenta de prueba existente, solo lee y cierra la sesión.
+// Integración contra el backend REAL (spec 021). Sin dependencias: inicia sesión con una cuenta de
+// prueba existente, lee, hace escrituras que no dejan rastro (reescribe el nombre con su mismo
+// valor; registra un token de avisos ficticio y lo da de baja) y cierra la sesión.
 // Uso:  E2E_EMAIL=… E2E_PASSWORD=… npm run test:live
 // No corre en `npm test` ni en el CI. Nunca imprime credenciales ni tokens.
 import assert from 'node:assert/strict';
@@ -70,6 +71,48 @@ describe('integración con el backend real', { skip: !email || !password }, () =
     assert.equal(res.status, 200);
     const list = Object.values(res.body).find(Array.isArray);
     assert.ok(list.length > 0);
+  });
+
+  test('escribir el perfil con su mismo nombre se guarda y no cambia nada', async () => {
+    const antes = await api('/me', { token: tokens.accessToken });
+    const { displayName } = antes.body;
+    assert.equal(typeof displayName, 'string');
+    const res = await api('/me', {
+      method: 'PATCH',
+      token: tokens.accessToken,
+      body: { displayName },
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.displayName, displayName);
+  });
+
+  test('un nombre inválido se rechaza al escribir', async () => {
+    const res = await api('/me', {
+      method: 'PATCH',
+      token: tokens.accessToken,
+      body: { displayName: '' },
+    });
+    assert.ok([400, 422].includes(res.status), `estado ${res.status}`);
+    assert.equal(typeof res.body.error.code, 'string');
+  });
+
+  test('un token de avisos ficticio se registra y se da de baja', async () => {
+    const token = 'ExponentPushToken[prueba-integracion-vaiven]';
+    const alta = await api('/me/push-tokens', {
+      method: 'POST',
+      token: tokens.accessToken,
+      body: { token, platform: 'android' },
+    });
+    try {
+      assert.equal(alta.status, 204);
+    } finally {
+      const baja = await api('/me/push-tokens', {
+        method: 'DELETE',
+        token: tokens.accessToken,
+        body: { token },
+      });
+      assert.equal(baja.status, 204);
+    }
   });
 
   test('renovar la sesión rota el token', async () => {

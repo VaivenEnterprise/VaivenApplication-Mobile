@@ -26,7 +26,7 @@ jest.mock('@/features/auth/useSession', () => ({
     user: { ...jest.requireActual('@/test/fakeApi').fakeUser, id: mockUserId },
   }),
 }));
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 const t = es.reports;
 const POST = 'POST /reports';

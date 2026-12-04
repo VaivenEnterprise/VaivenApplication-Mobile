@@ -53,7 +53,7 @@ jest.mock('@/features/auth/useSession', () => ({
     user: { ...jest.requireActual('@/test/fakeApi').fakeUser, id: 'yo' },
   }),
 }));
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 const metrics = {
   frame: { x: 0, y: 0, width: 360, height: 800 },
