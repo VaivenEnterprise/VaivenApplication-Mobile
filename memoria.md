@@ -681,3 +681,5 @@ _(Los agentes agregan aquí hallazgos útiles y breves, uno por línea, con fech
 - **[021] D-273 — Evidencia y rechazo de imágenes (2026-12-04, Claude):** la app no reconocía `photos[n].publicId` del backend 025; ahora quita la foto y avisa. Informe JUnit 6/6 y capturas en `docs/calidad/dispositivo/`; nueva integración contra el backend real `npm run test:live` (9/9, solo lectura, sin dependencias); inventario del contrato corregido a 79 (68/7/4); A8 actualizado sin cambiar su puntaje. Siguiente ID libre: D-274.
 
 - **[021] D-274 — Cierres sin evidencia reabiertos (2026-12-04, a pedido de la persona):** se reabren 016-T009, 021-T019, T026, T027, T029, T030, T034, T035, T036, 022-T005 y 023-T003 (corrige D-270); cada una anota lo que falta. 021-T017 y T028 siguen cerradas con evidencia. No se tocaron los cierres anteriores a esa fecha (`docs/calidad/evidencia-cierres.md`). Siguiente ID libre: D-275.
+
+- **[021] D-275 — Push cerradas con evidencia parcial (2026-12-04, decisión de la persona):** 021-T019 y T036 vuelven a `[x]` con una foto de la pantalla «Avisos» (`docs/evidencia/021/`); no hay captura del aviso del sistema. Siguiente ID libre: D-276.

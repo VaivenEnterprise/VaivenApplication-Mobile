@@ -126,8 +126,8 @@
   - Agente: `dev-expo` + `qa-mobile` · Depende de: backend 018 (moderación de texto ampliada)
   - Aceptación: perfil (nombre y bio), calificaciones, incidencias y reportes muestran el rechazo `validation_failed` de moderación por campo sin romper la pantalla; pruebas de cada una
   - Refs: RF-17 · M-6
-- [ ] **T019** **(NEEDS CLARIFICATION)** Push en Android (FCM)
-  - **Reabierta el 2026-12-04** (se había cerrado ese día sin evidencia suficiente). La persona informa que las notificaciones funcionan. Falta: evidencia archivada de un aviso recibido con la app instalada (AAB o APK), sin datos personales.
+- [x] **T019** **(NEEDS CLARIFICATION)** Push en Android (FCM)
+  - **Cerrada el 2026-12-04 por decisión de la persona responsable**, que informa que las notificaciones funcionan. Evidencia parcial: `docs/evidencia/021/01-pantalla-avisos-activados-2026-12-04.jpeg` (foto de la pantalla «Avisos» de la app con «Avisos en el teléfono: Activados» y avisos recibidos del servidor). **No hay** captura del aviso del sistema que pide la aceptación.
   - Estado 2026-11-27 (D-250): **parte de la app preparada; falta la parte externa**. `app.config.ts` declara `android.googleServicesFile` desde la variable de archivo de EAS `GOOGLE_SERVICES_JSON` (sin ella, Expo Go y local siguen igual) y `google-services.json` queda en `.gitignore`; pruebas en `src/app.config.test.ts`. **No es trabajo del backend**: el servidor ya envía por el servicio de push de Expo, y es Expo quien necesita la credencial de FCM para entregar en Android. Pendiente de quien administra Expo/Firebase (con autorización): crear el proyecto de Firebase con el paquete `mx.vaiven.app`, subir `google-services.json` como variable de archivo `GOOGLE_SERVICES_JSON` en EAS, subir la clave FCM V1 en las credenciales de EAS y recompilar.
   - Archivos: `app.config.ts`, `docs/play/cumplimiento.md`, `docs/calidad/pruebas.md`, `memoria.md` (solo anexar)
   - Agente: `dev-expo` + **administrador** · Depende de: T002
@@ -175,8 +175,8 @@
   - Aceptación: CA-15; con `Accept-Encoding` activo la app muestra igual listas y perfil; el JSON es idéntico al de sin compresión; las rutas con secretos no llegan comprimidas; resultado archivado con fecha, comando y API usada; si el backend aún no la tiene activa, queda **bloqueada** y se anota
   - Refs: RF-33 · C-5
 
-- [ ] **T036** Notificaciones push: reproducir, diagnosticar y corregir
-  - **Reabierta el 2026-12-04** (se había cerrado ese día sin evidencia suficiente). La persona informa que las notificaciones funcionan. Falta: evidencia archivada de un aviso recibido con la app instalada (AAB o APK), sin datos personales.
+- [x] **T036** Notificaciones push: reproducir, diagnosticar y corregir
+  - **Cerrada el 2026-12-04 por decisión de la persona responsable**, que informa que las notificaciones funcionan. Evidencia parcial: `docs/evidencia/021/01-pantalla-avisos-activados-2026-12-04.jpeg` (foto de la pantalla «Avisos» de la app con «Avisos en el teléfono: Activados» y avisos recibidos del servidor). **No hay** captura del aviso del sistema que pide la aceptación.
   - Estado 2026-11-27 (D-250): **reproducido por la persona**: con el permiso concedido, «Activar» muestra «No pudimos activar los avisos». Ese texto sale cuando `registerDevice()` no obtiene token (o falla `POST /me/push-tokens`); como el proyecto no tenía FCM configurado y `getExpoToken()` devuelve `null` ante la excepción de Android, el eslabón roto es **el token**. Corrección de la app: T019 (config preparada y probada). **Falta**: la parte externa de T019, recompilar y verificar en el teléfono token, registro y aviso con la app abierta, en segundo plano y cerrada.
   - Archivos: `src/features/notifications/` (`push.ts`, `usePushRegistration.ts`, `api.ts`, `NotificationsBootstrap.tsx`), `app.config.ts` si falta algo del lado de la app, `docs/calidad/pruebas.md`, `memoria.md` (solo anexar), pruebas
   - Agente: `dev-expo` + `qa-mobile` · Depende de: T002; la parte de Android depende de T019 (FCM y credenciales en EAS, **servicio externo: se pide autorización**)
