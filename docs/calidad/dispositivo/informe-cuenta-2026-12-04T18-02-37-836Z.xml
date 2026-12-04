@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="RZGL40P6N3Y" tests="7" failures="0" time="330.014" timestamp="2026-12-04T12:02:47">
+    <testcase id="01-login" name="01-login" classname="01-login" file=".maestro/01-login.yaml" time="66.119" timestamp="2026-12-04T12:02:47" status="SUCCESS"/>
+    <testcase id="02-explorar" name="02-explorar" classname="02-explorar" file=".maestro/02-explorar.yaml" time="17.287" timestamp="2026-12-04T12:03:53" status="SUCCESS"/>
+    <testcase id="04-sesion-persiste" name="04-sesion-persiste" classname="04-sesion-persiste" file=".maestro/04-sesion-persiste.yaml" time="14.041" timestamp="2026-12-04T12:04:10" status="SUCCESS"/>
+    <testcase id="05-publicar" name="05-publicar" classname="05-publicar" file=".maestro/05-publicar.yaml" time="113.035" timestamp="2026-12-04T12:04:25" status="SUCCESS"/>
+    <testcase id="06-recomendaciones" name="06-recomendaciones" classname="06-recomendaciones" file=".maestro/06-recomendaciones.yaml" time="24.924" timestamp="2026-12-04T12:06:18" status="SUCCESS"/>
+    <testcase id="10-recorrido" name="10-recorrido" classname="10-recorrido" file=".maestro/10-recorrido.yaml" time="58.419" timestamp="2026-12-04T12:06:43" status="SUCCESS"/>
+    <testcase id="07-logout" name="07-logout" classname="07-logout" file=".maestro/07-logout.yaml" time="36.103" timestamp="2026-12-04T12:07:41" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

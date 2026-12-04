@@ -2,6 +2,8 @@
 
 Spec 016 (RF-07, RF-08); flujos estrictos y nuevos en la spec 021-T025 (RF-24). Flujos de Maestro (`.maestro/`) que manejan la app en un **Android físico** conectado por USB, contra la API de staging. **Estado: preparada y verificada en sus guardas y con pruebas estáticas de los flujos; el 2026-12-02 se ejecutaron flujos sueltos en un teléfono (D-259), pero la suite completa con `npm run test:device` sigue sin correrse** (spec 016-T009 y 021-T026, que necesitan los datos de demostración del backend 016-T012).
 
+**Con una cuenta existente (sin registro ni baja):** `npm run test:device:cuenta`; corrida vigente: `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`.
+
 **Actualización 2026-12-04:** seis flujos en verde con informe JUnit en `docs/calidad/dispositivo/` (ver su `README.md`). La suite completa sigue sin correrse.
 
 ## Requisitos (una vez, en la computadora de quien ejecuta)

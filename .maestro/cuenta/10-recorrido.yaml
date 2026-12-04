@@ -1,0 +1,48 @@
+# Spec 021-T038. Recorrido de SOLO LECTURA con una cuenta existente: avisos, incidencias, actividad,
+# mensajes y mis objetos. No envía, no borra ni marca nada. Lo corre `npm run test:device:cuenta`.
+# Solo captura pantallas sin nombres de otras personas (RNF-04).
+appId: ${APP_ID}
+name: 10-recorrido
+---
+- runFlow: ../_shared/reabrir.yaml
+- tapOn: 'Actividad'
+- extendedWaitUntil:
+    visible: 'Presto'
+    timeout: 30000
+- assertVisible: 'Solicito'
+
+- tapOn: 'Perfil'
+- scrollUntilVisible:
+    element: 'Avisos'
+    centerElement: true
+- tapOn: 'Avisos'
+- extendedWaitUntil:
+    visible: 'Marcar todas como leídas|Todo al día'
+    timeout: 30000
+- takeScreenshot: 10-avisos
+- back
+
+- scrollUntilVisible:
+    element: 'Mis incidencias'
+    centerElement: true
+- tapOn: 'Mis incidencias'
+- extendedWaitUntil:
+    visible: 'Mis incidencias'
+    timeout: 30000
+- back
+
+- tapOn: 'Inicio'
+- extendedWaitUntil:
+    visible: 'Mensajes.*'
+    timeout: 30000
+- tapOn: 'Mensajes.*'
+- extendedWaitUntil:
+    visible: 'Mensajes'
+    timeout: 30000
+
+- runFlow: ../_shared/reabrir.yaml
+- tapOn: 'Mis objetos'
+- extendedWaitUntil:
+    visible: 'Publicar objeto|Publicar mi primer objeto'
+    timeout: 30000
+- takeScreenshot: 10-mis-objetos

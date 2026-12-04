@@ -72,6 +72,7 @@
   - Cerrada por indicación de la persona responsable (2026-11-26), que informa que está completada y probada. **No consta** en el repositorio un informe JUnit ni `ultima-ejecucion.json` en `docs/calidad/dispositivo/` (la carpeta está vacía) ni una corrida registrada de `scripts/device-tests.ps1`; si existe, conviene archivar el informe ahí para dejar evidencia de CA-07.
   - **Reabierta (Spec 021-T003 (2026-11-26)):** sin informe JUnit ni `ultima-ejecucion.json` en `docs/calidad/dispositivo/` (vacía) no se puede dar por cumplida la aceptación («corrida real en verde con su fecha y comando»). La vuelve a cerrar 021-T026 con la evidencia. Ver `docs/calidad/evidencia-cierres.md`.
   - Evidencia 2026-12-04: `docs/calidad/dispositivo/informe-2026-12-04.xml` (JUnit, SM-A576B, Expo Go, 6/6: flujos 01, 02, 04, 05, 06 y 07) y capturas. Los flujos 00, 03, 08 y 09 no se corrieron.
+  - Evidencia 2026-12-04 (T038): `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`. Los flujos 00, 03, 08 y 09 no se corrieron.
 
 ### Fase 4 — Informar y cerrar
 

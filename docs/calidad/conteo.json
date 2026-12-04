@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-12-04T16:59:47.854Z",
+  "fecha": "2026-12-04T18:16:42.440Z",
   "comando": "npx jest --coverage --coverageReporters=json-summary --json --outputFile=coverage/jest-resultados.json",
-  "cobertura": "sentencias 98.79 %, ramas 95.02 %, funciones 99.05 %, líneas 99.9 % — archivos medidos: 45 de 392 (11.5 %)",
+  "cobertura": "sentencias 98.79 %, ramas 95.02 %, funciones 99.05 %, líneas 99.9 % — archivos medidos: 45 de 393 (11.5 %)",
   "porTipo": {
     "unitarias": {
       "suites": 134,
@@ -11,38 +11,38 @@
       "omitidas": 0
     },
     "integración": {
-      "suites": 17,
-      "casos": 109,
-      "pasaron": 109,
+      "suites": 20,
+      "casos": 113,
+      "pasaron": 113,
       "fallaron": 0,
       "omitidas": 0
     },
     "seguridad": {
-      "suites": 16,
-      "casos": 169,
-      "pasaron": 169,
+      "suites": 28,
+      "casos": 199,
+      "pasaron": 199,
       "fallaron": 0,
       "omitidas": 0
     }
   },
   "total": {
-    "suites": 167,
-    "casos": 2090,
-    "pasaron": 2090,
+    "suites": 182,
+    "casos": 2124,
+    "pasaron": 2124,
     "fallaron": 0,
     "omitidas": 0
   },
   "noEjecutadas": [],
   "archivos": [
     {
-      "ruta": "src/lib/api/moderation.test.ts",
-      "tipo": "unitarias",
-      "casos": 8
+      "ruta": "src/features/search/search.integration.test.tsx",
+      "tipo": "integración",
+      "casos": 5
     },
     {
-      "ruta": "src/features/items/screens/ItemFormScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 27
+      "ruta": "src/features/items/editItem.integration.test.tsx",
+      "tipo": "integración",
+      "casos": 2
     },
     {
       "ruta": "src/features/auth/session.integration.test.tsx",
@@ -65,14 +65,14 @@
       "casos": 7
     },
     {
-      "ruta": "src/features/items/editItem.integration.test.tsx",
-      "tipo": "integración",
-      "casos": 2
-    },
-    {
       "ruta": "src/navigation.integration.test.tsx",
       "tipo": "integración",
       "casos": 21
+    },
+    {
+      "ruta": "src/features/account-email/screens/passwordReset.integration.test.tsx",
+      "tipo": "integración",
+      "casos": 1
     },
     {
       "ruta": "src/features/ai-suggestions/flow.test.tsx",
@@ -80,14 +80,24 @@
       "casos": 17
     },
     {
+      "ruta": "src/__a11y__/a11y.test.tsx",
+      "tipo": "unitarias",
+      "casos": 9
+    },
+    {
       "ruta": "src/features/bookings/screens/RequestScreen.test.tsx",
       "tipo": "unitarias",
       "casos": 11
     },
     {
-      "ruta": "src/__a11y__/a11y.test.tsx",
+      "ruta": "src/features/items/screens/ItemFormScreen.test.tsx",
       "tipo": "unitarias",
-      "casos": 9
+      "casos": 27
+    },
+    {
+      "ruta": "src/features/project-guide/screens/ProjectScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 20
     },
     {
       "ruta": "src/features/bookings/bookings.integration.test.tsx",
@@ -95,19 +105,14 @@
       "casos": 2
     },
     {
-      "ruta": "src/features/search/search.integration.test.tsx",
-      "tipo": "integración",
-      "casos": 5
-    },
-    {
       "ruta": "src/features/items/screens/ItemDetailScreen.test.tsx",
       "tipo": "unitarias",
       "casos": 23
     },
     {
-      "ruta": "src/features/project-guide/screens/ProjectScreen.test.tsx",
+      "ruta": "src/features/handover/api.test.tsx",
       "tipo": "unitarias",
-      "casos": 20
+      "casos": 23
     },
     {
       "ruta": "src/features/incidents/screens/screens.test.tsx",
@@ -120,24 +125,9 @@
       "casos": 25
     },
     {
-      "ruta": "src/features/search/screens/ExploreScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 21
-    },
-    {
-      "ruta": "src/features/recommendations/flow.test.tsx",
+      "ruta": "src/features/auth/screens/register.integration.test.tsx",
       "tipo": "integración",
-      "casos": 14
-    },
-    {
-      "ruta": "src/features/handover/api.test.tsx",
-      "tipo": "unitarias",
-      "casos": 23
-    },
-    {
-      "ruta": "src/features/handover/screens/ScanScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 22
+      "casos": 2
     },
     {
       "ruta": "src/features/bookings/components/actions.test.tsx",
@@ -150,9 +140,24 @@
       "casos": 8
     },
     {
-      "ruta": "src/features/chat/screens/ChatScreen.test.tsx",
+      "ruta": "src/__e2e__/journey.integration.test.tsx",
+      "tipo": "integración",
+      "casos": 2
+    },
+    {
+      "ruta": "src/features/search/screens/ExploreScreen.test.tsx",
       "tipo": "unitarias",
-      "casos": 18
+      "casos": 21
+    },
+    {
+      "ruta": "src/features/handover/screens/ScanScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 22
+    },
+    {
+      "ruta": "src/features/recommendations/flow.test.tsx",
+      "tipo": "integración",
+      "casos": 14
     },
     {
       "ruta": "src/features/auth/sessionProtection.security.test.tsx",
@@ -160,14 +165,9 @@
       "casos": 24
     },
     {
-      "ruta": "src/features/notifications/screens/NotificationsScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 17
-    },
-    {
-      "ruta": "src/features/auth/screens/LoginScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 23
+      "ruta": "src/features/ai-suggestions/screens/AssistantScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 2
     },
     {
       "ruta": "src/features/bookings/screens/BookingDetailScreen.test.tsx",
@@ -175,29 +175,9 @@
       "casos": 14
     },
     {
-      "ruta": "src/features/reports/reports.wiring.test.tsx",
+      "ruta": "src/features/auth/screens/restoring.integration.test.tsx",
       "tipo": "integración",
-      "casos": 7
-    },
-    {
-      "ruta": "src/__e2e__/journey.integration.test.tsx",
-      "tipo": "integración",
-      "casos": 2
-    },
-    {
-      "ruta": "src/features/recommendations/hooks.test.ts",
-      "tipo": "unitarias",
-      "casos": 22
-    },
-    {
-      "ruta": "src/features/chat/components/components.test.tsx",
-      "tipo": "unitarias",
-      "casos": 25
-    },
-    {
-      "ruta": "src/features/bookings/screens/ActivityScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 10
+      "casos": 1
     },
     {
       "ruta": "src/features/chat/api.test.tsx",
@@ -205,9 +185,14 @@
       "casos": 30
     },
     {
-      "ruta": "src/features/ratings/api.test.tsx",
+      "ruta": "src/features/account-email/screens/screens.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 3
+    },
+    {
+      "ruta": "src/features/auth/screens/LoginScreen.test.tsx",
       "tipo": "unitarias",
-      "casos": 11
+      "casos": 23
     },
     {
       "ruta": "src/features/auth/screens/RegisterScreen.test.tsx",
@@ -215,9 +200,24 @@
       "casos": 15
     },
     {
-      "ruta": "src/features/search/components/filters.test.tsx",
+      "ruta": "src/features/notifications/screens/NotificationsScreen.test.tsx",
       "tipo": "unitarias",
-      "casos": 15
+      "casos": 17
+    },
+    {
+      "ruta": "src/features/bookings/screens/ActivityScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 10
+    },
+    {
+      "ruta": "src/features/chat/components/components.test.tsx",
+      "tipo": "unitarias",
+      "casos": 25
+    },
+    {
+      "ruta": "src/features/reports/reports.wiring.test.tsx",
+      "tipo": "integración",
+      "casos": 7
     },
     {
       "ruta": "src/features/handover/handover.integration.test.tsx",
@@ -225,24 +225,14 @@
       "casos": 4
     },
     {
-      "ruta": "src/features/recommendations/components/components.test.tsx",
+      "ruta": "src/features/chat/screens/ChatScreen.test.tsx",
       "tipo": "unitarias",
-      "casos": 17
+      "casos": 18
     },
     {
-      "ruta": "src/features/handover/screens/EvidenceScreen.test.tsx",
+      "ruta": "src/features/recommendations/hooks.test.ts",
       "tipo": "unitarias",
-      "casos": 14
-    },
-    {
-      "ruta": "src/features/ai-suggestions/assistant.test.tsx",
-      "tipo": "unitarias",
-      "casos": 19
-    },
-    {
-      "ruta": "src/features/images/components/PhotoPicker.test.tsx",
-      "tipo": "unitarias",
-      "casos": 13
+      "casos": 22
     },
     {
       "ruta": "src/features/items/screens/MyItemsScreen.test.tsx",
@@ -250,7 +240,37 @@
       "casos": 9
     },
     {
-      "ruta": "src/features/incidents/api.test.tsx",
+      "ruta": "src/features/auth/screens/RestoringScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 2
+    },
+    {
+      "ruta": "src/features/search/components/filters.test.tsx",
+      "tipo": "unitarias",
+      "casos": 15
+    },
+    {
+      "ruta": "src/features/images/components/PhotoPicker.test.tsx",
+      "tipo": "unitarias",
+      "casos": 13
+    },
+    {
+      "ruta": "src/features/ai-suggestions/assistant.test.tsx",
+      "tipo": "unitarias",
+      "casos": 19
+    },
+    {
+      "ruta": "src/features/handover/components/PaymentsSection.test.tsx",
+      "tipo": "unitarias",
+      "casos": 15
+    },
+    {
+      "ruta": "src/features/handover/screens/EvidenceScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 14
+    },
+    {
+      "ruta": "src/features/ratings/api.test.tsx",
       "tipo": "unitarias",
       "casos": 11
     },
@@ -260,24 +280,19 @@
       "casos": 12
     },
     {
-      "ruta": "src/features/items/items.integration.test.tsx",
-      "tipo": "integración",
-      "casos": 1
-    },
-    {
-      "ruta": "src/features/home/home.test.tsx",
-      "tipo": "unitarias",
-      "casos": 10
-    },
-    {
-      "ruta": "src/features/handover/components/PaymentsSection.test.tsx",
+      "ruta": "src/features/reports/components/ReportSheet.test.tsx",
       "tipo": "unitarias",
       "casos": 15
     },
     {
-      "ruta": "src/features/ai-suggestions/useListingSuggestion.test.tsx",
+      "ruta": "src/features/recommendations/components/components.test.tsx",
       "tipo": "unitarias",
-      "casos": 22
+      "casos": 17
+    },
+    {
+      "ruta": "src/features/incidents/api.test.tsx",
+      "tipo": "unitarias",
+      "casos": 11
     },
     {
       "ruta": "src/features/items/components/components.test.tsx",
@@ -285,69 +300,14 @@
       "casos": 29
     },
     {
-      "ruta": "src/features/notifications/usePushRegistration.test.tsx",
-      "tipo": "unitarias",
-      "casos": 27
-    },
-    {
-      "ruta": "src/features/account-email/screens/CheckEmailScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 5
-    },
-    {
-      "ruta": "src/features/reports/components/ReportSheet.test.tsx",
-      "tipo": "unitarias",
-      "casos": 15
-    },
-    {
-      "ruta": "src/features/incidents/screens/screens.security.test.tsx",
-      "tipo": "seguridad",
-      "casos": 6
-    },
-    {
       "ruta": "src/features/notifications/notifications.integration.test.tsx",
       "tipo": "integración",
       "casos": 3
     },
     {
-      "ruta": "src/features/account-email/screens/PasswordResetScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 9
-    },
-    {
-      "ruta": "src/features/search/components/components.test.tsx",
-      "tipo": "unitarias",
-      "casos": 15
-    },
-    {
-      "ruta": "src/features/projects/projects.test.tsx",
-      "tipo": "unitarias",
-      "casos": 35
-    },
-    {
-      "ruta": "src/features/search/location.test.tsx",
-      "tipo": "unitarias",
-      "casos": 13
-    },
-    {
-      "ruta": "src/features/profile/screens/EditProfileScreen.test.tsx",
+      "ruta": "src/features/home/home.test.tsx",
       "tipo": "unitarias",
       "casos": 10
-    },
-    {
-      "ruta": "src/features/chat/screens/ConversationsScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 8
-    },
-    {
-      "ruta": "src/features/auth/screens/RegisterScreen.security.test.tsx",
-      "tipo": "seguridad",
-      "casos": 5
-    },
-    {
-      "ruta": "src/features/search/hooks.test.tsx",
-      "tipo": "unitarias",
-      "casos": 8
     },
     {
       "ruta": "src/features/demo/screens/DemoScreen.test.tsx",
@@ -355,39 +315,29 @@
       "casos": 4
     },
     {
-      "ruta": "src/features/handover/screens/QrScreen.test.tsx",
+      "ruta": "src/features/notifications/usePushRegistration.test.tsx",
       "tipo": "unitarias",
-      "casos": 13
+      "casos": 27
     },
     {
-      "ruta": "src/components/ui/interaction.test.tsx",
+      "ruta": "src/features/search/components/components.test.tsx",
       "tipo": "unitarias",
-      "casos": 41
+      "casos": 15
     },
     {
-      "ruta": "src/features/notifications/NotificationsBootstrap.test.tsx",
+      "ruta": "src/features/items/items.integration.test.tsx",
+      "tipo": "integración",
+      "casos": 1
+    },
+    {
+      "ruta": "src/features/account-email/screens/CheckEmailScreen.test.tsx",
       "tipo": "unitarias",
-      "casos": 13
+      "casos": 5
     },
     {
-      "ruta": "src/features/chat/screens/ChatScreen.security.test.tsx",
-      "tipo": "seguridad",
-      "casos": 4
-    },
-    {
-      "ruta": "src/features/profile/screens/PublicProfileScreen.test.tsx",
+      "ruta": "src/features/chat/screens/ConversationsScreen.test.tsx",
       "tipo": "unitarias",
-      "casos": 6
-    },
-    {
-      "ruta": "src/features/auth/session.test.tsx",
-      "tipo": "unitarias",
-      "casos": 29
-    },
-    {
-      "ruta": "src/features/profile/screens/EditProfileScreen.security.test.tsx",
-      "tipo": "seguridad",
-      "casos": 4
+      "casos": 8
     },
     {
       "ruta": "src/features/auth/screens/LoginScreen.security.test.tsx",
@@ -395,19 +345,14 @@
       "casos": 5
     },
     {
-      "ruta": "src/components/ui/states.test.tsx",
-      "tipo": "unitarias",
-      "casos": 29
+      "ruta": "src/features/search/screens/ExploreScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 3
     },
     {
-      "ruta": "src/features/search/filters.test.ts",
-      "tipo": "unitarias",
-      "casos": 24
-    },
-    {
-      "ruta": "src/features/bookings/components/pickers.test.tsx",
-      "tipo": "unitarias",
-      "casos": 10
+      "ruta": "src/features/items/screens/screens.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 4
     },
     {
       "ruta": "src/conventions.test.ts",
@@ -415,9 +360,79 @@
       "casos": 11
     },
     {
-      "ruta": "src/features/ai-suggestions/components/SuggestionBanner.test.tsx",
+      "ruta": "src/features/bookings/screens/screens.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 4
+    },
+    {
+      "ruta": "src/features/incidents/screens/screens.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 6
+    },
+    {
+      "ruta": "src/features/ai-suggestions/useListingSuggestion.test.tsx",
       "tipo": "unitarias",
+      "casos": 22
+    },
+    {
+      "ruta": "src/features/account-email/screens/PasswordResetScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 9
+    },
+    {
+      "ruta": "src/features/handover/components/StageSection.test.tsx",
+      "tipo": "unitarias",
+      "casos": 11
+    },
+    {
+      "ruta": "src/features/handover/screens/screens.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 5
+    },
+    {
+      "ruta": "src/features/profile/screens/EditProfileScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 10
+    },
+    {
+      "ruta": "src/features/auth/session.security.test.tsx",
+      "tipo": "seguridad",
       "casos": 12
+    },
+    {
+      "ruta": "src/features/project-guide/screens/ProjectScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 1
+    },
+    {
+      "ruta": "src/features/search/hooks.test.tsx",
+      "tipo": "unitarias",
+      "casos": 8
+    },
+    {
+      "ruta": "src/components/ui/interaction.test.tsx",
+      "tipo": "unitarias",
+      "casos": 41
+    },
+    {
+      "ruta": "src/features/auth/screens/RegisterScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 5
+    },
+    {
+      "ruta": "src/components/forms.test.tsx",
+      "tipo": "unitarias",
+      "casos": 14
+    },
+    {
+      "ruta": "src/features/profile/screens/PublicProfileScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 6
+    },
+    {
+      "ruta": "src/features/chat/screens/ChatScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 4
     },
     {
       "ruta": "src/features/bookings/components/components.test.tsx",
@@ -425,9 +440,59 @@
       "casos": 17
     },
     {
-      "ruta": "src/lib/api/errors.test.ts",
+      "ruta": "src/features/auth/session.test.tsx",
       "tipo": "unitarias",
-      "casos": 54
+      "casos": 29
+    },
+    {
+      "ruta": "src/components/ui/states.test.tsx",
+      "tipo": "unitarias",
+      "casos": 29
+    },
+    {
+      "ruta": "src/features/notifications/NotificationsBootstrap.test.tsx",
+      "tipo": "unitarias",
+      "casos": 13
+    },
+    {
+      "ruta": "src/components/AppErrorBoundary.test.tsx",
+      "tipo": "unitarias",
+      "casos": 4
+    },
+    {
+      "ruta": "src/features/projects/projects.test.tsx",
+      "tipo": "unitarias",
+      "casos": 35
+    },
+    {
+      "ruta": "src/features/home/home.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 1
+    },
+    {
+      "ruta": "src/features/handover/screens/QrScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 13
+    },
+    {
+      "ruta": "src/features/search/filters.test.ts",
+      "tipo": "unitarias",
+      "casos": 24
+    },
+    {
+      "ruta": "src/features/profile/screens/EditProfileScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 4
+    },
+    {
+      "ruta": "src/features/bookings/components/pickers.test.tsx",
+      "tipo": "unitarias",
+      "casos": 10
+    },
+    {
+      "ruta": "src/features/search/location.test.tsx",
+      "tipo": "unitarias",
+      "casos": 13
     },
     {
       "ruta": "src/components/ui/ui.test.tsx",
@@ -440,44 +505,49 @@
       "casos": 8
     },
     {
+      "ruta": "src/features/profile/screens/screens.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 2
+    },
+    {
+      "ruta": "src/components/map/NeighborhoodMap.test.tsx",
+      "tipo": "unitarias",
+      "casos": 4
+    },
+    {
+      "ruta": "src/features/chat/screens/ConversationsScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 2
+    },
+    {
+      "ruta": "src/features/notifications/screens/NotificationsScreen.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 1
+    },
+    {
+      "ruta": "src/features/images/components/RemoteImage.test.tsx",
+      "tipo": "unitarias",
+      "casos": 8
+    },
+    {
+      "ruta": "src/features/connectivity/OfflineBanner.test.tsx",
+      "tipo": "unitarias",
+      "casos": 3
+    },
+    {
       "ruta": "src/features/chat/components/OpenChatButton.test.tsx",
       "tipo": "unitarias",
       "casos": 4
     },
     {
-      "ruta": "src/features/handover/components/StageSection.test.tsx",
+      "ruta": "src/lib/api/errors.test.ts",
       "tipo": "unitarias",
-      "casos": 11
+      "casos": 54
     },
     {
-      "ruta": "src/components/AppErrorBoundary.test.tsx",
+      "ruta": "src/features/ai-suggestions/components/SuggestionBanner.test.tsx",
       "tipo": "unitarias",
-      "casos": 4
-    },
-    {
-      "ruta": "src/features/auth/screens/RestoringScreen.test.tsx",
-      "tipo": "unitarias",
-      "casos": 6
-    },
-    {
-      "ruta": "src/__arch__/rules.security.test.ts",
-      "tipo": "seguridad",
-      "casos": 32
-    },
-    {
-      "ruta": "src/features/notifications/api.test.tsx",
-      "tipo": "unitarias",
-      "casos": 14
-    },
-    {
-      "ruta": "src/features/chat/useUnreadBadge.test.tsx",
-      "tipo": "unitarias",
-      "casos": 3
-    },
-    {
-      "ruta": "src/features/chat/index.test.ts",
-      "tipo": "unitarias",
-      "casos": 1
+      "casos": 12
     },
     {
       "ruta": "src/features/diagnostics/hooks/useHealth.test.tsx",
@@ -485,7 +555,7 @@
       "casos": 8
     },
     {
-      "ruta": "src/components/forms.test.tsx",
+      "ruta": "src/features/notifications/api.test.tsx",
       "tipo": "unitarias",
       "casos": 14
     },
@@ -495,24 +565,14 @@
       "casos": 13
     },
     {
+      "ruta": "src/features/auth/screens/RestoringScreen.test.tsx",
+      "tipo": "unitarias",
+      "casos": 6
+    },
+    {
       "ruta": "src/features/bookings/api.test.tsx",
       "tipo": "unitarias",
       "casos": 10
-    },
-    {
-      "ruta": "src/providers/AppProviders.test.tsx",
-      "tipo": "unitarias",
-      "casos": 1
-    },
-    {
-      "ruta": "src/features/images/components/RemoteImage.test.tsx",
-      "tipo": "unitarias",
-      "casos": 8
-    },
-    {
-      "ruta": "src/features/auth/session.security.test.tsx",
-      "tipo": "seguridad",
-      "casos": 12
     },
     {
       "ruta": "src/features/notifications/components/NotificationsRow.test.tsx",
@@ -520,12 +580,62 @@
       "casos": 2
     },
     {
+      "ruta": "src/i18n/es-MX.test.ts",
+      "tipo": "unitarias",
+      "casos": 15
+    },
+    {
+      "ruta": "src/features/chat/useUnreadBadge.test.tsx",
+      "tipo": "unitarias",
+      "casos": 3
+    },
+    {
       "ruta": "src/lib/format/format.test.ts",
       "tipo": "unitarias",
       "casos": 49
     },
     {
-      "ruta": "src/components/map/NeighborhoodMap.test.tsx",
+      "ruta": "src/features/chat/index.test.ts",
+      "tipo": "unitarias",
+      "casos": 1
+    },
+    {
+      "ruta": "src/providers/AppProviders.test.tsx",
+      "tipo": "unitarias",
+      "casos": 1
+    },
+    {
+      "ruta": "src/features/diagnostics/hooks/useMeta.test.tsx",
+      "tipo": "unitarias",
+      "casos": 6
+    },
+    {
+      "ruta": "src/features/notifications/push.test.ts",
+      "tipo": "unitarias",
+      "casos": 26
+    },
+    {
+      "ruta": "src/features/bookings/components/RequestButton.test.tsx",
+      "tipo": "unitarias",
+      "casos": 5
+    },
+    {
+      "ruta": "src/__arch__/rules.security.test.ts",
+      "tipo": "seguridad",
+      "casos": 32
+    },
+    {
+      "ruta": "src/features/bookings/rules.test.ts",
+      "tipo": "unitarias",
+      "casos": 34
+    },
+    {
+      "ruta": "src/features/handover/components/Timeline.test.tsx",
+      "tipo": "unitarias",
+      "casos": 9
+    },
+    {
+      "ruta": "src/features/auth/screens/SuspendedScreen.test.tsx",
       "tipo": "unitarias",
       "casos": 4
     },
@@ -535,44 +645,14 @@
       "casos": 12
     },
     {
-      "ruta": "src/i18n/es-MX.test.ts",
+      "ruta": "src/features/items/components/MoneyInput.test.tsx",
       "tipo": "unitarias",
-      "casos": 15
+      "casos": 7
     },
     {
-      "ruta": "src/features/reports/api.test.tsx",
-      "tipo": "unitarias",
-      "casos": 11
-    },
-    {
-      "ruta": "src/features/auth/screens/SuspendedScreen.test.tsx",
+      "ruta": "src/features/account-email/api.test.ts",
       "tipo": "unitarias",
       "casos": 4
-    },
-    {
-      "ruta": "src/features/diagnostics/hooks/useMeta.test.tsx",
-      "tipo": "unitarias",
-      "casos": 6
-    },
-    {
-      "ruta": "src/features/bookings/rules.test.ts",
-      "tipo": "unitarias",
-      "casos": 34
-    },
-    {
-      "ruta": "src/features/connectivity/OfflineBanner.test.tsx",
-      "tipo": "unitarias",
-      "casos": 3
-    },
-    {
-      "ruta": "src/features/bookings/components/RequestButton.test.tsx",
-      "tipo": "unitarias",
-      "casos": 5
-    },
-    {
-      "ruta": "src/features/notifications/push.test.ts",
-      "tipo": "unitarias",
-      "casos": 26
     },
     {
       "ruta": "src/features/chat/merge.test.ts",
@@ -580,9 +660,14 @@
       "casos": 20
     },
     {
-      "ruta": "src/features/handover/components/Timeline.test.tsx",
+      "ruta": "src/features/reports/api.test.tsx",
       "tipo": "unitarias",
-      "casos": 9
+      "casos": 11
+    },
+    {
+      "ruta": "src/lib/api/authInterceptor.test.ts",
+      "tipo": "unitarias",
+      "casos": 21
     },
     {
       "ruta": "src/features/auth/components/BiometricUnlockRow.test.tsx",
@@ -595,9 +680,14 @@
       "casos": 18
     },
     {
-      "ruta": "src/features/items/components/MoneyInput.test.tsx",
+      "ruta": "src/features/account-email/components/EmailVerificationRow.test.tsx",
       "tipo": "unitarias",
-      "casos": 7
+      "casos": 3
+    },
+    {
+      "ruta": "src/features/diagnostics/hooks/useDiagnostics.test.tsx",
+      "tipo": "unitarias",
+      "casos": 3
     },
     {
       "ruta": "src/features/images/api.test.ts",
@@ -610,29 +700,9 @@
       "casos": 6
     },
     {
-      "ruta": "src/features/diagnostics/hooks/useDiagnostics.test.tsx",
+      "ruta": "src/lib/config.test.ts",
       "tipo": "unitarias",
-      "casos": 3
-    },
-    {
-      "ruta": "src/features/account-email/components/EmailVerificationRow.test.tsx",
-      "tipo": "unitarias",
-      "casos": 3
-    },
-    {
-      "ruta": "src/lib/api/client.test.ts",
-      "tipo": "unitarias",
-      "casos": 24
-    },
-    {
-      "ruta": "src/features/auth/api.test.ts",
-      "tipo": "unitarias",
-      "casos": 15
-    },
-    {
-      "ruta": "src/features/images/upload.security.test.ts",
-      "tipo": "seguridad",
-      "casos": 24
+      "casos": 23
     },
     {
       "ruta": "src/features/bookings/polling.test.tsx",
@@ -640,24 +710,9 @@
       "casos": 2
     },
     {
-      "ruta": "src/lib/config.test.ts",
-      "tipo": "unitarias",
-      "casos": 23
-    },
-    {
-      "ruta": "src/lib/query/queryClient.test.ts",
-      "tipo": "unitarias",
-      "casos": 18
-    },
-    {
-      "ruta": "src/features/account-email/api.test.ts",
-      "tipo": "unitarias",
-      "casos": 4
-    },
-    {
-      "ruta": "src/lib/api/authInterceptor.test.ts",
-      "tipo": "unitarias",
-      "casos": 21
+      "ruta": "src/features/images/upload.security.test.ts",
+      "tipo": "seguridad",
+      "casos": 24
     },
     {
       "ruta": "src/features/auth/schemas.test.ts",
@@ -665,27 +720,22 @@
       "casos": 18
     },
     {
-      "ruta": "src/features/images/useImageUpload.test.ts",
-      "tipo": "unitarias",
-      "casos": 15
-    },
-    {
-      "ruta": "src/features/auth/schemas.security.test.ts",
-      "tipo": "seguridad",
-      "casos": 16
-    },
-    {
       "ruta": "src/features/handover/qr.test.ts",
       "tipo": "unitarias",
       "casos": 24
     },
     {
-      "ruta": "src/__e2e__/contract.test.ts",
-      "tipo": "integración",
-      "casos": 1
+      "ruta": "src/lib/api/client.test.ts",
+      "tipo": "unitarias",
+      "casos": 24
     },
     {
-      "ruta": "src/features/ratings/schemas.test.ts",
+      "ruta": "src/lib/query/queryClient.test.ts",
+      "tipo": "unitarias",
+      "casos": 18
+    },
+    {
+      "ruta": "src/features/auth/api.test.ts",
       "tipo": "unitarias",
       "casos": 15
     },
@@ -695,9 +745,9 @@
       "casos": 12
     },
     {
-      "ruta": "src/features/bookings/components/Timeline.test.tsx",
-      "tipo": "unitarias",
-      "casos": 7
+      "ruta": "src/features/auth/schemas.security.test.ts",
+      "tipo": "seguridad",
+      "casos": 16
     },
     {
       "ruta": "src/features/images/components/UploadProgress.test.tsx",
@@ -705,14 +755,24 @@
       "casos": 6
     },
     {
-      "ruta": "src/features/notifications/routing.test.ts",
+      "ruta": "src/__e2e__/contract.test.ts",
+      "tipo": "integración",
+      "casos": 1
+    },
+    {
+      "ruta": "src/features/images/useImageUpload.test.ts",
       "tipo": "unitarias",
       "casos": 15
     },
     {
-      "ruta": "src/features/items/schemas.test.ts",
+      "ruta": "src/features/bookings/components/Timeline.test.tsx",
       "tipo": "unitarias",
-      "casos": 12
+      "casos": 7
+    },
+    {
+      "ruta": "src/features/ratings/schemas.test.ts",
+      "tipo": "unitarias",
+      "casos": 15
     },
     {
       "ruta": "src/features/images/cloudinary.test.ts",
@@ -720,24 +780,14 @@
       "casos": 11
     },
     {
-      "ruta": "src/features/notifications/push.security.test.ts",
-      "tipo": "seguridad",
-      "casos": 11
-    },
-    {
-      "ruta": "src/features/profile/deleteAccount.security.test.tsx",
-      "tipo": "seguridad",
-      "casos": 4
-    },
-    {
-      "ruta": "src/features/incidents/schemas.test.ts",
+      "ruta": "src/features/items/schemas.test.ts",
       "tipo": "unitarias",
-      "casos": 5
+      "casos": 12
     },
     {
-      "ruta": "src/app.config.test.ts",
+      "ruta": "src/lib/api/moderation.test.ts",
       "tipo": "unitarias",
-      "casos": 16
+      "casos": 8
     },
     {
       "ruta": "src/features/project-guide/geometry.test.ts",
@@ -745,28 +795,38 @@
       "casos": 18
     },
     {
+      "ruta": "src/features/profile/deleteAccount.security.test.tsx",
+      "tipo": "seguridad",
+      "casos": 4
+    },
+    {
+      "ruta": "src/__e2e__/contract-coverage.test.ts",
+      "tipo": "integración",
+      "casos": 8
+    },
+    {
+      "ruta": "src/features/incidents/schemas.test.ts",
+      "tipo": "unitarias",
+      "casos": 5
+    },
+    {
       "ruta": "src/features/incidents/rules.test.ts",
       "tipo": "unitarias",
       "casos": 16
     },
     {
-      "ruta": "src/features/account-email/schemas.test.ts",
+      "ruta": "src/app.config.test.ts",
       "tipo": "unitarias",
-      "casos": 7
+      "casos": 16
     },
     {
-      "ruta": "src/features/account-email/errors.test.ts",
+      "ruta": "src/features/notifications/routing.test.ts",
       "tipo": "unitarias",
-      "casos": 4
+      "casos": 15
     },
     {
-      "ruta": "src/features/images/resize.test.ts",
-      "tipo": "unitarias",
-      "casos": 12
-    },
-    {
-      "ruta": "src/features/handover/stageState.test.ts",
-      "tipo": "unitarias",
+      "ruta": "src/features/notifications/push.security.test.ts",
+      "tipo": "seguridad",
       "casos": 11
     },
     {
@@ -775,19 +835,9 @@
       "casos": 9
     },
     {
-      "ruta": "src/__e2e__/contract-coverage.test.ts",
-      "tipo": "integración",
-      "casos": 8
-    },
-    {
       "ruta": "src/features/bookings/dates.test.ts",
       "tipo": "unitarias",
       "casos": 13
-    },
-    {
-      "ruta": "src/lib/config.security.test.ts",
-      "tipo": "seguridad",
-      "casos": 5
     },
     {
       "ruta": "src/lib/api/moderation.security.test.ts",
@@ -795,14 +845,24 @@
       "casos": 2
     },
     {
-      "ruta": "src/features/demo/rootRedirect.test.tsx",
-      "tipo": "unitarias",
-      "casos": 4
-    },
-    {
-      "ruta": "src/features/chat/format.test.ts",
+      "ruta": "src/features/account-email/schemas.test.ts",
       "tipo": "unitarias",
       "casos": 7
+    },
+    {
+      "ruta": "src/features/images/resize.test.ts",
+      "tipo": "unitarias",
+      "casos": 12
+    },
+    {
+      "ruta": "src/lib/config.security.test.ts",
+      "tipo": "seguridad",
+      "casos": 5
+    },
+    {
+      "ruta": "src/features/account-email/errors.test.ts",
+      "tipo": "unitarias",
+      "casos": 4
     },
     {
       "ruta": "src/features/images/usePickImages.test.ts",
@@ -810,22 +870,22 @@
       "casos": 9
     },
     {
-      "ruta": "src/lib/storage/secureStorage.test.ts",
+      "ruta": "src/features/handover/stageState.test.ts",
       "tipo": "unitarias",
-      "casos": 8
-    },
-    {
-      "ruta": "src/features/handover/roles.test.ts",
-      "tipo": "unitarias",
-      "casos": 8
-    },
-    {
-      "ruta": "src/features/chat/clientId.test.ts",
-      "tipo": "unitarias",
-      "casos": 4
+      "casos": 11
     },
     {
       "ruta": "src/features/notifications/format.test.ts",
+      "tipo": "unitarias",
+      "casos": 8
+    },
+    {
+      "ruta": "src/features/chat/format.test.ts",
+      "tipo": "unitarias",
+      "casos": 7
+    },
+    {
+      "ruta": "src/features/handover/roles.test.ts",
       "tipo": "unitarias",
       "casos": 8
     },
@@ -835,14 +895,24 @@
       "casos": 2
     },
     {
-      "ruta": "src/features/search/cards.test.ts",
+      "ruta": "src/lib/storage/secureStorage.test.ts",
       "tipo": "unitarias",
-      "casos": 3
+      "casos": 8
+    },
+    {
+      "ruta": "src/features/demo/rootRedirect.test.tsx",
+      "tipo": "unitarias",
+      "casos": 4
     },
     {
       "ruta": "src/features/chat/usePolling.test.tsx",
       "tipo": "unitarias",
       "casos": 11
+    },
+    {
+      "ruta": "src/features/auth/signOutHooks.test.ts",
+      "tipo": "unitarias",
+      "casos": 4
     },
     {
       "ruta": "src/features/bookings/slots.test.tsx",
@@ -860,12 +930,17 @@
       "casos": 1
     },
     {
+      "ruta": "src/features/search/cards.test.ts",
+      "tipo": "unitarias",
+      "casos": 3
+    },
+    {
       "ruta": "src/lib/routes.test.ts",
       "tipo": "unitarias",
       "casos": 2
     },
     {
-      "ruta": "src/features/auth/signOutHooks.test.ts",
+      "ruta": "src/features/chat/clientId.test.ts",
       "tipo": "unitarias",
       "casos": 4
     }

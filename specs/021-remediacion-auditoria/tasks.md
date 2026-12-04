@@ -247,6 +247,7 @@
   - Avance 2026-12-02 (D-258, **sin marcar**): `adb` 37.0.3 y Maestro 2.13.0 instalados con autorización; Samsung SM-A576B (Android 17) conectado por USB; recorrido de solo lectura en Expo Go con una cuenta de prueba. **`npm run test:device` no se ha ejecutado** y no hay informe. `00-registro` actualizado para el paso «Confirma tu correo» (sin probar en el teléfono). Siguen faltando los datos de demostración.
   - Avance 2026-12-02 (D-259, **sin marcar**): flujos sueltos en el teléfono: `01` (copia sin `clearState`), `03`, `04`, `05`, `06` y `07` en verde tras corregirlos; `02` falla por falta de datos («taladro»); `00` y `09` no ejecutados y `08` sin cuenta con conversación. No hay informe JUnit de `npm run test:device`.
   - Evidencia 2026-12-04: `docs/calidad/dispositivo/informe-2026-12-04.xml` (JUnit, SM-A576B, Expo Go, 6/6: flujos 01, 02, 04, 05, 06 y 07) y capturas. Los flujos 00, 03, 08 y 09 no se corrieron.
+  - Evidencia 2026-12-04 (T038): `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`. Los flujos 00, 03, 08 y 09 no se corrieron.
 - [ ] **T027** [P] Evidencia mínima de las specs 003–012
   - **Reabierta el 2026-12-04** (se había cerrado ese día sin evidencia suficiente). Falta: capturas de las specs 003 a 012 con una cuenta de demostración, o la ausencia documentada con motivo.
   - Archivos: `docs/evidencia/003` a `docs/evidencia/012` (capturas), `docs/calidad/evidencia-cierres.md`
@@ -286,3 +287,8 @@
 
 | Total | 40 tareas |
 |---|---|
+
+- [x] **T038** Pantallas sin prueba y ejecución en teléfono reproducible (pedido de la persona, 2026-12-04)
+  - Archivos: pruebas `*.security.test.tsx` e `*.integration.test.tsx` de las pantallas, `src/test/fakeLeak.ts`, `scripts/device-account.mjs` y su prueba, `.maestro/cuenta/10-recorrido.yaml`, `package.json` (sin dependencias nuevas).
+  - Aceptación: la matriz no deja pantallas con endpoints sin prueba de los tres tipos; el comando corre en un teléfono sin registrar ni eliminar cuentas y guarda JUnit sin credenciales.
+  - Evidencia: `docs/calidad/pantallas.md`, `docs/calidad/conteo.json` (2 124/2 124) y `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`.
