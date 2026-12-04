@@ -687,3 +687,5 @@ _(Los agentes agregan aquí hallazgos útiles y breves, uno por línea, con fech
 - **[021] D-276 — Pantallas y teléfono (2026-12-04):** pruebas de seguridad para las pantallas que no tenían e integraciones de registro, recuperación y restauración (2 124/2 124; matriz sin huecos). `npm run test:device:cuenta` corre en teléfono con una cuenta existente, sin 00 ni 09 (7/7 en SM-A576B). 016-T009 y 021-T026 siguen abiertas: faltan 00, 03, 08 y 09. Siguiente ID libre: D-277.
 
 - **[021] D-277 — Rendimiento (2026-12-04):** `npm run test:perf` mide el APK en teléfono; resultado en `docs/calidad/rendimiento.md`. El APK no recibía avisos porque no tenía sesión iniciada. Siguiente ID libre: D-278.
+
+- **[021] D-278 — Push en dispositivo (2026-12-04):** aviso del sistema «Nuevo mensaje» capturado en el APK (`docs/evidencia/021/`). Se abre 021-T040: antes llegó al mismo teléfono un aviso dirigido a otra cuenta; causa sin verificar. Siguiente ID libre: D-279.

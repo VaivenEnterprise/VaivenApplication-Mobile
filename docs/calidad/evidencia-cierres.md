@@ -43,6 +43,8 @@ Esta tabla no cambia el estado de ninguna tarea por sí sola: dice qué evidenci
 
 **Actualización 2026-12-04:** hay evidencia **parcial** de 016-T009 (`docs/calidad/dispositivo/`: JUnit con 6 de 10 flujos); sigue abierta. Se reabrieron las tareas cerradas ese día sin evidencia: 021-T019 (vuelta a cerrar el mismo día con evidencia parcial, igual que T036), T026, T027, T029, T030, T034, T035, T036, 022-T005 y 023-T003.
 
+**021-T019 y T036:** desde el 2026-12-04 tienen captura del aviso del sistema en el APK (`docs/evidencia/021/`).
+
 ## 2. Tareas que quedan abiertas u omitidas a propósito
 
 | Tarea | Estado | Motivo |

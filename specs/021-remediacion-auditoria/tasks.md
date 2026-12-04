@@ -133,6 +133,7 @@
   - Agente: `dev-expo` + **administrador** · Depende de: T002
   - Aceptación: CA-08; proyecto de Firebase y credenciales subidas a EAS por quien administra la cuenta (**servicio externo: se pide autorización**); el AAB instalado obtiene un token y recibe un aviso de prueba, con evidencia sin datos personales; lo que Expo Go no permita probar se anota
   - Refs: RF-18 · M-4
+  - Evidencia añadida el 2026-12-04: aviso del sistema recibido en el APK, `docs/evidencia/021/02-aviso-sistema-nuevo-mensaje-2026-12-04.png` (ver `docs/evidencia/021/README.md`).
 - [x] **T020** **(NEEDS CLARIFICATION)** Asistente de proyectos: implementar o declarar fuera de alcance
   - Cierre 2026-11-27 (D-250): **decisión de la persona: implementar.** Se hace en T032.
   - Archivos: `src/features/ai-suggestions/` o `specs/014-ia-sugerencias/spec.md`, `memoria.md` (solo anexar)
@@ -182,6 +183,7 @@
   - Agente: `dev-expo` + `qa-mobile` · Depende de: T002; la parte de Android depende de T019 (FCM y credenciales en EAS, **servicio externo: se pide autorización**)
   - Aceptación: CA-16; primero se **reproduce** en un teléfono (AAB o APK instalado) y se anota el síntoma exacto (¿no hay token?, ¿no se registra en el servidor?, ¿el servidor envía y no llega?); se sigue la cadena permiso → canal → `getExpoPushTokenAsync` con el `projectId` de EAS → `POST` del token → envío → recepción y se identifica el eslabón roto; la corrección lleva una prueba que habría fallado antes; evidencia sin datos personales; lo que Expo Go no permita probar se anota
   - Refs: RF-34 · F-1, M-4
+  - Evidencia añadida el 2026-12-04: aviso del sistema recibido en el APK, `docs/evidencia/021/02-aviso-sistema-nuevo-mensaje-2026-12-04.png` (ver `docs/evidencia/021/README.md`).
 - [x] **T037** Edición de objeto: reproducir, diagnosticar y corregir
   - Cierre 2026-11-27 (D-250): **síntoma** (persona): al guardar «no guarda», «Volver» lleva a otra vista y al regresar a Mis objetos sigue abierta la edición. **Causa**: la edición vivía en la pila de la pestaña Mis objetos (`(tabs)/mis-objetos/[id]/editar`) y se abría desde el detalle, que está en la pila raíz; al terminar, `router.back()` salía a Inicio y la pestaña conservaba la edición. El `PATCH` sí se enviaba y cumple `ItemUpdate`. **Corrección**: la ruta pasa a `objeto/[id]/editar` (pila raíz, registrada en `SIGNED_IN_SCREENS`). `src/features/items/editItem.integration.test.tsx` (árbol real de rutas) fallaba antes (volvía a `/inicio`) y ahora pasa. 409 y 403 ya se explicaban conservando lo escrito (`ItemFormScreen.test.tsx`). **Fuera de esta corrección**: editar fotos (la 005 lo dejó fuera de alcance) y un botón «recargar» ante el 409; el aviso pide volver a abrir el objeto.
   - Archivos: `src/features/items/` (`screens/EditItemScreen.tsx`, `screens/ItemFormScreen.tsx`, `hooks.ts`, `api.ts`), pruebas
@@ -297,3 +299,8 @@
   - Archivos: `scripts/perf-device.mjs` y su prueba, `package.json` (sin dependencias nuevas), `docs/calidad/rendimiento.{md,json}`.
   - Aceptación: `npm run test:perf` mide arranque en frío, memoria y cuadros en un teléfono físico contra presupuestos escritos.
   - Evidencia: `docs/calidad/rendimiento.md` (418 ms, 168 MB, 2,92 % de cuadros lentos).
+
+- [ ] **T040** Aviso de otra cuenta en el mismo teléfono (hallazgo del 2026-12-04)
+  - Observado: con la cuenta de prueba en el APK llegó a las 12:53 un aviso «Solicitud aceptada» dirigido a la cuenta solicitante, que la persona usaba en Expo Go en el mismo teléfono. A las 12:58 llegó bien el aviso de la cuenta con sesión.
+  - Sin verificar: la causa. Hipótesis: un registro de token anterior de esa otra cuenta en el APK que no se dio de baja (por ejemplo, sesión vencida sin cierre de sesión).
+  - Aceptación: reproducirlo, identificar la causa (app o backend) y comprobar que un teléfono solo recibe avisos de la cuenta con sesión.
