@@ -97,6 +97,7 @@ describe('restauración al arrancar (CA-02)', () => {
     const { result } = await renderHook(() => useSession(), { wrapper });
     await waitFor(() => expect(result.current.status).toBe('signedOut'));
     expect(calls).toHaveLength(0);
+    expect(result.current.sessionEnded).toBe(false);
   });
 
   it('mientras renueva el estado es loading (pantalla de carga, sin parpadeo)', async () => {
@@ -477,6 +478,7 @@ describe('signOut (RF-07)', () => {
 
     expect(result.current.status).toBe('signedOut');
     expect(result.current.user).toBeNull();
+    expect(result.current.sessionEnded).toBe(true);
     expect(getAccessToken()).toBeNull();
     expect(await store.getItemAsync(REFRESH_TOKEN_KEY)).toBeNull();
     expect(queryClient.getQueryData(['datos'])).toBeUndefined();

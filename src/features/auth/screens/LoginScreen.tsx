@@ -29,7 +29,7 @@ export function LoginScreen() {
   useSensitiveScreen();
   const router = useRouter();
   // Spec 023: el enlace del correo regresa con `vaiven://login?verified=1`.
-  const { verified } = useLocalSearchParams<{ verified?: string }>();
+  const { verified, from } = useLocalSearchParams<{ verified?: string; from?: string }>();
   const { signIn, signedOutReason } = useSession();
   const { height } = useWindowDimensions();
   const [formError, setFormError] = useState<string | null>(null);
@@ -66,6 +66,7 @@ export function LoginScreen() {
         <Squiggle />
       </View>
 
+      {from === 'demo' ? <Banner variant="info" message={es.demo.loginPrompt} /> : null}
       {signedOutReason === 'inactivity' ? (
         <Banner variant="info" message={es.auth.inactivity.signedOut} />
       ) : null}

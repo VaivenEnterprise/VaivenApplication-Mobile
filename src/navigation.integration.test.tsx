@@ -55,21 +55,33 @@ afterEach(() => {
 jest.setTimeout(30_000);
 
 describe('auth gate (RF-04)', () => {
-  it('sin sesión solo se ven las rutas (auth)', async () => {
+  it('al abrir sin sesión muestra las vistas de ejemplo, sin llamar a la API', async () => {
+    installMemorySecureStore();
+    installFakeApi({});
+    const fetchSpy = jest.spyOn(globalThis, 'fetch');
+    await renderRouter(APP_DIR);
+    await waitFor(() => expect(screen).toHavePathname('/demo'));
+    expect(await screen.findByText(es.demo.notice)).toBeTruthy();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('desde el ejemplo, intentar usar un objeto lleva a inicio de sesión con el aviso', async () => {
     installMemorySecureStore();
     installFakeApi({});
     await renderRouter(APP_DIR);
+    await fireEvent.press(
+      await screen.findByRole('button', { name: new RegExp(es.demo.items.drill) }),
+    );
     await waitFor(() => expect(screen).toHavePathname('/login'));
-    expect(await screen.findByRole('button', { name: es.auth.login.submit })).toBeTruthy();
-    expect(screen.queryByRole('tab')).toBeNull();
+    expect(await screen.findByText(es.demo.loginPrompt)).toBeTruthy();
   });
 
   it('sin sesión no se puede entrar a una ruta de pestañas', async () => {
     installMemorySecureStore();
     installFakeApi({});
     await renderRouter(APP_DIR, { initialUrl: '/perfil' });
-    await waitFor(() => expect(screen).toHavePathname('/login'));
-    expect(screen.queryByRole('tab')).toBeNull();
+    await waitFor(() => expect(screen).toHavePathname('/demo'));
+    expect(screen.queryByRole('tab', { name: es.tabs.profile })).toBeNull();
   });
 
   it('muestra la pantalla de carga mientras restaura la sesión, sin parpadeo de inicio de sesión', async () => {
@@ -262,7 +274,7 @@ describe('registro → revisar correo → login (spec 023)', () => {
       }),
     });
     const r = es.auth.register;
-    await renderRouter(APP_DIR);
+    await renderRouter(APP_DIR, { initialUrl: '/login' });
     await fireEvent.press(await screen.findByRole('link', { name: es.auth.login.createOne }));
     await fireEvent.changeText(await screen.findByLabelText(r.name), 'Ana López');
     await fireEvent.changeText(screen.getByLabelText(r.email), 'ana@example.com');

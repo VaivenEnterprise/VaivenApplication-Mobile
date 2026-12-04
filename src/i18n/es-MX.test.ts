@@ -22,6 +22,7 @@ describe('textos es-MX', () => {
       'common',
       'configError',
       'connectivity',
+      'demo',
       'diagnostics',
       'errors',
       'handover',

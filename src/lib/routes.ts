@@ -7,6 +7,9 @@ const href = (path: string): Href => path as string as Href;
 export const routes = {
   root: href('/'),
   login: href('/login'),
+  /** Vistas de ejemplo sin sesión; `loginFromDemo` explica en el login por qué se llegó ahí. */
+  demo: href('/demo'),
+  loginFromDemo: href('/login?from=demo'),
   register: href('/register'),
   /** Paso del registro, sin sesión abierta (distinta de `verifyEmail`, la del Perfil). */
   signUpVerifyEmail: href('/confirmar-correo'),
