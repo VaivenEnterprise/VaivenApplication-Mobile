@@ -118,6 +118,12 @@ const SCREENS: { name: string; url: string; signedIn: boolean; ready: () => unkn
     ready: () => screen.getByLabelText(es.auth.login.email),
   },
   {
+    name: 'Vistas de ejemplo',
+    url: '/demo',
+    signedIn: false,
+    ready: () => screen.getByText(es.demo.notice),
+  },
+  {
     name: 'Explorar',
     url: '/explorar',
     signedIn: true,

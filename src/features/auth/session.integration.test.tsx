@@ -61,7 +61,8 @@ describe('sesión de punta a punta', () => {
         'POST /auth/login': () => ok({ user: fakeUser, tokens: fakeTokens(3) }),
       });
 
-      await renderRouter(APP_DIR);
+      // Sin sesión se abren las vistas de ejemplo; el recorrido empieza en inicio de sesión.
+      await renderRouter(APP_DIR, { initialUrl: '/login' });
       await waitFor(() => expect(screen).toHavePathname('/login'));
 
       // Registro

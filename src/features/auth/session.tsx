@@ -62,6 +62,11 @@ export type SessionValue = {
    */
   signedOutReason: SignedOutReason;
   /**
+   * En esta ejecución se cerró o venció una sesión: la raíz va a inicio de sesión y no a las
+   * vistas de ejemplo, que son para quien abre la app sin sesión guardada.
+   */
+  sessionEnded: boolean;
+  /**
    * Cuenta recién creada que aún no pasa por la confirmación del correo. Registrarse NO abre la
    * sesión: los tokens del registro quedan solo en memoria para pedir y confirmar el código.
    */
@@ -114,6 +119,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
   const [restoreOffline, setRestoreOffline] = useState(false);
   const [locked, setLocked] = useState(false);
   const [signedOutReason, setSignedOutReason] = useState<SignedOutReason>(null);
+  const [sessionEnded, setSessionEnded] = useState(false);
   const [pendingVerification, setPendingVerification] = useState<User | null>(null);
   const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
   const refreshToken = useRef<string | null>(null);
@@ -135,6 +141,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
     setUnverifiedEmail(null);
     setLocked(false);
     setStatus('signedOut');
+    setSessionEnded(true);
     queryClient.clear();
     await secureStorage.remove(REFRESH_TOKEN_KEY);
     await secureStorage.remove(BIOMETRIC_UNLOCK_KEY);
@@ -327,6 +334,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       restoreOffline,
       retryRestore,
       signedOutReason,
+      sessionEnded,
       pendingVerification,
       unverifiedEmail,
       signIn,
@@ -343,6 +351,7 @@ export function SessionProvider({ children, inactivityTimeoutMs = INACTIVITY_TIM
       restoreOffline,
       retryRestore,
       signedOutReason,
+      sessionEnded,
       pendingVerification,
       unverifiedEmail,
       signIn,

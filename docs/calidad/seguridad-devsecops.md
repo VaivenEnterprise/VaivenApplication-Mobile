@@ -5,6 +5,8 @@
 - **Fecha de esta medición:** 2026-11-27, rama `spec/SPEC-21`, árbol de trabajo sin commitear (fase 5 de la spec 021).
 - **Quién la hizo:** Claude como `spec-writer` y `revisor-constitucion`, leyendo el repositorio. **No es la reauditoría**: la nota de las dos auditorías la mide T029 con sus propios prompts.
 
+- **Actualización del 2026-12-03:** se remiden P7, P9, P10, P11 y P12 en `develop` con lo consultado en la API de GitHub ese día; las demás filas conservan la medición del 2026-11-27 y no se volvieron a revisar. Mismo método. Resultado vigente: **84,0 %** (§4). Al remedir se halló un error de suma en la medición del 2026-11-27: sus filas dan 9 / 12 en el pipeline y 17 / 22 = 77,2 %, no los 8,5 / 12 y 75,0 % publicados.
+
 ## 1. Método
 
 Se conserva **el método de la auditoría de Claude** (`Pendientes_claude.md`, pregunta 1) para que la cifra sea comparable y no mejore por cambiar la forma de medir: las mismas **22 prácticas** (12 del pipeline y 10 de la app, alineadas con OWASP MASVS), **todas con peso 1**, y la misma escala.
@@ -27,7 +29,7 @@ con `peso_i = 1` para las 22 prácticas, el resultado **truncado** a un decimal 
 
 ## 2. Prácticas del pipeline (CI/CD) — 12
 
-| # | Práctica | Línea base (2026-11-26) | Estado (2026-11-27) | Puntos | Evidencia |
+| # | Práctica | Línea base (2026-11-26) | Estado (2026-12-03) | Puntos | Evidencia |
 |---|---|---|---|---|---|
 | P1 | SAST del código (CodeQL) | 1 | Cumple | 1 | `.github/workflows/ci.yml` job `CodeQL`; `.github/scripts/check-sarif.mjs` bloquea `security-severity ≥ 7` o nivel `error` |
 | P2 | Búsqueda de secretos (Gitleaks) | 1 | Cumple | 1 | Job `Secrets`: Gitleaks 8.30.1 con SHA-256 verificado, historial completo y árbol actual |
@@ -35,13 +37,13 @@ con `peso_i = 1` para las 22 prácticas, el resultado **truncado** a un decimal 
 | P4 | Actualizaciones automáticas (Dependabot) | 1 | Cumple | 1 | `.github/dependabot.yml` (`npm` y `github-actions`) |
 | P5 | Acciones fijadas por SHA y token mínimo | 1 | Cumple | 1 | Todas las `uses:` de `ci.yml` y `release.yml` con SHA de 40 caracteres; `permissions: contents: read` (solo CodeQL escribe resultados) |
 | P6 | Política de archivos sensibles, ramas y PR | 1 | Cumple | 1 | `.github/scripts/policy.mjs` + `policy.test.mjs` en el job `Policy` |
-| P7 | Protección de ramas | 0,5 | Parcial | 0,5 | `.github/rulesets/protected-branches.json` y `CODEOWNERS` en el repositorio. Su activación en GitHub consta **por indicación** de la persona (memoria, spec 017) y no se puede comprobar desde el repositorio |
+| P7 | Protección de ramas | 0,5 | Cumple | 1 | Ruleset `Vaiven protected branches` en estado `active` (API de GitHub, 2026-12-03): en `develop` y `main` exige PR con una aprobación, aprobación del último cambio, conversaciones resueltas y `Required checks`, y bloquea borrado y *force push*. Observación: `require_code_owner_review` está en `false` en GitHub, distinto de `.github/rulesets/protected-branches.json` y `docs/devsecops.md` |
 | P8 | Pruebas y cobertura en el CI | 0,5 | Cumple | 1 | `Quality` corre typecheck, lint y Jest con cobertura; `.github/scripts/coverage.mjs` aplica el 80 %. Desde T007, `collectCoverageFrom` mide `src/lib` y **todos** los hooks (`hooks.ts`, `hooks/`, `use*.ts`) sin excluir nada; `npm test` 2026-11-27 en verde (D-250) |
-| P9 | Análisis dinámico (DAST) | 0 | No cumple | 0 | No hay DAST. `npm run test:contract` (T010) solo hace `GET` de conformidad con el contrato; no es un análisis de seguridad dinámico |
-| P10 | Análisis estático móvil / del binario (MobSF) | 0 | Parcial | 0,5 | T022: job `Mobile SAST` con `mobsfscan` 1.2.0 sobre `src`, `app.config.ts` y `eas.json`, decidido por `.github/scripts/mobsf.mjs` (bloquea `error`/`warning` del código de la app; 2 excepciones con vencimiento). Parcial porque **analiza el código fuente, no el APK/AAB**, y porque solo se ejecutó en local (2026-11-27); aún no hay una corrida en GitHub |
-| P11 | SBOM y firma de artefactos | 0 | Parcial | 0,5 | T022: job `SBOM` genera `sbom.cdx.json` (CycloneDX 1.5, 1 057 componentes en la corrida local del 2026-11-27) y lo valida con `.github/scripts/sbom.mjs`. Parcial porque **no hay firma ni atestación** del SBOM o del binario en el pipeline (la firma de la app la hace EAS con su llave de carga, fuera del CI) y porque aún no hay una corrida en GitHub |
-| P12 | CD con controles | 0 | Parcial | 0,5 | T023: `.github/workflows/release.yml` manual, con entorno `eas-build` de revisor obligatorio, `EXPO_TOKEN` solo de secretos y las mismas pruebas del CI; `release.test.mjs` lo vigila. Parcial porque está **preparado y sin activar ni ejecutar** (falta el entorno y el secreto, con autorización; `docs/devsecops.md`, «CD manual») |
-| | **Subtotal pipeline** | **7 / 12** | | **8,5 / 12** | **70,8 %** |
+| P9 | Análisis dinámico (DAST) | 0 | Parcial | 0,5 | T039: `.github/workflows/dast.yml`, OWASP ZAP pasivo; [corrida en verde](https://github.com/VaivenEnterprise/VaivenApplication-Mobile/actions/runs/47218014143) del 2026-12-03. Parcial porque **solo cubre tres `GET` públicos** (`/healthz`, `/readyz`, `/api/v1/meta`), sin sesión ni ataques activos |
+| P10 | Análisis estático móvil / del binario (MobSF) | 0 | Parcial | 0,5 | T022: job `Mobile SAST` con `mobsfscan` 1.2.0, [en verde en GitHub](https://github.com/VaivenEnterprise/VaivenApplication-Mobile/actions/runs/47219706724) (2026-12-03). Parcial porque **analiza el código fuente, no el APK/AAB** |
+| P11 | SBOM y firma de artefactos | 0 | Cumple | 1 | T022 y T040: job `SBOM` genera y valida `sbom.cdx.json` (CycloneDX) y publica su atestación de procedencia; paso `Attest SBOM provenance` [en verde](https://github.com/VaivenEnterprise/VaivenApplication-Mobile/actions/runs/47219706724) (2026-12-03). Alcance: se firma el SBOM en el CI; el binario lo firma EAS con la llave de carga, fuera del CI |
+| P12 | CD con controles | 0 | Parcial | 0,5 | T023: `.github/workflows/release.yml` manual, con `release.test.mjs`. Parcial porque sigue **sin activar ni ejecutar**: el 2026-12-03 el repositorio no tenía entornos ni corridas de ese flujo |
+| | **Subtotal pipeline** | **7 / 12** | | **10,5 / 12** | **87,5 %** |
 
 ## 3. Prácticas de la app (MASVS) — 10
 
@@ -61,24 +63,23 @@ con `peso_i = 1` para las 22 prácticas, el resultado **truncado** a un decimal 
 
 ## 4. Resultado
 
-| | Línea base (auditoría del 2026-11-26) | Esta medición (2026-11-27) |
-|---|---|---|
-| Pipeline | 7 / 12 = 58,3 % | 8,5 / 12 = **70,8 %** |
-| App | 7 / 10 = 70,0 % | 8 / 10 = **80,0 %** |
-| **Total** | 14 / 22 = **63,6 %** (la auditoría lo redondeó a «≈ 64 %») | **16,5 / 22 = 75,0 %** |
+| | Línea base (2026-11-26) | Medición del 2026-11-27 | Medición vigente (2026-12-03) |
+|---|---|---|---|
+| Pipeline | 7 / 12 = 58,3 % | 9 / 12 = 75,0 % (corregido) | 10,5 / 12 = **87,5 %** |
+| App | 7 / 10 = 70,0 % | 8 / 10 = 80,0 % | 8 / 10 = **80,0 %** |
+| **Total** | 14 / 22 = 63,6 % | 17 / 22 = 77,2 % (corregido; se publicó 75,0 %) | **18,5 / 22 = 84,0 %** |
 
-Cálculo: (1+1+1+1+1+1+0,5+1+0+0,5+0,5+0,5) + (1+1+1+1+1+1+1+0,5+0+0,5) = 8,5 + 8 = 16,5; 16,5 / 22 × 100 = 75,0 (exacto, sin redondeo).
+Cálculo vigente: (1+1+1+1+1+1+1+1+0,5+0,5+1+0,5) + (1+1+1+1+1+1+1+0,5+0+0,5) = 10,5 + 8 = 18,5; 18,5 / 22 × 100 = 84,09…, truncado a 84,0.
 
-**Respuesta a «¿qué porcentaje de seguridad DevSecOps tiene la app?»: 75,0 % con este método**, con fecha y evidencia de cada punto. No es una certificación ni la nota de la reauditoría (T029).
+**Respuesta a «¿qué porcentaje de seguridad DevSecOps tiene la app?»: 84,0 % con este método**, con las fechas y evidencias de cada punto. No es una certificación ni la nota de la reauditoría (T029).
 
 ## 5. Qué subiría la cifra (y de qué depende)
 
 | Práctica | Para pasar a «Cumple» | Depende de |
 |---|---|---|
-| P7 | Evidencia de que el ruleset está activo (captura de *Settings > Rules* o un PR con controles fallidos que GitHub no deja fusionar) | Administrador del repositorio |
-| P10, P11 | Primera corrida en GitHub de `SBOM` y `Mobile SAST` en verde; para P10 completo, además analizar el APK/AAB; para P11, firmar o atestiguar el SBOM | Subir la rama (la persona); decisión de alcance |
+| P10 | Analizar además el APK/AAB | Decisión de alcance |
 | P12 | Crear el entorno `eas-build` y el secreto `EXPO_TOKEN`, y una primera compilación `preview` aprobada | Administrador de GitHub y de Expo, con autorización |
-| P9 | Un DAST contra la API de pruebas (p. ej. ZAP en modo base) | Decisión nueva: no está en el alcance de la spec 021 |
+| P9 | Ampliar el DAST a las rutas autenticadas | Cuenta de pruebas y decisión de alcance |
 | A8 | Moderación de texto en los cuatro campos (B-2) y de imágenes (B-1 → T017) | Backend |
 | A9, A10 | Pinning, root y Play Integrity | Enmienda de la constitución (Art. XIV.2, `seguridad-nivel.md` §2, «Qué se haría con una enmienda»); decisión humana |
 

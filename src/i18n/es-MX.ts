@@ -12,6 +12,7 @@ import { incidentsEs } from '@/i18n/incidents';
 import { inicioEs } from '@/i18n/inicio';
 import { itemsEs } from '@/i18n/items';
 import { connectivityEs } from '@/i18n/connectivity';
+import { demoEs } from '@/i18n/demo';
 import { notificationsEs } from '@/i18n/notifications';
 import { profileEs } from '@/i18n/profile';
 import { projectsEs } from '@/i18n/projects';
@@ -41,6 +42,7 @@ export const es = {
   profile: profileEs,
   tabs: tabsEs,
   inicio: inicioEs,
+  demo: demoEs,
   images: imagesEs,
   items: itemsEs,
   aiSuggestions: aiSuggestionsEs,

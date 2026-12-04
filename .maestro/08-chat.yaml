@@ -9,9 +9,7 @@ name: 08-chat
 - assertTrue: ${E2E_CHAT_EMAIL != '' && E2E_CHAT_PASSWORD != ''}
 - stopApp
 - runFlow: _shared/abrir.yaml
-- extendedWaitUntil:
-    visible: 'Iniciar sesión'
-    timeout: 60000
+- runFlow: _shared/pasar-demo.yaml
 - runFlow:
     file: _shared/iniciar-sesion.yaml
     env:

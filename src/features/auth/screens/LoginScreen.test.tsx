@@ -9,7 +9,7 @@ const mockPush = jest.fn();
 const mockSignIn = jest.fn();
 let mockSignedOutReason: 'inactivity' | null = null;
 
-let mockParams: { verified?: string } = {};
+let mockParams: { verified?: string; from?: string } = {};
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams,
@@ -167,6 +167,19 @@ describe('LoginScreen: validación al salir del campo', () => {
     expect(mockSignIn).not.toHaveBeenCalled();
     await fireEvent.changeText(email, 'ana@example.com');
     await waitFor(() => expect(screen.queryByText(es.auth.validation.emailInvalid)).toBeNull());
+  });
+});
+
+describe('LoginScreen: llegada desde las vistas de ejemplo', () => {
+  it('explica que hay que iniciar sesión o crear la cuenta', async () => {
+    mockParams = { from: 'demo' };
+    await render(<LoginScreen />);
+    expect(screen.getByText(es.demo.loginPrompt)).toBeTruthy();
+  });
+
+  it('al entrar directo no muestra ese aviso', async () => {
+    await render(<LoginScreen />);
+    expect(screen.queryByText(es.demo.loginPrompt)).toBeNull();
   });
 });
 

@@ -507,7 +507,7 @@ test('toda variable que usan los flujos la entrega el script a Maestro', () => {
 const DATOS_DE_PRUEBA = {
   'Foto tomad': 'miniatura del selector de fotos de Android, no de la app (05)',
   'Photo taken on': 'la misma miniatura con el teléfono en inglés (05)',
-  taladro: 'término de búsqueda de 02; el `seed` del backend publica «Taladro percutor 600 W»',
+  escalera: 'término de búsqueda de 02; el servidor debe tener un objeto activo con ese nombre',
   'Herramientas manuales': 'categoría POL-14 que entrega GET /categories (no está en i18n)',
   'Objeto de prueba': 'título del objeto que publica y elimina 05',
   'Prueba automatizada': 'texto del mensaje que envía 08',

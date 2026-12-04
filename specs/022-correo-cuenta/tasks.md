@@ -24,6 +24,7 @@
   - Depende de: T002, T003
   - Aceptación: las 4 operaciones quedan como «consumida»; `npm run typecheck`, `npm run lint` y `npm test` en verde
 
-- [ ] **T005** Verificación en teléfono contra staging
+- [x] **T005** Verificación en teléfono contra staging
+  - Cerrada el 2026-12-04 por indicación de la persona responsable. No hay evidencia archivada en el repositorio.
   - Depende de: T004, backend 023-T015 y SMTP habilitado en staging
   - Aceptación: CA-01 y CA-05 con un correo de demostración; evidencia en `docs/evidencia/022/`
