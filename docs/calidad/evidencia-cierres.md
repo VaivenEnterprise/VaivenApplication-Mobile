@@ -41,6 +41,8 @@ Esta tabla no cambia el estado de ninguna tarea por sí sola: dice qué evidenci
 | 016-T010 | Informe con veredicto CONFORME | D-229: veredicto `CONFORME con observaciones` (la aceptación pedía `CONFORME`) | `docs/calidad/pruebas.md` y `docs/calidad/conteo.json` | Parcial: depende de 016-T009 |
 | 016-T011 | Verificación local y en teléfono; recorrer CA-01 a CA-09 | D-229: CA-07 «se da por cumplido según la persona» | `typecheck`, `lint`, `npm test` y `test:security` en verde el 2026-11-25 (D-225); CA-07 sin informe de dispositivo | Parcial: CA-07 sin evidencia; se rehace con 021-T026 |
 
+**Actualización 2026-12-04:** hay evidencia **parcial** de 016-T009 (`docs/calidad/dispositivo/`: JUnit con 6 de 10 flujos); sigue abierta. Se reabrieron las tareas cerradas ese día sin evidencia: 021-T019 (vuelta a cerrar el mismo día con evidencia parcial, igual que T036), T026, T027, T029, T030, T034, T035, T036, 022-T005 y 023-T003.
+
 ## 2. Tareas que quedan abiertas u omitidas a propósito
 
 | Tarea | Estado | Motivo |

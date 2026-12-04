@@ -1,6 +1,21 @@
 # Informe de pruebas — spec 016 (actualizado por la 021)
 
-## 0. Actualización del 2026-12-04 (conteo vigente)
+## 0. Actualización del 2026-12-04, spec 021 · T038 (conteo vigente)
+
+**Comando:** `npm run test:report` · **Evidencia:** `docs/calidad/conteo.json`.
+
+| Tipo | Suites | Casos | Pasaron | Fallaron | Omitidas |
+|---|---:|---:|---:|---:|---:|
+| unitarias | 134 | 1 812 | 1 812 | 0 | 0 |
+| integración | 20 | 113 | 113 | 0 | 0 |
+| seguridad | 28 | 199 | 199 | 0 | 0 |
+| **Total** | **182** | **2 124** | **2 124** | **0** | **0** |
+
+La matriz `docs/calidad/pantallas.md` queda sin pantallas con endpoints sin prueba unitaria, de integración o de seguridad. La cobertura sigue medida sobre 45 de 393 archivos (11,5 %).
+
+**En teléfono:** `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`.
+
+## 0. Primera actualización del 2026-12-04 (historia)
 
 **Comando:** `npm run test:report` · **Evidencia:** `docs/calidad/conteo.json`. Las secciones siguientes se conservan como historia.
 

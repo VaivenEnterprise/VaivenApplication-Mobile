@@ -13,10 +13,11 @@
     "test": "jest --coverage",
     "test:report": "node scripts/test-report.mjs",
     "test:security": "jest --testPathPatterns=\\.security\\.test\\. --coverage=false",
-    "test:scripts": "node --test scripts/test-report.test.mjs scripts/screens-report.test.mjs scripts/device-tests.test.mjs scripts/contract-check.test.mjs",
+    "test:scripts": "node --test scripts/test-report.test.mjs scripts/screens-report.test.mjs scripts/device-tests.test.mjs scripts/contract-check.test.mjs scripts/device-account.test.mjs",
     "test:contract": "node scripts/contract-check.mjs",
     "test:live": "node --test --test-reporter=spec scripts/live-api.mjs",
     "test:device": "node scripts/device-tests.mjs",
+    "test:device:cuenta": "node scripts/device-account.mjs",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {

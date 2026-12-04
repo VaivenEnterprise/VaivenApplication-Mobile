@@ -62,8 +62,8 @@
   - Nota 2026-11-25: CA-08 verificado con ejecuciones reales y pruebas de las guardas. Los flujos Maestro y el `.ps1` **no se ejecutaron** en un teléfono (T009).
   - Nota Fase 3 (2026-11-25, reverificación sin cambios de código): `npm run test:scripts` **22/22 en verde** y `npm run test:device` ejecutado de verdad en este equipo sin dispositivo: imprimió la URL activa (`https://vaiven-staging.westus2.cloudapp.azure.com`, fuente `eas.json (preview)`), falló con «No encuentro `adb`…», código de salida **2** y **0 archivos** en `docs/calidad/dispositivo/`. `adb` y `maestro` no están instalados. Sin instalar nada ni tocar el teléfono.
 
-- [x] **T009** Ejecución en el dispositivo físico
-  - Cerrada el 2026-12-04 por indicación de la persona responsable. El 2026-12-04 los flujos 01, 02, 04, 05, 06 y 07 pasaron en un SM-A576B con Expo Go (script personal). **No** se corrió `npm run test:device` ni hay informe JUnit; 00, 03, 08 y 09 no se corrieron.
+- [ ] **T009** Ejecución en el dispositivo físico
+  - **Reabierta el 2026-12-04** (se había cerrado ese día sin evidencia suficiente). Evidencia parcial abajo. Falta: la corrida de `npm run test:device` completa (00 a 09) en verde, con `ultima-ejecucion.json` y la cuenta de prueba eliminada.
   - Archivos: `docs/calidad/dispositivo/` (informe JUnit y registro), `memoria.md` (solo anexar)
   - Agente: `probador-expo` + **persona** (teléfono por USB, `E2E_*`) · Depende de: T008 y backend 016-T012 (datos en staging)
   - Aceptación: CA-07; la corrida real en verde con su fecha y comando; la cuenta de prueba eliminada al final
@@ -72,6 +72,7 @@
   - Cerrada por indicación de la persona responsable (2026-11-26), que informa que está completada y probada. **No consta** en el repositorio un informe JUnit ni `ultima-ejecucion.json` en `docs/calidad/dispositivo/` (la carpeta está vacía) ni una corrida registrada de `scripts/device-tests.ps1`; si existe, conviene archivar el informe ahí para dejar evidencia de CA-07.
   - **Reabierta (Spec 021-T003 (2026-11-26)):** sin informe JUnit ni `ultima-ejecucion.json` en `docs/calidad/dispositivo/` (vacía) no se puede dar por cumplida la aceptación («corrida real en verde con su fecha y comando»). La vuelve a cerrar 021-T026 con la evidencia. Ver `docs/calidad/evidencia-cierres.md`.
   - Evidencia 2026-12-04: `docs/calidad/dispositivo/informe-2026-12-04.xml` (JUnit, SM-A576B, Expo Go, 6/6: flujos 01, 02, 04, 05, 06 y 07) y capturas. Los flujos 00, 03, 08 y 09 no se corrieron.
+  - Evidencia 2026-12-04 (T038): `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`. Los flujos 00, 03, 08 y 09 no se corrieron.
 
 ### Fase 4 — Informar y cerrar
 
