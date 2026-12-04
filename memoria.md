@@ -685,3 +685,5 @@ _(Los agentes agregan aquí hallazgos útiles y breves, uno por línea, con fech
 - **[021] D-275 — Push cerradas con evidencia parcial (2026-12-04, decisión de la persona):** 021-T019 y T036 vuelven a `[x]` con una foto de la pantalla «Avisos» (`docs/evidencia/021/`); no hay captura del aviso del sistema. Siguiente ID libre: D-276.
 
 - **[021] D-276 — Pantallas y teléfono (2026-12-04):** pruebas de seguridad para las pantallas que no tenían e integraciones de registro, recuperación y restauración (2 124/2 124; matriz sin huecos). `npm run test:device:cuenta` corre en teléfono con una cuenta existente, sin 00 ni 09 (7/7 en SM-A576B). 016-T009 y 021-T026 siguen abiertas: faltan 00, 03, 08 y 09. Siguiente ID libre: D-277.
+
+- **[021] D-277 — Rendimiento (2026-12-04):** `npm run test:perf` mide el APK en teléfono; resultado en `docs/calidad/rendimiento.md`. El APK no recibía avisos porque no tenía sesión iniciada. Siguiente ID libre: D-278.

@@ -15,6 +15,8 @@ La matriz `docs/calidad/pantallas.md` queda sin pantallas con endpoints sin prue
 
 **En teléfono:** `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`.
 
+**Rendimiento en teléfono (T039):** arranque en frío 418 ms, memoria 168 MB y 2,92 % de cuadros lentos, dentro de presupuesto. Ver `docs/calidad/rendimiento.md`.
+
 ## 0. Primera actualización del 2026-12-04 (historia)
 
 **Comando:** `npm run test:report` · **Evidencia:** `docs/calidad/conteo.json`. Las secciones siguientes se conservan como historia.

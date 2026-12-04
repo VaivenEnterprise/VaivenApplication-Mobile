@@ -292,3 +292,8 @@
   - Archivos: pruebas `*.security.test.tsx` e `*.integration.test.tsx` de las pantallas, `src/test/fakeLeak.ts`, `scripts/device-account.mjs` y su prueba, `.maestro/cuenta/10-recorrido.yaml`, `package.json` (sin dependencias nuevas).
   - Aceptación: la matriz no deja pantallas con endpoints sin prueba de los tres tipos; el comando corre en un teléfono sin registrar ni eliminar cuentas y guarda JUnit sin credenciales.
   - Evidencia: `docs/calidad/pantallas.md`, `docs/calidad/conteo.json` (2 124/2 124) y `docs/calidad/dispositivo/informe-cuenta-2026-12-04T18-02-37-836Z.xml` (JUnit, SM-A576B, Expo Go, **7/7**: flujos 01, 02, 04, 05, 06, 07 y el recorrido de solo lectura 10) y `capturas-cuenta-2026-12-04T18-02-37-836Z/`, generados con `npm run test:device:cuenta`.
+
+- [x] **T039** Pruebas de rendimiento en dispositivo (pedido de la persona, 2026-12-04)
+  - Archivos: `scripts/perf-device.mjs` y su prueba, `package.json` (sin dependencias nuevas), `docs/calidad/rendimiento.{md,json}`.
+  - Aceptación: `npm run test:perf` mide arranque en frío, memoria y cuadros en un teléfono físico contra presupuestos escritos.
+  - Evidencia: `docs/calidad/rendimiento.md` (418 ms, 168 MB, 2,92 % de cuadros lentos).
