@@ -1,5 +1,20 @@
 # Informe de pruebas — spec 016 (actualizado por la 021)
 
+## 0. Actualización del 2026-12-04 (conteo vigente)
+
+**Comando:** `npm run test:report` · **Evidencia:** `docs/calidad/conteo.json`. Las secciones siguientes se conservan como historia.
+
+| Tipo | Suites | Casos | Pasaron | Fallaron | Omitidas |
+|---|---:|---:|---:|---:|---:|
+| unitarias | 134 | 1 809 | 1 809 | 0 | 0 |
+| integración | 17 | 109 | 109 | 0 | 0 |
+| seguridad | 16 | 169 | 169 | 0 | 0 |
+| **Total** | **167** | **2 087** | **2 087** | **0** | **0** |
+
+**Cobertura sobre los archivos medidos** (`src/lib` y hooks): sentencias 98,78 %, ramas 94,92 %, funciones 99,04 %, líneas 99,89 %. Archivos medidos: **45 de 392 (11,5 %)**; no es la cobertura de toda la app.
+
+**En teléfono (SM-A576B, Expo Go, API `vaiven-api`):** flujos 01, 02 (búsqueda «escalera»), 04, 05, 06 y 07 en verde. No se corrieron 00, 03, 08 ni 09, ni `npm run test:device`; no hay informe JUnit.
+
 ## 0. Actualización spec 021 · T028 (2026-11-30)
 
 Corridas hechas el 2026-11-30 en la rama `spec/SPEC-21` (Claude con el rol `qa-mobile`). Las secciones 1 a 8 son el informe original de la 016 (2026-11-25) y se conservan como historia; **el conteo vigente es este**.

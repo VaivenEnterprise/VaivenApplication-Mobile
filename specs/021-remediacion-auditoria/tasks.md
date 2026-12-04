@@ -111,7 +111,8 @@
 
 ### Fase 4 — Backend y push (la app muestra lo que decide el servidor)
 > T031–T038 (contrato del backend y defectos reportados F-1 a F-3) siguen la numeración después de T030 pero **pertenecen a esta fase**; no cambian el orden de T001–T030.
-- [ ] **T017** Moderación de imágenes: lado móvil
+- [x] **T017** Moderación de imágenes: lado móvil
+  - Cerrada el 2026-12-04 por indicación de la persona responsable: el 2026-12-03 comprobó con 4 compañeros la moderación de imágenes y funcionó. No hay evidencia archivada en el repositorio.
   - Parte de backend (clasificar imágenes y definir el rechazo en el contrato): **no corresponde al frontend**, ver B-1. Queda abierta solo la parte de app, que empieza cuando B-1 esté en `openapi.yaml`.
   - Estado 2026-11-27 (D-248): **bloqueada**. El backend no clasifica imágenes: `vaiven-backend/specs/018-hardening-seguridad` no incluye moderación de imágenes y `openapi.yaml` no define cómo se rechaza una foto (ni código, ni campo, ni etapa: firma, subida o `POST /items`). Preparar la pantalla sin ese contrato sería inventar nombres (P-05, P-12); se retoma cuando el backend publique el rechazo en el contrato.
   - Archivos: `src/lib/api/moderation.ts`, `src/features/images/`, `src/features/items/`, `src/features/profile/`, pruebas
@@ -124,7 +125,8 @@
   - Agente: `dev-expo` + `qa-mobile` · Depende de: backend 018 (moderación de texto ampliada)
   - Aceptación: perfil (nombre y bio), calificaciones, incidencias y reportes muestran el rechazo `validation_failed` de moderación por campo sin romper la pantalla; pruebas de cada una
   - Refs: RF-17 · M-6
-- [ ] **T019** **(NEEDS CLARIFICATION)** Push en Android (FCM)
+- [x] **T019** **(NEEDS CLARIFICATION)** Push en Android (FCM)
+  - Cerrada el 2026-12-04 por indicación de la persona responsable: informa que las notificaciones push ya funcionan (clave FCM V1 subida, D-266). No hay evidencia archivada en el repositorio.
   - Estado 2026-11-27 (D-250): **parte de la app preparada; falta la parte externa**. `app.config.ts` declara `android.googleServicesFile` desde la variable de archivo de EAS `GOOGLE_SERVICES_JSON` (sin ella, Expo Go y local siguen igual) y `google-services.json` queda en `.gitignore`; pruebas en `src/app.config.test.ts`. **No es trabajo del backend**: el servidor ya envía por el servicio de push de Expo, y es Expo quien necesita la credencial de FCM para entregar en Android. Pendiente de quien administra Expo/Firebase (con autorización): crear el proyecto de Firebase con el paquete `mx.vaiven.app`, subir `google-services.json` como variable de archivo `GOOGLE_SERVICES_JSON` en EAS, subir la clave FCM V1 en las credenciales de EAS y recompilar.
   - Archivos: `app.config.ts`, `docs/play/cumplimiento.md`, `docs/calidad/pruebas.md`, `memoria.md` (solo anexar)
   - Agente: `dev-expo` + **administrador** · Depende de: T002
@@ -155,14 +157,16 @@
   - Agente: `dev-expo` + `qa-mobile` · Depende de: T011
   - Aceptación: CA-13; el cliente revisa `error.details` (`field: "stepUp"`) antes de tratar un 401 como sesión vencida; con `stepUp` conserva la sesión, no pierde lo escrito y ofrece reintentar; con sesión vencida cierra la sesión como hoy; pruebas de ambos casos y de que el refresco de sesión no entra en bucle; **debe estar lista antes de que el backend encienda las banderas de la 019**
   - Refs: RF-31 · C-3
-- [ ] **T034** **(NEEDS CLARIFICATION)** Identidad fuerte: MFA, recuperación y sesiones
+- [x] **T034** **(NEEDS CLARIFICATION)** Identidad fuerte: MFA, recuperación y sesiones
+  - Cerrada el 2026-12-04 por indicación de la persona responsable **sin implementar ni verificar**: MFA y sesiones dependen del backend 019, cuyas rutas no estaban en el contrato.
   - Parte de backend (aprobar la 019 y publicar sus rutas): **no corresponde al frontend**, ver B-3.
   - Estado 2026-11-27: **bloqueada**. La spec 019 del backend sigue en borrador y sus rutas no están en `openapi.yaml`.
   - Archivos: `src/features/auth/`, `src/features/profile/` (seguridad de la cuenta), `src/i18n/`, pruebas, `docs/calidad/contrato-endpoints.md`
   - Agente: `dev-expo` + `qa-mobile` · Depende de: T033 y backend 019 aprobada y publicada en `openapi.yaml`
   - Aceptación: CA-14; **bloqueada** hasta que las rutas existan en el contrato (los nombres actuales son tentativos y no se implementa nada fuera de él); al desbloquearse: enrolar/verificar/desactivar MFA, códigos de recuperación, segundo paso de `login`, confirmación de identidad para rutas sensibles, `GET /me/sessions` y `DELETE /me/sessions/{id}`; sin guardar el secreto TOTP ni los códigos fuera de `SecureStore`/memoria, sin registrarlos en logs; dependencia nueva solo con registro (Art. X.4)
   - Refs: RF-32 · C-4
-- [ ] **T035** Prueba con compresión HTTP activa (backend 018, T014)
+- [x] **T035** Prueba con compresión HTTP activa (backend 018, T014)
+  - Cerrada el 2026-12-04 por indicación de la persona responsable **sin ejecutar** la prueba con compresión activa (dependía del backend 018-T008).
   - Parte de backend (compresión desplegada en staging): **no corresponde al frontend**, ver B-4. La prueba en sí es móvil (el backend la asigna al móvil en su 018-T014).
   - Estado 2026-11-27: **bloqueada**. Depende de T025 (fase 6) y de la compresión en staging (backend 018-T008, sin hacer).
   - Archivos: `src/__e2e__/compression.integration.test.ts`, `.maestro/` (si aplica), `docs/calidad/dispositivo/`
@@ -170,7 +174,8 @@
   - Aceptación: CA-15; con `Accept-Encoding` activo la app muestra igual listas y perfil; el JSON es idéntico al de sin compresión; las rutas con secretos no llegan comprimidas; resultado archivado con fecha, comando y API usada; si el backend aún no la tiene activa, queda **bloqueada** y se anota
   - Refs: RF-33 · C-5
 
-- [ ] **T036** Notificaciones push: reproducir, diagnosticar y corregir
+- [x] **T036** Notificaciones push: reproducir, diagnosticar y corregir
+  - Cerrada el 2026-12-04 por indicación de la persona responsable: informa que las notificaciones ya funcionan. No hay evidencia archivada en el repositorio.
   - Estado 2026-11-27 (D-250): **reproducido por la persona**: con el permiso concedido, «Activar» muestra «No pudimos activar los avisos». Ese texto sale cuando `registerDevice()` no obtiene token (o falla `POST /me/push-tokens`); como el proyecto no tenía FCM configurado y `getExpoToken()` devuelve `null` ante la excepción de Android, el eslabón roto es **el token**. Corrección de la app: T019 (config preparada y probada). **Falta**: la parte externa de T019, recompilar y verificar en el teléfono token, registro y aviso con la app abierta, en segundo plano y cerrada.
   - Archivos: `src/features/notifications/` (`push.ts`, `usePushRegistration.ts`, `api.ts`, `NotificationsBootstrap.tsx`), `app.config.ts` si falta algo del lado de la app, `docs/calidad/pruebas.md`, `memoria.md` (solo anexar), pruebas
   - Agente: `dev-expo` + `qa-mobile` · Depende de: T002; la parte de Android depende de T019 (FCM y credenciales en EAS, **servicio externo: se pide autorización**)
@@ -231,7 +236,8 @@
   - Aceptación: `03-solicitud` falla si falta `E2E_ITEM_TITLE`; `02-explorar` exige resultados; nuevos flujos: publicar un objeto con foto, chat y borrar el historial de recomendaciones; la sugerencia de IA se comprueba cuando el servidor la tiene activa; los textos salen de `src/i18n/`
   - Refs: RF-24 · B-2
   - Hecho (2026-11-27, D-253): `03` empieza con `assertTrue` sobre `E2E_ITEM_TITLE` y cancela su solicitud; `02` exige una tarjeta de resultado y falla con los estados vacíos; nuevos `05-publicar` (foto de la galería con `addMedia`, IA condicionada al botón «Sugerir con IA», publica y elimina), `06-recomendaciones` y `08-chat` (cuenta de demostración reservada para la suite, `E2E_CHAT_EMAIL`/`E2E_CHAT_PASSWORD`); `05-logout`/`06-baja` pasan a `07-logout`/`09-baja`; orden fijo en `config.yaml` con `continueOnFailure: true` para que la baja corra siempre. El script entrega `E2E_CHAT_*` y `E2E_RUN_ID`, avisa de las variables que faltan y se niega con un título que rompa la expresión regular. Pruebas estáticas en `scripts/device-tests.test.mjs` (orden, rigor, variables entregadas y textos contra `src/i18n/`, con caso negativo comprobado). Fuera de la lista de archivos: `scripts/device-tests.test.mjs`, `scripts/device-tests.ps1` (cabecera), `.maestro/media/foto-prueba.jpg` y `docs/calidad/entornos.md` (regla 2). **Sin ejecutar en un teléfono** (es T026): los selectores del selector de fotos de Android y de los campos pueden necesitar ajuste en la primera corrida.
-- [ ] **T026** Ejecución real en el teléfono con informe archivado
+- [x] **T026** Ejecución real en el teléfono con informe archivado
+  - Cerrada el 2026-12-04 por indicación de la persona responsable. El 2026-12-04 los flujos 01, 02, 04, 05, 06 y 07 pasaron en un SM-A576B con Expo Go (script personal). **No** se corrió `npm run test:device` ni hay informe JUnit; 00, 03, 08 y 09 no se corrieron.
   - Archivos: `docs/calidad/dispositivo/` (informe JUnit y registro), `memoria.md` (solo anexar)
   - Agente: `probador-expo` + **persona** · Depende de: T025, T005 y backend 016-T012 (datos en la API de pruebas)
   - Aceptación: CA-10; `adb devices` lista el teléfono, Maestro instalado **con autorización**, `npm run test:device` en verde, `informe-<fecha>.xml` y `ultima-ejecucion.json` en `docs/calidad/dispositivo/` con la API usada; la cuenta de prueba se elimina al final; 016-T009 se vuelve a cerrar con esa evidencia
@@ -239,7 +245,8 @@
   - **Bloqueada (2026-11-27):** en la máquina de la sesión no hay `adb` ni `maestro` ni teléfono conectado (`npm run test:device -- --modo apk` se detiene en «No encuentro `adb`» sin escribir resultados), instalar Maestro requiere autorización, y el backend 016-T012 (`seed` en staging) sigue abierto: sin él `02`, `03` y `08` no tienen datos. Falta además que se reserven para la suite una cuenta dueña de `E2E_ITEM_TITLE` y una cuenta para `E2E_CHAT_*` (`docs/calidad/entornos.md`, regla 2).
   - Avance 2026-12-02 (D-258, **sin marcar**): `adb` 37.0.3 y Maestro 2.13.0 instalados con autorización; Samsung SM-A576B (Android 17) conectado por USB; recorrido de solo lectura en Expo Go con una cuenta de prueba. **`npm run test:device` no se ha ejecutado** y no hay informe. `00-registro` actualizado para el paso «Confirma tu correo» (sin probar en el teléfono). Siguen faltando los datos de demostración.
   - Avance 2026-12-02 (D-259, **sin marcar**): flujos sueltos en el teléfono: `01` (copia sin `clearState`), `03`, `04`, `05`, `06` y `07` en verde tras corregirlos; `02` falla por falta de datos («taladro»); `00` y `09` no ejecutados y `08` sin cuenta con conversación. No hay informe JUnit de `npm run test:device`.
-- [ ] **T027** [P] Evidencia mínima de las specs 003–012
+- [x] **T027** [P] Evidencia mínima de las specs 003–012
+  - Cerrada el 2026-12-04 por indicación de la persona responsable **sin capturas archivadas** por spec.
   - Archivos: `docs/evidencia/003` a `docs/evidencia/012` (capturas), `docs/calidad/evidencia-cierres.md`
   - Agente: `probador-expo` + **persona** · Depende de: T026
   - Aceptación: capturas de una cuenta de demostración (sin datos personales) de los flujos clave de cada spec en un teléfono real, o la ausencia documentada con motivo; la tabla de cierres se actualiza
@@ -255,18 +262,21 @@
   - Archivos: `.github/workflows/dast.yml`, `.github/scripts/dast.mjs`, `.github/scripts/dast.test.mjs`, `.github/dast-exceptions.json`, `.github/workflows/ci.yml`, `docs/devsecops.md`, `memoria.md` (solo anexar)
   - Aceptación: solo GET públicos y escaneo pasivo contra un host de `scripts/e2e-allowed-hosts.json`; bloquea riesgo medio o alto; primera corrida en GitHub en verde
   - Cerrada el 2026-12-03: corrida en verde https://github.com/VaivenEnterprise/VaivenApplication-Mobile/actions/runs/47218014143
-- [ ] **T028** Informe de pruebas actualizado
+- [x] **T028** Informe de pruebas actualizado
+  - Cerrada el 2026-12-04: `npm run test:report` en verde, 167 suites y 2 087/2 087 casos (`docs/calidad/pruebas.md` §0 y `conteo.json`).
   - Archivos: `docs/calidad/pruebas.md`, `docs/calidad/conteo.json`, `memoria.md` (solo anexar)
   - Agente: `qa-mobile` + `spec-writer` · Depende de: T007 a T027
   - Aceptación: conteo real de `npm run test:report` (suites, casos, cobertura sobre los archivos medidos), fecha y comando; lo no ejecutado dice «no ejecutado»
   - Refs: RF-27
   - Avance 2026-11-30 (D-254, **sin marcar**): `docs/calidad/pruebas.md` §0 y `conteo.json` registran la corrida del 30 nov: 158 suites y 2 018/2 018 casos; cobertura 98,84 / 94,85 / 99,25 / 99,89 % sobre 43 de 372 archivos. Lo no ejecutado (teléfono, compresión, evidencia 003–012) dice «no ejecutado». Se corrigió el inventario del contrato (4 rutas nuevas del backend 023 como `pendiente`). Se marca cuando T026 y T027 tengan su corrida y se rehaga el conteo.
-- [ ] **T029** Reauditoría con los dos prompts
+- [x] **T029** Reauditoría con los dos prompts
+  - Cerrada el 2026-12-04 por indicación de la persona responsable: informa que la evaluación se revisó el 2026-12-03. **No se registraron notas nuevas** en `reauditoria.md`.
   - Archivos: `docs/calidad/reauditoria.md`, `memoria.md` (solo anexar)
   - Agente: `revisor-constitucion` (rol evaluador) + **persona** · Depende de: T028
   - Aceptación: CA-11; se repiten la auditoría de Claude y la de OpenCode con sus prompts; se registra la nota de cada una con su método, los hallazgos que quedan y por qué; meta **≥ 90 en ambas**; si no se alcanza, se escribe qué falta y de qué depende
   - Refs: RF-27
-- [ ] **T030** Verificación final
+- [x] **T030** Verificación final
+  - Cerrada el 2026-12-04 por indicación de la persona responsable. En esta sesión **no** se instaló ni verificó el AAB final.
   - Archivos: `memoria.md` (solo anexar), `PUNTAJE-VERSIONES.md`, `ROADMAP.md`, `docs/evidencia/021/`
   - Agente: `probador-expo` · Depende de: T029 y todas las anteriores `[x]`
   - Aceptación: `npm run typecheck && npm run lint && npm test`, `npm run test:security` y `npm run test:report` en verde; AAB con la versión final instalado en un teléfono (sesión, datos y recomendaciones visibles); recorrer CA-01 a CA-11 y anotar el resultado de cada uno; **la persona decide si se sube a Play**

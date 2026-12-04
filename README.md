@@ -16,7 +16,7 @@ Este repositorio es **independiente**. Forma parte de VAIVÉN junto con [`vaiven
 | `memoria.md` | Decisiones, estado, modelos asignados, dependencias y aprendizajes. |
 | `opencode.json` | Modelos gratuitos por agente, instrucciones cargadas y permisos. |
 | `.opencode/agents/` y `.opencode/skills/` | Subagentes propios y skills con plantillas y listas de comprobación. |
-| `specs/001…015/` | `spec.md`, `plan.md` y `tasks.md` de cada fase (**servicios por MCP**, arquitectura base, cuenta, imágenes, objetos, búsqueda, reservas, chat, entrega y pagos, calificaciones, notificaciones, integración, publicación en Google Play, IA y ML). Cada una termina con «Verificación en Expo Go». |
+| `specs/001…024/` | `spec.md`, `plan.md` y `tasks.md` de cada fase (**servicios por MCP**, arquitectura base, cuenta, imágenes, objetos, búsqueda, reservas, chat, entrega y pagos, calificaciones, notificaciones, integración, publicación en Google Play, IA y ML). Cada una termina con «Verificación en Expo Go». |
 | `ROADMAP.md`, `docs/` | Copia del plan maestro y del documento de idea del proyecto. |
 
 Solo consume la API del backend; el contrato oficial es `../vaiven-backend/api/openapi.yaml`.
@@ -27,7 +27,7 @@ Solo consume la API del backend; el contrato oficial es `../vaiven-backend/api/o
 2. MCP de Expo: `opencode mcp auth expo`. Solo `@probador-expo` lo usa.
 3. Spec **001**: servicios (MCP de Expo; URL de staging en la VM de Azure, `https://<host>:8443`). Desde la **002**: se implementa con `@dev-expo`; la última tarea de cada spec es «Verificación en Expo Go» y exige la spec equivalente del backend ya desplegada. **La spec siguiente no empieza hasta que pase.**
 4. Límite conocido: las notificaciones push remotas pueden no funcionar en Expo Go (Android).
-5. Repositorio en GitHub: una rama y una PR por spec con `main` protegida, por el MCP de GitHub y `@gestor-repo` (Art. XV); sin pipeline automatizado.
+5. Repositorio en GitHub: una rama y una PR por spec con `main` protegida, por el MCP de GitHub y `@gestor-repo` (Art. XV). GitHub Actions corre las revisiones en cada PR (`.github/workflows/`, `docs/devsecops.md`).
 
 ## Cómo se usa con OpenCode
 
