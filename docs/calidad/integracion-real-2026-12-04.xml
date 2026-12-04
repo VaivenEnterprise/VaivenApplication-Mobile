@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="integración con el backend real" time="1.368914" disabled="0" errors="0" tests="9" failures="0" skipped="0" timestamp="2026-12-04T17:14:53.873Z" hostname="JesusGnz">
+		<testcase name="el servidor está vivo" time="0.374039" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="sin token no se puede leer el perfil" time="0.093444" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="una contraseña incorrecta no entra" time="0.152842" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="el inicio de sesión entrega los tokens" time="0.171597" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="el perfil es el de la cuenta" time="0.094069" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="las categorías llegan" time="0.093691" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="la búsqueda devuelve objetos" time="0.094245" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="renovar la sesión rota el token" time="0.101089" classname="test" file="scripts\live-api.mjs"/>
+		<testcase name="cerrar sesión invalida el token de renovación" time="0.192083" classname="test" file="scripts\live-api.mjs"/>
+	</testsuite>
+	<!-- tests 9 -->
+	<!-- suites 1 -->
+	<!-- pass 9 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1459.214 -->
+</testsuites>

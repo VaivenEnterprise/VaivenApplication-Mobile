@@ -6,14 +6,18 @@
 
 | Tipo | Suites | Casos | Pasaron | Fallaron | Omitidas |
 |---|---:|---:|---:|---:|---:|
-| unitarias | 134 | 1 809 | 1 809 | 0 | 0 |
+| unitarias | 134 | 1 812 | 1 812 | 0 | 0 |
 | integración | 17 | 109 | 109 | 0 | 0 |
 | seguridad | 16 | 169 | 169 | 0 | 0 |
-| **Total** | **167** | **2 087** | **2 087** | **0** | **0** |
+| **Total** | **167** | **2 090** | **2 090** | **0** | **0** |
 
-**Cobertura sobre los archivos medidos** (`src/lib` y hooks): sentencias 98,78 %, ramas 94,92 %, funciones 99,04 %, líneas 99,89 %. Archivos medidos: **45 de 392 (11,5 %)**; no es la cobertura de toda la app.
+**Cobertura sobre los archivos medidos** (`src/lib` y hooks): sentencias 98,79 %, ramas 95,02 %, funciones 99,05 %, líneas 99,90 %. Archivos medidos: **45 de 392 (11,5 %)**; no es la cobertura de toda la app.
 
-**En teléfono (SM-A576B, Expo Go, API `vaiven-api`):** flujos 01, 02 (búsqueda «escalera»), 04, 05, 06 y 07 en verde. No se corrieron 00, 03, 08 ni 09, ni `npm run test:device`; no hay informe JUnit.
+**En teléfono (SM-A576B, Expo Go, API `vaiven-api`):** flujos 01, 02 (búsqueda «escalera»), 04, 05, 06 y 07 en verde. Informe JUnit y capturas en `docs/calidad/dispositivo/`. No se corrieron 00, 03, 08 ni 09, ni `npm run test:device`.
+
+**Integración contra el backend real:** `npm run test:live` (`scripts/live-api.mjs`), **9/9** el 2026-12-04: salud, 401 sin token, contraseña incorrecta, login, perfil, categorías, búsqueda, rotación del refresco y cierre de sesión. Solo lectura; informe en `docs/calidad/integracion-real-2026-12-04.xml`.
+
+**Moderación de imágenes en la app:** el formulario de publicar quita la foto que el servidor rechaza y lo explica (`ItemFormScreen.test.tsx` y `moderation.test.ts`, con el formato de rechazo del backend 025). El rechazo real en teléfono lo informa la persona (2026-12-03); no hay captura.
 
 ## 0. Actualización spec 021 · T028 (2026-11-30)
 

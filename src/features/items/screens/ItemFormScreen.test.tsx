@@ -33,6 +33,7 @@ type MockUploader = {
   refs: { publicId: string }[];
   isUploading: boolean;
   hasErrors: boolean;
+  remove?: (id: string) => void;
 };
 let mockUploader: MockUploader;
 jest.mock('@/features/images', () => ({
@@ -303,6 +304,34 @@ describe('ItemFormScreen — publicar', () => {
   });
 
   describe('fotos', () => {
+    it('021-T017: una foto rechazada por contenido se quita del formulario y lo explica', async () => {
+      const remove = jest.fn();
+      mockUploader = {
+        ...withPhotos(),
+        items: [
+          { id: 'a', ref: { publicId: 'p1' } },
+          { id: 'b', ref: { publicId: 'p2' } },
+        ],
+        remove,
+      };
+      installFakeApi({
+        ...baseApi,
+        'POST /items': () =>
+          failure(400, 'validation_failed', [
+            { field: 'photos[1].publicId', issue: 'la imagen no cumple las reglas de contenido' },
+          ]),
+      });
+      await renderForm();
+      await fillBasics();
+      await type(t.declaredValue, '1500');
+      await fireEvent.press(publish());
+      expect((await screen.findAllByText(t.photoRejected)).length).toBeGreaterThan(0);
+      expect(remove).toHaveBeenCalledTimes(1);
+      expect(remove).toHaveBeenCalledWith('b');
+      expect(screen.getByLabelText(t.title).props.value).toBe('Taladro percutor');
+      expect(mockBack).not.toHaveBeenCalled();
+    });
+
     it('sin fotos pide agregar al menos una y no publica', async () => {
       mockUploader = { ...withPhotos(), refs: [] };
       const api = installFakeApi({ ...baseApi, 'POST /items': () => created(null) });

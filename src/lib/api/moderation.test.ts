@@ -1,5 +1,9 @@
 import { ApiError } from '@/lib/api/errors';
-import { moderationFromError, parseModerationReason } from '@/lib/api/moderation';
+import {
+  moderationFromError,
+  parseModerationReason,
+  rejectedImageIndexes,
+} from '@/lib/api/moderation';
 
 const moderated = (field = 'body', issue = 'Contiene contenido no permitido: armas.') =>
   new ApiError('validation_failed', 'x', 400, 'req-1', [{ field, issue }]);
@@ -58,5 +62,23 @@ describe('parseModerationReason', () => {
       reason: null,
       requestId: 'r1',
     });
+  });
+});
+
+describe('rejectedImageIndexes', () => {
+  const rejection = (field: string, issue: string, status = 400) =>
+    new ApiError('validation_failed', 'x', status, null, [{ field, issue }]);
+  const issue = 'la imagen no cumple las reglas de contenido';
+
+  it('devuelve la posición de la imagen rechazada', () => {
+    expect(rejectedImageIndexes(rejection('photos[2].publicId', issue), 'photos')).toEqual([2]);
+  });
+
+  it('ignora otros campos, otros motivos y otros errores', () => {
+    expect(rejectedImageIndexes(rejection('avatar[0].publicId', issue), 'photos')).toEqual([]);
+    expect(rejectedImageIndexes(rejection('photos[0].publicId', 'no existe'), 'photos')).toEqual(
+      [],
+    );
+    expect(rejectedImageIndexes(new Error('red'), 'photos')).toEqual([]);
   });
 });

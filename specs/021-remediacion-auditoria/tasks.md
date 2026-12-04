@@ -119,6 +119,7 @@
   - Agente: `dev-expo` + `qa-mobile` · Depende de: backend 018 (moderación de imágenes) y T013
   - Aceptación: CA-07; el rechazo de imagen del servidor se muestra con motivo y salida, no deja la foto en el formulario y no sube nada más; vale para objetos, perfil y evidencia; pruebas con la API simulada; **la clasificación la hace el servidor** (si el backend aún no la tiene, la tarea queda «preparada» y se anota)
   - Refs: RF-16 · A-4
+  - Corrección 2026-12-04: la app no reconocía el rechazo de imágenes (`photos[n].publicId`) y dejaba la foto en el formulario. Ahora la quita y lo explica, con pruebas (`ItemFormScreen.test.tsx`, `moderation.test.ts`).
 - [x] **T018** [P] Moderación de texto ampliada: lado móvil
   - Cierre 2026-11-27 (D-248), **lado móvil**: perfil (`displayName`; el contrato no tiene `bio`), calificaciones (`comment`), incidencias (`description`) y reportes (`details`) leen el rechazo con `moderationFromError` (formato del backend 011) y lo muestran en el campo con el motivo del servidor y un aviso general; lo escrito se conserva y el error se borra al editar. Pruebas con la API simulada en las cuatro pantallas. **Pendiente del backend**: hoy solo modera objetos, chat y asistente; cuando la 018 amplíe el filtro a estos campos no hace falta cambiar la app si mantiene el formato.
   - Archivos: pantallas y `api.ts` de perfil, calificaciones, incidencias y reportes, pruebas
@@ -245,6 +246,7 @@
   - **Bloqueada (2026-11-27):** en la máquina de la sesión no hay `adb` ni `maestro` ni teléfono conectado (`npm run test:device -- --modo apk` se detiene en «No encuentro `adb`» sin escribir resultados), instalar Maestro requiere autorización, y el backend 016-T012 (`seed` en staging) sigue abierto: sin él `02`, `03` y `08` no tienen datos. Falta además que se reserven para la suite una cuenta dueña de `E2E_ITEM_TITLE` y una cuenta para `E2E_CHAT_*` (`docs/calidad/entornos.md`, regla 2).
   - Avance 2026-12-02 (D-258, **sin marcar**): `adb` 37.0.3 y Maestro 2.13.0 instalados con autorización; Samsung SM-A576B (Android 17) conectado por USB; recorrido de solo lectura en Expo Go con una cuenta de prueba. **`npm run test:device` no se ha ejecutado** y no hay informe. `00-registro` actualizado para el paso «Confirma tu correo» (sin probar en el teléfono). Siguen faltando los datos de demostración.
   - Avance 2026-12-02 (D-259, **sin marcar**): flujos sueltos en el teléfono: `01` (copia sin `clearState`), `03`, `04`, `05`, `06` y `07` en verde tras corregirlos; `02` falla por falta de datos («taladro»); `00` y `09` no ejecutados y `08` sin cuenta con conversación. No hay informe JUnit de `npm run test:device`.
+  - Evidencia 2026-12-04: `docs/calidad/dispositivo/informe-2026-12-04.xml` (JUnit, SM-A576B, Expo Go, 6/6: flujos 01, 02, 04, 05, 06 y 07) y capturas. Los flujos 00, 03, 08 y 09 no se corrieron.
 - [x] **T027** [P] Evidencia mínima de las specs 003–012
   - Cerrada el 2026-12-04 por indicación de la persona responsable **sin capturas archivadas** por spec.
   - Archivos: `docs/evidencia/003` a `docs/evidencia/012` (capturas), `docs/calidad/evidencia-cierres.md`

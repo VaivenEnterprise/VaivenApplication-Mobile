@@ -88,6 +88,7 @@ export const itemsEs = {
     usageRulesPlaceholder: 'Ej. Devolver limpio',
     moderation: 'No pudimos publicar este texto. Cámbialo e inténtalo de nuevo.',
     moderationField: 'Este texto no está permitido',
+    photoRejected: 'Quitamos una foto que no cumple las reglas de contenido. Agrega otra.',
     loadingItem: 'Cargando objeto',
     notEditable: 'Este objeto no se puede editar ahora.',
     conflict: 'El objeto cambió mientras lo editabas. Vuelve a abrirlo e inténtalo de nuevo.',

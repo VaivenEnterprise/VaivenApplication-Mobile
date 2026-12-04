@@ -32,6 +32,7 @@ import {
 import type { Item, ItemUpdate } from '@/features/items/types';
 import { es } from '@/i18n/es-MX';
 import { ApiError, messageForCode } from '@/lib/api/errors';
+import { rejectedImageIndexes } from '@/lib/api/moderation';
 import { POLICY } from '@/lib/policy';
 import { colors, radius, sizes, spacing } from '@/theme';
 
@@ -158,6 +159,17 @@ export function ItemFormScreen({ item, renderFormExtras }: ItemFormScreenProps) 
   const showServerError = (error: unknown) => {
     if (!(error instanceof ApiError)) {
       setNotice(es.errors.unexpected);
+      return;
+    }
+    const rejected = rejectedImageIndexes(error, 'photos');
+    if (rejected.length > 0) {
+      // El servidor ya borró esas fotos: reintentar con ellas fallaría, así que salen del formulario.
+      const publicIds = rejected.map((index) => uploader.refs[index]?.publicId);
+      for (const photo of uploader.items) {
+        if (photo.ref !== null && publicIds.includes(photo.ref.publicId)) uploader.remove(photo.id);
+      }
+      setPhotosError(t.photoRejected);
+      setNotice(t.photoRejected);
       return;
     }
     let matched = false;

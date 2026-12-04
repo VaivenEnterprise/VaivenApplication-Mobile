@@ -32,6 +32,23 @@ export function moderationFromError(
   return parseModerationReason(detail.issue, error.requestId);
 }
 
+/** Motivo con el que el servidor rechaza una imagen (backend 025, RF-20). */
+const IMAGE_REJECTION = 'la imagen no cumple las reglas de contenido';
+
+/**
+ * Posiciones de las imágenes de `field` que el servidor rechazó por contenido. Llegan como
+ * `400 validation_failed` con `details[].field` = `photos[1].publicId`.
+ */
+export function rejectedImageIndexes(error: unknown, field: string): number[] {
+  if (!(error instanceof ApiError)) return [];
+  if (error.status !== 400 || error.code !== 'validation_failed') return [];
+  const pattern = new RegExp(`^${field}\\[(\\d+)\\]\\.publicId$`);
+  return error.details.flatMap((detail) => {
+    const match = pattern.exec(detail.field);
+    return match !== null && detail.issue === IMAGE_REJECTION ? [Number(match[1])] : [];
+  });
+}
+
 /** Separa la categoría del motivo que manda el servidor («…no permitido: armas.» → «Armas»). */
 export function parseModerationReason(
   reason: string | null,
