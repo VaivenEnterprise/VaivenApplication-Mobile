@@ -5,9 +5,7 @@ name: 00-registro
 - launchApp:
     clearState: true
 - runFlow: _shared/abrir.yaml
-- extendedWaitUntil:
-    visible: 'Crea una'
-    timeout: 60000
+- runFlow: _shared/pasar-demo.yaml
 - tapOn: 'Crea una'
 - tapOn: 'Tu nombre'
 - inputText: 'Prueba Automatizada'

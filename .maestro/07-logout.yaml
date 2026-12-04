@@ -5,8 +5,9 @@ name: 07-logout
 - runFlow: _shared/reabrir.yaml
 - runFlow: _shared/cerrar-sesion.yaml
 - stopApp
+# Sin sesión guardada, la app reabre en las vistas de ejemplo (D-265), no en las pestañas.
 - runFlow: _shared/abrir.yaml
 - extendedWaitUntil:
-    visible: 'Iniciar sesión'
+    visible: 'Vista de ejemplo, sin datos reales'
     timeout: 60000
-- assertNotVisible: 'Explorar'
+- assertNotVisible: 'Perfil'

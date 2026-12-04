@@ -1,0 +1,16 @@
+# Al abrir sin sesión salen las vistas de ejemplo (D-265): si están, pasa al inicio de sesión.
+# Con el login o una sesión ya abierta no hace nada. «Explorar» e «Iniciar sesión» no sirven para
+# distinguirlas: la demo muestra los dos textos.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: 'Vista de ejemplo, sin datos reales|Crea una|Perfil'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: 'Vista de ejemplo, sin datos reales'
+    commands:
+      - tapOn: 'Iniciar sesión'
+      - extendedWaitUntil:
+          visible: 'Crea una'
+          timeout: 30000

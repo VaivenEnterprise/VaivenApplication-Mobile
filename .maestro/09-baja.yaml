@@ -6,12 +6,10 @@ name: 09-baja
 ---
 - stopApp
 - runFlow: _shared/abrir.yaml
-- extendedWaitUntil:
-    visible: 'Iniciar sesión|Explorar'
-    timeout: 60000
+- runFlow: _shared/pasar-demo.yaml
 - runFlow:
     when:
-      visible: 'Explorar'
+      visible: 'Perfil'
     file: _shared/cerrar-sesion.yaml
 - runFlow: _shared/iniciar-sesion.yaml
 - extendedWaitUntil:

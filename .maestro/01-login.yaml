@@ -5,9 +5,7 @@ name: 01-login
 - launchApp:
     clearState: true
 - runFlow: _shared/abrir.yaml
-- extendedWaitUntil:
-    visible: 'Iniciar sesión'
-    timeout: 60000
+- runFlow: _shared/pasar-demo.yaml
 - tapOn: 'tu@correo.com'
 - inputText: ${E2E_EMAIL}
 - tapOn: 'Tu contraseña'

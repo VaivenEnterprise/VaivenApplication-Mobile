@@ -80,7 +80,7 @@ Corren en el orden fijo de `.maestro/config.yaml` (`executionOrder.flowsOrder`),
 |---|---|
 | `00-registro.yaml` | Registro con la cuenta de prueba (empieza sin sesión). Llega a «Confirma tu correo» (spec 022) y vuelve al login sin confirmar. |
 | `01-login.yaml` | Contraseña incorrecta no entra; la correcta sí. |
-| `02-explorar.yaml` | Busca «taladro» y **exige resultados**: falla con el estado vacío («Nada por aquí» o «Aún no hay objetos publicados»). |
+| `02-explorar.yaml` | Busca «escalera» y **exige resultados**: falla con el estado vacío («Nada por aquí» o «Aún no hay objetos publicados»). |
 | `03-solicitud.yaml` | **Falla si falta `E2E_ITEM_TITLE`.** Solicita ese objeto de demostración, comprueba «Solicitud enviada» y la cancela desde Actividad. |
 | `04-sesion-persiste.yaml` | Cierra la app **sin cerrar sesión** y la vuelve a abrir: sigue dentro. |
 | `05-publicar.yaml` | Publica un objeto con foto (`media/foto-prueba.jpg`, imagen sintética del `seed`, sin datos personales) elegida de la galería; si el servidor tiene activa la sugerencia con IA (aparece «Sugerir con IA»), **exige** que llegue y la descarta; comprueba el objeto en «Mis objetos» y lo elimina. |
@@ -91,7 +91,7 @@ Corren en el orden fijo de `.maestro/config.yaml` (`executionOrder.flowsOrder`),
 
 Subflujos (`_shared/`): `abrir`, `reabrir`, `iniciar-sesion` y `cerrar-sesion`.
 
-Los textos **de la app** que buscan los flujos salen de `src/i18n/`; una prueba (`scripts/device-tests.test.mjs`, «los textos de la app que buscan los flujos salen de src/i18n/») lo comprueba en cada `npm run test:scripts`. Las únicas excepciones son datos, declarados en esa prueba (`DATOS_DE_PRUEBA`): el término de búsqueda «taladro», la categoría «Herramientas manuales» (POL-14, la manda `GET /categories`) y los textos que la corrida escribe. Si cambia un texto de la app, la prueba falla hasta corregir el flujo.
+Los textos **de la app** que buscan los flujos salen de `src/i18n/`; una prueba (`scripts/device-tests.test.mjs`, «los textos de la app que buscan los flujos salen de src/i18n/») lo comprueba en cada `npm run test:scripts`. Las únicas excepciones son datos, declarados en esa prueba (`DATOS_DE_PRUEBA`): el término de búsqueda «escalera», la categoría «Herramientas manuales» (POL-14, la manda `GET /categories`) y los textos que la corrida escribe. Si cambia un texto de la app, la prueba falla hasta corregir el flujo.
 
 ## Límites conocidos
 
