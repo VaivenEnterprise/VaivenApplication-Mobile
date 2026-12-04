@@ -2,7 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {checkRelease} from './release.mjs';
-const flow = fs.readFileSync(new URL('../workflows/release.yml', import.meta.url), 'utf8');
+// Con `core.autocrlf` (Windows) el archivo llega con CRLF; los casos de abajo reemplazan sobre LF.
+const flow = fs
+  .readFileSync(new URL('../workflows/release.yml', import.meta.url), 'utf8')
+  .replace(/\r\n/g, '\n');
 test('el CD versionado cumple: manual, con revisor, token solo de secretos, acciones por SHA, sin subir a Play', () => {
   assert.deepEqual(checkRelease(flow), []);
 });
