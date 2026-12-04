@@ -2,6 +2,8 @@
 
 Spec 016 (RF-07, RF-08); flujos estrictos y nuevos en la spec 021-T025 (RF-24). Flujos de Maestro (`.maestro/`) que manejan la app en un **Android físico** conectado por USB, contra la API de staging. **Estado: preparada y verificada en sus guardas y con pruebas estáticas de los flujos; el 2026-12-02 se ejecutaron flujos sueltos en un teléfono (D-259), pero la suite completa con `npm run test:device` sigue sin correrse** (spec 016-T009 y 021-T026, que necesitan los datos de demostración del backend 016-T012).
 
+**Actualización 2026-12-04:** seis flujos en verde con informe JUnit en `docs/calidad/dispositivo/` (ver su `README.md`). La suite completa sigue sin correrse.
+
 ## Requisitos (una vez, en la computadora de quien ejecuta)
 
 1. **Android Platform Tools** (`adb`) en el PATH. En PowerShell: `adb version`.

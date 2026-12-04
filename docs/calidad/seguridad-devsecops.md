@@ -56,7 +56,7 @@ con `peso_i = 1` para las 22 prácticas, el resultado **truncado** a un decimal 
 | A5 | Registros sin datos personales | 1 | Cumple | 1 | `docs/seguridad.md` punto 5; reglas de `src/__arch__/rules.security.test.ts` |
 | A6 | Baja de cuenta y privacidad | 1 | Cumple | 1 | `DELETE /me` con confirmación; `deleteAccount.security.test.tsx` |
 | A7 | Permisos mínimos y sin copia de seguridad | 0,5 | Cumple | 1 | T012: `allowBackup: false`; `SYSTEM_ALERT_WINDOW`, `READ/WRITE_EXTERNAL_STORAGE` y `ACCESS_FINE_LOCATION` bloqueados; sin `NSLocationAlways*` ni micrófono; confirmado con `npx expo config --type introspect` (D-245); S-08, S-12g, S-12n |
-| A8 | Moderación de contenido | 0,5 | Parcial | 0,5 | La app muestra el rechazo de texto en objetos, chat, perfil, calificaciones, incidencias y reportes (T018), pero el backend aún no modera estos cuatro últimos (B-2) y **no hay moderación de imágenes** (T017 bloqueada por B-1) |
+| A8 | Moderación de contenido | 0,5 | Parcial | 0,5 | La app muestra el rechazo de texto en objetos, chat, perfil, calificaciones, incidencias y reportes (T018), y quita del formulario la foto que el servidor rechaza (2026-12-04, T017). En el código del backend (`d249cb0`) hay moderación de imágenes (025) y de texto en objetos, chat, perfil, sugerencias y asistente; **parcial** porque calificaciones, incidencias y reportes no se filtran en el servidor (B-2) |
 | A9 | *Certificate pinning* | 0 | No cumple | 0 | No implementado. Excepción formal aprobada en `docs/calidad/seguridad-nivel.md` (Expo Go, Art. XIV.2); la excepción no suma |
 | A10 | Ofuscación, anti-manipulación y detección de root | 0 | Parcial | 0,5 | R8 (minificación y ofuscación) en las compilaciones *release* (T016), probado en teléfono con el APK `preview` (D-247). Sin detección de root/jailbreak ni Play Integrity (excepción formal en `seguridad-nivel.md`, que no suma) |
 | | **Subtotal app** | **7 / 10** | | **8 / 10** | **80,0 %** |
@@ -80,7 +80,7 @@ Cálculo vigente: (1+1+1+1+1+1+1+1+0,5+0,5+1+0,5) + (1+1+1+1+1+1+1+0,5+0+0,5) = 
 | P10 | Analizar además el APK/AAB | Decisión de alcance |
 | P12 | Crear el entorno `eas-build` y el secreto `EXPO_TOKEN`, y una primera compilación `preview` aprobada | Administrador de GitHub y de Expo, con autorización |
 | P9 | Ampliar el DAST a las rutas autenticadas | Cuenta de pruebas y decisión de alcance |
-| A8 | Moderación de texto en los cuatro campos (B-2) y de imágenes (B-1 → T017) | Backend |
+| A8 | Moderación de texto en calificaciones, incidencias y reportes (B-2) | Backend |
 | A9, A10 | Pinning, root y Play Integrity | Enmienda de la constitución (Art. XIV.2, `seguridad-nivel.md` §2, «Qué se haría con una enmienda»); decisión humana |
 
 Esta lista no es un compromiso: describe el método. La spec 021 solo cubre lo que ya está en sus tareas.

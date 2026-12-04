@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="RZGL40P6N3Y" tests="6" failures="0" time="256.931" timestamp="2026-12-04T11:06:02">
+    <testcase id="01-login" name="01-login" classname="01-login" file=".maestro/01-login.yaml" time="69.041" timestamp="2026-12-04T11:06:02" status="SUCCESS"/>
+    <testcase id="02-explorar" name="02-explorar" classname="02-explorar" file=".maestro/02-explorar.yaml" time="17.448" timestamp="2026-12-04T11:07:11" status="SUCCESS"/>
+    <testcase id="04-sesion-persiste" name="04-sesion-persiste" classname="04-sesion-persiste" file=".maestro/04-sesion-persiste.yaml" time="8.106" timestamp="2026-12-04T11:07:28" status="SUCCESS"/>
+    <testcase id="05-publicar" name="05-publicar" classname="05-publicar" file=".maestro/05-publicar.yaml" time="117.032" timestamp="2026-12-04T11:07:36" status="SUCCESS"/>
+    <testcase id="06-recomendaciones" name="06-recomendaciones" classname="06-recomendaciones" file=".maestro/06-recomendaciones.yaml" time="20.006" timestamp="2026-12-04T11:09:34" status="SUCCESS"/>
+    <testcase id="07-logout" name="07-logout" classname="07-logout" file=".maestro/07-logout.yaml" time="25.231" timestamp="2026-12-04T11:09:54" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

@@ -2,7 +2,7 @@
 
 - **Hallazgo:** C-1 («la app no consume todo el contrato y no hay inventario»).
 - **Requisitos:** RF-28 y RF-29 de `specs/021-remediacion-auditoria/spec.md`; criterio CA-12.
-- **Fuente:** `../vaiven-backend/api/openapi.yaml` (solo lectura, Art. IV), **77 operaciones** al 2026-12-02.
+- **Fuente:** `../vaiven-backend/api/openapi.yaml` (solo lectura, Art. IV), **79 operaciones** al 2026-12-04.
 - **Prueba:** `src/__e2e__/contract-coverage.test.ts` lee el contrato sin red y falla si una operación no figura en la tabla, si figura con un estado desconocido, si una fila no existe en el contrato, si una operación `/admin/*` no está fuera de alcance o si el archivo citado de una operación consumida no existe. Sin el contrato junto al repositorio se omite con un aviso (igual que `contract.test.ts`; define `VAIVEN_OPENAPI`).
 
 ## Estados
@@ -19,8 +19,8 @@ Al agregar una operación al contrato, la prueba falla hasta que se clasifique a
 
 | Estado | Operaciones |
 |---|---|
-| consumida | 67 |
-| fuera de alcance móvil | 6 (las de administración, RF-29) |
+| consumida | 68 |
+| fuera de alcance móvil | 7 (las de administración, RF-29, y las demás que explica su fila) |
 | pendiente | 4 (verificación en dos pasos del backend 019, esperan T034). Las 4 operaciones de correo del backend 023 se consumen desde la spec 022 (2026-11-30). El asistente se implementó en T032 (decisión de T020 del 2026-11-27) |
 
 Las rutas de verificación en dos pasos (backend 019: segundo paso del `login` y alta, confirmación y baja de TOTP) **ya están en el contrato** al 2026-12-02 y figuran como pendientes: la app todavía no las implementa (T034).
