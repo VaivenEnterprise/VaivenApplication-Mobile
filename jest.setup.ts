@@ -1,10 +1,14 @@
 import { act as reactAct } from 'react';
 import { AccessibilityInfo } from 'react-native';
-import { act } from '@testing-library/react-native';
+import { act, configure } from '@testing-library/react-native';
 import { reduceMotionSync } from '@/test/fakeA11y';
 
 // Configuración global de Jest. Las simulaciones de módulos nativos se agregan
 // aquí cuando una tarea las necesite (p. ej. expo-secure-store en T009).
+
+// Con la cobertura de todo el código la instrumentación vuelve más lenta la app de las pruebas de
+// integración: se amplía la espera de `findBy`/`waitFor` (1 s por defecto) sin cambiar aserciones.
+configure({ asyncUtilTimeout: 10_000 });
 
 // Spec 011: `_layout.tsx` monta `NotificationsBootstrap`, que importa `expo-notifications`; el módulo
 // real no funciona fuera de un dispositivo. Este doble inactivo evita que cualquier prueba que cargue

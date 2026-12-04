@@ -304,3 +304,11 @@
   - Observado: con la cuenta de prueba en el APK llegó a las 12:53 un aviso «Solicitud aceptada» dirigido a la cuenta solicitante, que la persona usaba en Expo Go en el mismo teléfono. A las 12:58 llegó bien el aviso de la cuenta con sesión.
   - Sin verificar: la causa. Hipótesis: un registro de token anterior de esa otra cuenta en el APK que no se dio de baja (por ejemplo, sesión vencida sin cierre de sesión).
   - Aceptación: reproducirlo, identificar la causa (app o backend) y comprobar que un teléfono solo recibe avisos de la cuenta con sesión.
+  - Avance del 2026-12-04: defecto encontrado en el código y corregido. Si la sesión se perdía sin «Cerrar sesión», la app recordaba el token como registrado y la siguiente cuenta no lo registraba. Prueba que falla antes y pasa después en `NotificationsBootstrap.test.tsx` (S-14, M8).
+  - Sigue abierta: no se ha comprobado que esa fuera la causa del aviso observado ni se ha verificado en teléfono con un APK que incluya el arreglo. Límite conocido: tras vencer la sesión, el teléfono puede seguir recibiendo avisos de esa cuenta hasta que otra inicie sesión.
+
+- [x] **T041** Cobertura de todo el código, pantallas sin prueba e integración real con escritura
+  - `collectCoverageFrom` mide todo `src/` (383 de 393 archivos): 97,03 / 93,13 / 95,84 / 98,05 %.
+  - Pruebas de seguridad de `DemoScreen` y `SuspendedScreen` e integración de la suspensión; la matriz queda sin filas «sin prueba».
+  - `npm run test:live` 12/12 con escrituras sin rastro.
+  - Verificación: `npm run test:report` 2 131/2 131; typecheck y lint limpios.

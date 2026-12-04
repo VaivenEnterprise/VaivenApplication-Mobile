@@ -689,3 +689,5 @@ _(Los agentes agregan aquí hallazgos útiles y breves, uno por línea, con fech
 - **[021] D-277 — Rendimiento (2026-12-04):** `npm run test:perf` mide el APK en teléfono; resultado en `docs/calidad/rendimiento.md`. El APK no recibía avisos porque no tenía sesión iniciada. Siguiente ID libre: D-278.
 
 - **[021] D-278 — Push en dispositivo (2026-12-04):** aviso del sistema «Nuevo mensaje» capturado en el APK (`docs/evidencia/021/`). Se abre 021-T040: antes llegó al mismo teléfono un aviso dirigido a otra cuenta; causa sin verificar. Siguiente ID libre: D-279.
+
+- **[021] D-279 — Cobertura total y token de avisos (2026-12-04):** Jest mide todo `src/` (`maxWorkers: 50%`, esperas ampliadas en integración). Corregido: al perderse la sesión se olvida el token registrado (`resetPushState` al desmontar `NotificationsBootstrap`); 021-T040 sigue abierta hasta verificar en teléfono. Siguiente ID libre: D-280.

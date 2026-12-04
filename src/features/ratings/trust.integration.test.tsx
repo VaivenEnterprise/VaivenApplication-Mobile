@@ -36,7 +36,7 @@ jest.mock('@/features/images', () => ({
 
 // Con cobertura, el primer montaje del árbol completo de la app tarda más de 5 s en frío
 // (mismo criterio que en bookings, search y chat).
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 const APP_DIR = path.resolve(__dirname, '..', '..', 'app');
 const tr = es.ratings;

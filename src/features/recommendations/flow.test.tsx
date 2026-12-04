@@ -15,7 +15,7 @@ import { reduceMotionSync } from '@/test/fakeA11y';
 // Prueba del flujo de punta a punta (T006): Explorar, el detalle y el Perfil reales con los *slots*
 // de recomendaciones conectados y la API simulada. Cubre CA-01 a CA-04.
 
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({

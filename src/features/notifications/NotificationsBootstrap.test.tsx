@@ -228,3 +228,18 @@ describe('NotificationsBootstrap — pantalla previa y token', () => {
     expect(api.calls.some((c) => c.method === 'DELETE')).toBe(false);
   });
 });
+
+describe('NotificationsBootstrap — sesión perdida sin cerrar sesión (021-T040)', () => {
+  it('S-14 (M8): la siguiente cuenta vuelve a registrar el token, aunque la anterior no lo diera de baja', async () => {
+    installFakePush({ permission: 'granted' });
+    const api = installFakeApi(API);
+    const registros = () =>
+      api.calls.filter((c) => c.method === 'POST' && c.path === '/me/push-tokens').length;
+    const primera = await mount();
+    await waitFor(() => expect(registros()).toBe(1));
+    // La sesión vence: se desmonta sin ejecutar las tareas previas al cierre de sesión.
+    await act(async () => primera.unmount());
+    await mount();
+    await waitFor(() => expect(registros()).toBe(2));
+  });
+});

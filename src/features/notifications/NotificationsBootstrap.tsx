@@ -7,7 +7,11 @@ import { useSession } from '@/features/auth/useSession';
 import { InAppBanner, type BannerContent } from '@/features/notifications/components/InAppBanner';
 import { PushPrimer } from '@/features/notifications/components/PushPrimer';
 import { notificationsKeys } from '@/features/notifications/keys';
-import { configureForegroundHandler, unregisterDevice } from '@/features/notifications/push';
+import {
+  configureForegroundHandler,
+  resetPushState,
+  unregisterDevice,
+} from '@/features/notifications/push';
 import { hrefOrCenter } from '@/features/notifications/routing';
 import { useNotificationResponse } from '@/features/notifications/useNotificationResponse';
 import {
@@ -47,6 +51,11 @@ function SignedInBootstrap() {
 
   // CA-06: al cerrar sesión el token se elimina del servidor antes de borrar la sesión local.
   useEffect(() => registerBeforeSignOut(unregisterDevice), []);
+
+  // 021-T040: si la sesión se pierde sin pasar por «Cerrar sesión» (vence el refresco) no se llega
+  // a dar de baja el token. Al terminar la sesión se olvida lo registrado, para que la siguiente
+  // cuenta lo registre y el servidor lo reasigne a ella.
+  useEffect(() => resetPushState, []);
 
   const hide = useCallback(() => {
     if (timer.current !== null) clearTimeout(timer.current);
